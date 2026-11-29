@@ -218,7 +218,8 @@ footer a{color:var(--ink-soft)}
     <h2>How to add and test it</h2>
     <p>Generate your JSON-LD, copy the full script tag, and paste it into the <code>&lt;head&gt;</code> of the relevant page (FAQ schema goes on the FAQ page, Product schema on the product page, and so on). Then check the syntax with our <a href="/schema-markup-validator.html">schema markup validator</a> and run the page through Google's <a href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Rich Results Test</a> before publishing. Only mark up content that's actually visible on the page — marking up things that aren't there violates Google's guidelines.</p>
 
-    <h2 class="faqh">Frequently asked questions</h2>
+    <p><strong>Before you publish:</strong> generated markup can still fail on the page. See which JSON-LD errors validators miss in <a href="/blog/json-ld-schema-errors-tested.html">our tested JSON-LD errors guide</a>, then check yours with the <a href="/schema-markup-validator.html">schema markup validator</a>.</p>
+<h2 class="faqh">Frequently asked questions</h2>
     <div class="faq">
       <details open><summary>Does schema markup directly improve rankings?</summary><p>It isn't a direct ranking factor. It helps search engines and AI engines understand your content, and where Google supports a rich result, valid markup can make the page eligible for it. Neither is a promise of higher rankings.</p></details>
       <details><summary>Where should the JSON-LD go?</summary><p>Inside the <code>&lt;head&gt;</code> is cleanest, though Google also reads it in the body. Put each type on the page it describes.</p></details>
