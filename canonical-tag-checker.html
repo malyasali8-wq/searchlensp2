@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Canonical Tag Checker: Free Canonical URL Checker</title>
+<meta name="description" content="Free canonical tag checker: check the canonical URL of any page, find missing, multiple or self-referencing rel canonical tags and fix duplicate content.">
+<link rel="canonical" href="https://www.seoglint.com/canonical-tag-checker.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5AB8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F15" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Canonical Tag Checker: Free Canonical URL Checker">
+<meta property="og:description" content="Free canonical tag checker: check the canonical URL of any page, find missing, multiple or self-referencing rel canonical tags and fix duplicate content.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.seoglint.com/canonical-tag-checker.html">
+<meta property="og:image" content="https://www.seoglint.com/seoglint-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Canonical Tag Checker: Free Canonical URL Checker">
+<meta name="twitter:description" content="Free canonical tag checker: check the canonical URL of any page, find missing, multiple or self-referencing rel canonical tags and fix duplicate content.">
+<meta name="twitter:image" content="https://www.seoglint.com/seoglint-og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<!-- Google AdSense — paste your publisher ID and uncomment to activate:
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
+-->
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Canonical Tag Checker","url":"https://www.seoglint.com/canonical-tag-checker.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.seoglint.com/"},{"@type":"ListItem","position":2,"name":"Free SEO Tools","item":"https://www.seoglint.com/free-seo-tools.html"},{"@type":"ListItem","position":3,"name":"Canonical Tag Checker","item":"https://www.seoglint.com/canonical-tag-checker.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a canonical tag checker?","acceptedAnswer":{"@type":"Answer","text":"A canonical tag checker reads a page's rel canonical link element and tests it: whether it exists, whether there is only one, whether the URL is absolute and valid, and whether it points to the page itself or to another URL."}},{"@type":"Question","name":"How do I check the canonical URL of a page?","acceptedAnswer":{"@type":"Answer","text":"Enter the page address in the box above and press Check. The tool fetches the HTML, finds the canonical URL in the head and compares it with the page address. You can also view the page source and search for rel=\"canonical\"."}},{"@type":"Question","name":"What is a self-referencing canonical tag?","acceptedAnswer":{"@type":"Answer","text":"A self-referencing canonical tag points to the page's own URL. It is the recommended default for indexable pages because it tells search engines which version of the URL to keep when tracking parameters or other variants exist."}},{"@type":"Question","name":"Why does my page have no canonical tag?","acceptedAnswer":{"@type":"Answer","text":"Many sites never add one, and most search engines then pick a canonical URL on their own. If your CMS or theme should add it, check the template, or whether JavaScript is adding the tag after the page loads."}},{"@type":"Question","name":"Can there be more than one canonical tag on a page?","acceptedAnswer":{"@type":"Answer","text":"A page should have exactly one. Google says to specify only one rel canonical per page, and conflicting tags can cause the signal to be ignored. Plugins and themes that both output a canonical are a common cause."}},{"@type":"Question","name":"Does a canonical tag guarantee which URL Google shows?","acceptedAnswer":{"@type":"Answer","text":"No. Google treats rel canonical as a strong hint, not a command. It may choose a different URL if signals such as redirects, internal links and the sitemap point elsewhere."}},{"@type":"Question","name":"Can this canonical checker read the HTTP header canonical?","acceptedAnswer":{"@type":"Answer","text":"No. It reads the canonical link element in the HTML head. A canonical set only in the HTTP Link header, which is sometimes used for PDFs, is not visible to this tool."}}]}]}</script>
+<style>
+:root{
+  --bg:#E9F4FF;--surface:#fff;--surface-2:#D9ECFF;--ink:#0D1117;--ink-soft:#465A73;--ink-faint:#7C8DA6;--line:#CBE3FB;
+  --blue:#5AB8F5;--blue-deep:#1287DE;--blue-soft:#E4F3FF;--yellow:#FFCB2D;--yellow-deep:#F2B705;--yellow-soft:#FFF3C9;
+  --pass:#1E9E63;--pass-bg:#E3F6EC;--warn:#E6A50A;--warn-bg:#FFF4D6;--fail:#E64A34;--fail-bg:#FCE6E1;
+  --sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--r:18px;--r-sm:11px;
+  --shadow:0 12px 40px -12px rgba(18,135,222,.28);box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);
+}
+:root[data-theme="dark"]{--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--pass:#3ECB84;--pass-bg:#10281d;--warn:#FFC21A;--warn-bg:#2a2410;--fail:#FF7059;--fail-bg:#2c1712;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--pass:#3ECB84;--pass-bg:#10281d;--warn:#FFC21A;--warn-bg:#2a2410;--fail:#FF7059;--fail-bg:#2c1712;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+a{color:var(--blue-deep);text-decoration:none}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--ink);position:relative;flex:none}
+.logo::before{content:"";position:absolute;inset:0;border-radius:50%;margin:8px;border:2.3px solid var(--blue)}
+.logo::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2.3px;background:var(--yellow);transform-origin:left;transform:translateY(-50%) rotate(-35deg);border-radius:2px}
+.btn{font-family:var(--sans);font-weight:700;font-size:14.5px;border-radius:12px;padding:11px 18px;cursor:pointer;border:2px solid transparent;transition:transform .12s,box-shadow .2s,filter .2s;display:inline-flex;align-items:center;gap:8px}
+.btn:active{transform:translateY(1px)}
+.btn-y{background:var(--yellow);color:#141414;box-shadow:0 5px 0 var(--yellow-deep)}
+.btn-y:hover{filter:brightness(1.03);transform:translateY(-1px);box-shadow:0 7px 0 var(--yellow-deep)}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}.btn-ghost:hover{background:var(--surface-2)}
+.tgl{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-soft);width:38px;height:36px;border-radius:10px;cursor:pointer;font-size:15px}
+.hero{padding:52px 0 20px;text-align:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--yellow-soft);color:var(--yellow-deep);font-weight:700;font-size:13px;padding:6px 13px;border-radius:99px;margin-bottom:16px}
+h1{font-size:clamp(30px,5.5vw,46px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:0 0 14px}
+h1 .hl{background:var(--yellow);color:#141414;padding:0 .1em;border-radius:6px}
+.lede{color:var(--ink-soft);font-size:18px;max-width:62ch;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:24px;margin:28px 0}
+label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+input,textarea,select{width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:11px;padding:12px;font-family:var(--sans);font-size:15px;margin-bottom:14px}
+textarea{min-height:120px;resize:vertical;font-family:var(--mono);font-size:13px}
+select{cursor:pointer}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue-deep)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.rowitem{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:12px;position:relative}
+.rowitem .rm{position:absolute;top:8px;right:8px;background:none;border:none;color:var(--ink-faint);font-size:18px;cursor:pointer;line-height:1}
+.rowitem .rm:hover{color:var(--fail)}
+.sub{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--blue-deep);margin:14px 0 12px;padding-top:10px;border-top:1px dashed var(--line)}
+.out{margin-top:26px}.out h3{font-size:17px;font-weight:800;margin:0 0 10px}
+pre{background:var(--ink);color:#e6edf3;border-radius:12px;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.55;margin:0;white-space:pre-wrap;word-break:break-word}
+.snip{position:relative}
+.copy{position:absolute;top:10px;right:10px;background:#ffffff22;border:1px solid #ffffff33;color:#fff;border-radius:8px;font-size:12px;font-weight:700;padding:5px 11px;cursor:pointer}
+.copy:hover{background:#ffffff33}
+.bots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.bots{grid-template-columns:1fr}}
+.bot{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px 13px}
+.bot b{font-size:14px}.bot small{display:block;color:var(--ink-faint);font-size:11.5px;font-weight:500}
+.pill{font-weight:800;font-size:12px;padding:5px 11px;border-radius:99px;flex:none}
+.pill.allow{background:var(--pass-bg);color:var(--pass)}.pill.block{background:var(--fail-bg);color:var(--fail)}
+.verdict{border-radius:12px;padding:16px 18px;font-weight:700;margin:0 0 16px;font-size:16px}
+.verdict.allow{background:var(--pass-bg);color:var(--pass)}.verdict.block{background:var(--fail-bg);color:var(--fail)}.verdict.warn{background:var(--warn-bg);color:var(--warn)}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:10px}
+.check.pass{border-left-color:var(--pass)}.check.warn{border-left-color:var(--warn)}.check.fail{border-left-color:var(--fail)}
+.check .ic{font-size:18px;flex:none}
+.check b{font-size:14.5px}.check p{margin:3px 0 0;color:var(--ink-soft);font-size:13.5px}
+.social{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.social .img{aspect-ratio:1200/630;background:linear-gradient(135deg,var(--blue-soft),var(--surface-2));display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:13px;background-size:cover;background-position:center}
+.social .meta{padding:12px 14px}
+.social .meta .host{color:var(--ink-faint);font-size:12px;text-transform:uppercase;margin:0 0 4px}
+.social .meta .st{font-weight:700;font-size:15px;margin:0 0 4px;line-height:1.3}
+.social .meta .sd{color:var(--ink-soft);font-size:13px;margin:0;line-height:1.4}
+article{margin:44px 0}
+article h2{font-size:clamp(22px,3.5vw,30px);font-weight:800;letter-spacing:-.02em;margin:34px 0 12px}
+article h3{font-size:19px;font-weight:800;margin:26px 0 8px}
+article p{color:var(--ink-soft);margin:0 0 14px}
+article ul{color:var(--ink-soft);padding-left:20px}article li{margin:6px 0}
+article code{background:var(--surface-2);padding:2px 6px;border-radius:5px;font-family:var(--mono);font-size:13px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15.5px}
+.faq p{padding:0 0 12px;color:var(--ink-soft)}
+.ctaband{background:var(--ink);color:#fff;border-radius:var(--r);padding:36px;text-align:center;margin:40px 0}
+.ctaband h3{font-size:clamp(22px,3.5vw,30px);font-weight:800;margin:0 0 8px}.ctaband h3 .hl{color:var(--yellow)}
+.ctaband p{color:#aebfd4;margin:0 0 20px}
+footer{padding:32px 0;color:var(--ink-faint);font-size:13.5px;text-align:center;border-top:1px solid var(--line)}
+footer a{color:var(--ink-soft)}
+.adbox{display:none;max-width:880px;margin:26px auto;padding:10px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;text-align:center;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.adbox span{color:var(--ink-faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.muted{color:var(--ink-faint);font-size:13.5px}
+.crumbs{font-size:13px;color:var(--ink-soft);padding:14px 0 0}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.crumbs li+li::before{content:'›';margin-right:6px;color:var(--ink-faint)}.crumbs a{color:var(--blue-deep);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.logo{background:url(/logo-mark.png) center/cover no-repeat!important}.logo::before,.logo::after{display:none!important}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"SEOGlint","url":"https://www.seoglint.com/","logo":"https://www.seoglint.com/seoglint-og.png","email":"hello@seoglint.com","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"hello@seoglint.com"},"sameAs":["https://github.com/seoglint","https://github.com/seoglintofficial","https://x.com/seoglint","https://www.linkedin.com/company/seoglint/","https://www.facebook.com/seoglint/","https://www.instagram.com/seoglintofficial/","https://www.pinterest.com/seoglint/","https://www.threads.net/@seoglintofficial","https://bsky.app/profile/seoglintofficial.bsky.social","https://medium.com/@seoglintofficial","https://substack.com/@seoglintofficial","https://dev.to/seoglintofficial","https://hackernoon.com/u/seoglintofficial","https://www.indiehackers.com/product/seoglint","https://peerlist.io/seoglint66","https://www.quora.com/profile/Seo-Glint","https://flipboard.com/@SeoGlint"],"description":"Free SEO, GEO, AEO, AIO and SXO audit tools for webmasters and developers."},{"@type":"WebSite","name":"SEOGlint","url":"https://www.seoglint.com/"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5149192401268270"
+     crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5149192401268270">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WY46K3N8J3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WY46K3N8J3');
+</script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="809MygusmVxxAMGEOR6kvw" async></script>
+</head>
+<body>
+<nav><div class="wrap nav">
+  <a class="brand" href="/"><span class="logo"></span>SEOGlint</a>
+  <div style="display:flex;gap:10px;align-items:center"><button class="tgl" id="theme" title="Theme">◐</button><a href="/" class="btn btn-ghost">Audit a page</a></div>
+</div></nav>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/free-seo-tools.html">Free SEO Tools</a></li><li aria-current="page">Canonical Tag Checker</li></ol></nav></div>
+<style>
+.tabs{display:flex;gap:8px;margin:0 0 16px;flex-wrap:wrap}
+.tab{font-family:var(--sans);font-weight:700;font-size:14px;padding:9px 16px;border-radius:99px;border:2px solid var(--line);background:var(--surface);color:var(--ink-soft);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-deep)}
+.panel[hidden]{display:none}
+.hint{font-size:13px;color:var(--ink-faint);margin:-8px 0 14px}
+.compare{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px;font-size:14px;word-break:break-all}
+.compare b{color:var(--ink);display:block;font-size:12px;letter-spacing:.05em;text-transform:uppercase;margin:0 0 2px}
+.compare div+div{margin-top:10px}
+.ex{width:100%;border-collapse:collapse;font-size:14.5px;margin:0 0 16px;background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.ex th,.ex td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}.ex th{background:var(--surface-2);font-size:13px;color:var(--ink)}.ex tr:last-child td{border-bottom:0}.ex td:first-child{color:var(--ink);font-weight:600}
+.tw{overflow-x:auto;margin:0 0 6px}
+pre.code{background:#0D1117;color:#E6EDF3;border-radius:12px;padding:14px 16px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.6;margin:0 0 16px;border:1px solid #26303E}
+pre.code.bad{border-left:4px solid #E64A34}pre.code.good{border-left:4px solid #1E9E63}
+</style>
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">🔗 Canonical URL checker</div>
+  <h1>Free <span class="hl">Canonical Tag Checker</span>: check any canonical URL</h1>
+  <p class="lede">Use this free canonical tag checker on any page. Find the canonical URL, spot missing, multiple or conflicting rel canonical tags and fix duplicate content before it costs you rankings.</p>
+</div></header>
+<main class="wrap">
+<div class="card">
+  <div class="tabs" role="tablist" aria-label="Check mode">
+    <button class="tab" role="tab" id="tab-url" aria-selected="true" aria-controls="p-url" type="button">Check a URL</button>
+    <button class="tab" role="tab" id="tab-html" aria-selected="false" aria-controls="p-html" type="button">Paste HTML</button>
+  </div>
+  <div class="panel" id="p-url" role="tabpanel" aria-labelledby="tab-url">
+    <label for="u">Page URL</label>
+    <input id="u" type="text" inputmode="url" placeholder="https://www.example.com/page" autocomplete="off">
+  </div>
+  <div class="panel" id="p-html" role="tabpanel" aria-labelledby="tab-html" hidden>
+    <label for="h">Page HTML or just the canonical tag</label>
+    <textarea id="h" style="min-height:140px" placeholder='&lt;link rel="canonical" href="https://www.example.com/page"&gt;'></textarea>
+    <label for="pu">Page URL (optional, to compare and resolve relative links)</label>
+    <input id="pu" type="text" inputmode="url" placeholder="https://www.example.com/page" autocomplete="off">
+    <p class="hint">Pasted HTML is checked in your browser. Nothing is uploaded.</p>
+  </div>
+  <div class="row"><button class="btn btn-y" id="go" type="button" style="flex:1;min-width:180px;justify-content:center">Check canonical tag</button><button class="btn btn-ghost" id="sample" type="button">Try a sample</button></div>
+  <div id="res" aria-live="polite"></div>
+</div>
+<article>
+<h2>What is a canonical tag?</h2>
+<p>A canonical tag is a <code>&lt;link rel="canonical"&gt;</code> element in a page's <code>&lt;head&gt;</code>. It tells search engines which URL is the preferred, or canonical, version when the same content can be reached at several addresses. Read the full explanation in our <a href="/canonical-tag.html">canonical tag SEO guide</a>.</p>
+<h2>What this canonical tag checker tests</h2>
+<ul>
+<li><strong>Presence and count:</strong> a missing canonical URL, or more than one rel canonical tag.</li>
+<li><strong>Placement:</strong> the tag must be in the head. Search engines ignore a canonical link in the body.</li>
+<li><strong>URL quality:</strong> absolute https URL, valid format and no fragment.</li>
+<li><strong>Self-referencing canonical:</strong> whether the tag points to the page itself or to a different URL.</li>
+<li><strong>Conflicts:</strong> a canonical combined with noindex, a different host or a different og:url.</li>
+<li><strong>Canonical target:</strong> whether the canonical URL loads, and whether it points to itself or starts a canonical chain.</li>
+</ul>
+<h2>What a good canonical tag looks like</h2>
+<pre class="code good">&lt;head&gt;
+  &lt;link rel="canonical" href="https://www.example.com/blue-widgets/"&gt;
+&lt;/head&gt;</pre>
+<p>It uses the full https address, appears once in the head and matches the URL you want in search results. For most indexable pages that is the page's own URL.</p>
+<h2>Common canonical URL problems and fixes</h2>
+<div class="tw"><table class="ex"><thead><tr><th>Problem</th><th>Why it hurts</th><th>Fix</th></tr></thead><tbody>
+<tr><td>No canonical tag</td><td>Search engines choose a version themselves, and may pick a parameter URL.</td><td>Add a self-referencing canonical to every indexable page.</td></tr>
+<tr><td>Relative canonical URL</td><td>Easy to resolve wrongly, for example on staging or with a different base URL.</td><td>Use the full absolute https address.</td></tr>
+<tr><td>Two canonical tags</td><td>Conflicting signals can lead to both being ignored.</td><td>Keep one. Disable the extra plugin or theme output.</td></tr>
+<tr><td>Canonical in the body</td><td>Only a canonical in the head is read.</td><td>Move the tag into the head, and fix any broken markup above it.</td></tr>
+<tr><td>Canonical plus noindex</td><td>The two ask for opposite things.</td><td>Pick one. Use noindex to keep a page out, or canonical to merge duplicates.</td></tr>
+<tr><td>Canonical to a redirect or 404</td><td>The preferred URL is not a valid indexable page.</td><td>Point the canonical at a live page that returns 200.</td></tr>
+<tr><td>Canonical chain</td><td>A points to B and B points to C, which weakens the signal.</td><td>Point every duplicate straight at the final URL.</td></tr>
+</tbody></table></div>
+<h2>How to check a canonical tag manually</h2>
+<p>Open the page, view the source and search for <code>rel="canonical"</code>. In Google Search Console, the URL Inspection tool shows both the user-declared canonical and the Google-selected canonical, which is the version Google actually chose. If they differ, look at redirects, internal links and your sitemap. Learn more about missing pages in <a href="/blog/website-not-showing-on-google.html">Why Is My Website Not Showing Up on Google?</a></p>
+<p>Keep your sitemap and canonicals consistent. Use the <a href="/sitemap-checker.html">sitemap checker</a> to confirm that you list only canonical URLs, and the <a href="/title-tag-checker.html">title tag checker</a> to review the rest of your on-page tags.</p>
+<h2 class="faqh">Frequently asked questions</h2>
+<div class="faq">
+  <details open><summary>What is a canonical tag checker?</summary><p>A canonical tag checker reads a page's rel canonical link element and tests it: whether it exists, whether there is only one, whether the URL is absolute and valid, and whether it points to the page itself or to another URL.</p></details>
+  <details><summary>How do I check the canonical URL of a page?</summary><p>Enter the page address in the box above and press Check. The tool fetches the HTML, finds the canonical URL in the head and compares it with the page address. You can also view the page source and search for rel="canonical".</p></details>
+  <details><summary>What is a self-referencing canonical tag?</summary><p>A self-referencing canonical tag points to the page's own URL. It is the recommended default for indexable pages because it tells search engines which version of the URL to keep when tracking parameters or other variants exist.</p></details>
+  <details><summary>Why does my page have no canonical tag?</summary><p>Many sites never add one, and most search engines then pick a canonical URL on their own. If your CMS or theme should add it, check the template, or whether JavaScript is adding the tag after the page loads.</p></details>
+  <details><summary>Can there be more than one canonical tag on a page?</summary><p>A page should have exactly one. Google says to specify only one rel canonical per page, and conflicting tags can cause the signal to be ignored. Plugins and themes that both output a canonical are a common cause.</p></details>
+  <details><summary>Does a canonical tag guarantee which URL Google shows?</summary><p>No. Google treats rel canonical as a strong hint, not a command. It may choose a different URL if signals such as redirects, internal links and the sitemap point elsewhere.</p></details>
+  <details><summary>Can this canonical checker read the HTTP header canonical?</summary><p>No. It reads the canonical link element in the HTML head. A canonical set only in the HTTP Link header, which is sometimes used for PDFs, is not visible to this tool.</p></details>
+</div>
+</article>
+<section class="related-links"><h2 class="faqh">Related guides and free tools</h2><ul><li><a href="/canonical-tag.html">Canonical tag SEO guide</a></li><li><a href="/title-tag-checker.html">Title tag checker</a></li><li><a href="/meta-tag-generator.html">Meta tag generator</a></li><li><a href="/sitemap-checker.html">Sitemap checker</a></li><li><a href="/free-seo-tools.html">All free SEO tools</a></li></ul></section>
+  <div class="ctaband"><h3>Audit the whole page for <span class="hl">SEO, GEO, AEO and SXO</span></h3><p>SEOGlint checks canonical links, titles, headings, schema and AI search readiness in one click.</p><a href="/" class="btn btn-y">Run a free audit</a></div>
+</main>
+<footer class="wrap" style="padding:32px 22px;text-align:center;font-size:13px;color:var(--ink-faint);border-top:1px solid var(--line);margin-top:48px"><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-bottom:12px"><a href="/" style="color:var(--ink-soft)">Home</a><a href="/free-seo-tools.html" style="color:var(--ink-soft)">Free SEO Tools</a><a href="/free-seo-tools.html" style="color:var(--ink-soft)">Free SEO Tools</a><a href="/blog.html" style="color:var(--ink-soft)">Blog</a><a href="/about.html" style="color:var(--ink-soft)">About</a><a href="/contact.html" style="color:var(--ink-soft)">Contact</a><a href="/privacy.html" style="color:var(--ink-soft)">Privacy</a><a href="/terms.html" style="color:var(--ink-soft)">Terms</a></div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:12px;font-size:12px"><a href="/meta-tag-generator.html" style="color:var(--ink-faint)">Meta Tags</a><a href="/schema-generator.html" style="color:var(--ink-faint)">Schema</a><a href="/robots-txt-generator.html" style="color:var(--ink-faint)">Robots.txt</a><a href="/sitemap-generator.html" style="color:var(--ink-faint)">Sitemap</a><a href="/llms-txt-generator.html" style="color:var(--ink-faint)">llms.txt</a><a href="/ai-visibility-checker.html" style="color:var(--ink-faint)">AI Visibility</a><a href="/open-graph-preview.html" style="color:var(--ink-faint)">OG Preview</a><a href="/core-web-vitals-checker.html" style="color:var(--ink-faint)">Core Web Vitals</a><a href="/faq-schema-generator.html" style="color:var(--ink-faint)">FAQ Schema</a><a href="/schema-markup-validator.html" style="color:var(--ink-faint)">Schema Validator</a><a href="/generative-engine-optimization.html" style="color:var(--ink-faint)">GEO Guide</a></div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:12px;font-size:12px" aria-label="SEOGlint on social media and developer platforms"><a href="https://github.com/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">GitHub</a><a href="https://github.com/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">GitHub (official)</a><a href="https://x.com/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">X</a><a href="https://www.linkedin.com/company/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">LinkedIn</a><a href="https://www.facebook.com/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Facebook</a><a href="https://www.instagram.com/seoglintofficial/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Instagram</a><a href="https://www.pinterest.com/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Pinterest</a><a href="https://www.threads.net/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Threads</a><a href="https://bsky.app/profile/seoglintofficial.bsky.social" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Bluesky</a><a href="https://medium.com/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Medium</a><a href="https://substack.com/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Substack</a><a href="https://dev.to/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">DEV</a><a href="https://hackernoon.com/u/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">HackerNoon</a><a href="https://www.indiehackers.com/product/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Indie Hackers</a><a href="https://peerlist.io/seoglint66" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Peerlist</a><a href="https://www.quora.com/profile/Seo-Glint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Quora</a><a href="https://flipboard.com/@SeoGlint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Flipboard</a></div><p style="margin:0">&copy; 2026 SEOGlint &mdash; Free SEO, GEO &amp; AEO Audit Tool.</p></footer>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme');try{var s=localStorage.getItem('sl');if(s)r.setAttribute('data-theme',s)}catch(e){}if(b)b.onclick=function(){var n=(r.getAttribute('data-theme')||'light')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('sl',n)}catch(e){}}})();
+const $=(s,r=document)=>r.querySelector(s);
+let mode='url';
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function setMode(m){mode=m;['url','html'].forEach(k=>{$('#tab-'+k).setAttribute('aria-selected',String(k===m));$('#p-'+k).hidden=k!==m});$('#res').innerHTML=''}
+$('#tab-url').onclick=()=>setMode('url');$('#tab-html').onclick=()=>setMode('html');
+function toUrl(s,base){try{return new URL(s,base)}catch(e){return null}}
+function norm(u){const x=new URL(u.href);x.hash='';return x}
+function parse(html){
+  const raw=html.trim(); let doc=new DOMParser().parseFromString(/<html|<head|<body/i.test(raw)?raw:'<html><head>'+raw+'</head><body></body></html>','text/html');
+  const head=[...(doc.head?doc.head.querySelectorAll('link[rel~="canonical" i]'):[])];
+  const body=[...(doc.body?doc.body.querySelectorAll('link[rel~="canonical" i]'):[])];
+  const rob=doc.querySelector('meta[name="robots" i]'),ogu=doc.querySelector('meta[property="og:url"]');
+  return{head:head.map(l=>(l.getAttribute('href')||'').trim()),body:body.map(l=>(l.getAttribute('href')||'').trim()),noindex:!!(rob&&/noindex/i.test(rob.getAttribute('content')||'')),og:ogu?(ogu.getAttribute('content')||'').trim():''};
+}
+function analyse(p,pageUrl){
+  const C=[];const add=(lv,name,msg)=>C.push({lv,name,msg});
+  const all=p.head.concat(p.body);
+  if(!all.length){add('fail','Canonical tag present','No rel="canonical" link was found. Search engines will choose a canonical URL themselves.');return{C,canon:null}}
+  add('pass','Canonical tag present','A rel="canonical" link was found.');
+  const uniq=[...new Set(all)];
+  if(uniq.length>1)add('fail','Single canonical tag','Found '+all.length+' canonical tags with '+uniq.length+' different URLs. Keep exactly one.');
+  else if(all.length>1)add('warn','Single canonical tag','Found '+all.length+' identical canonical tags. Keep only one.');
+  else add('pass','Single canonical tag','Exactly one canonical tag.');
+  if(!p.head.length&&p.body.length)add('fail','Placement','The canonical link is in the body, not the head. Search engines ignore it there.');
+  else if(p.body.length)add('warn','Placement','Another canonical link appears in the body. Only the head is read.');
+  else add('pass','Placement','The canonical link is in the head.');
+  const href=p.head[0]!==undefined?p.head[0]:p.body[0];
+  if(!href){add('fail','Canonical URL','The canonical tag has an empty href.');return{C,canon:null}}
+  const abs=/^https?:\/\//i.test(href);
+  const cu=toUrl(href,pageUrl||undefined);
+  if(!cu||!/^https?:$/.test(cu.protocol)){add('fail','URL format','"'+href.slice(0,120)+'" is not a valid http or https URL.');return{C,canon:null}}
+  if(!abs)add('warn','Absolute URL','The canonical URL is relative. Use the full absolute address.');else add('pass','Absolute URL','The canonical URL is absolute.');
+  if(cu.protocol==='http:')add('warn','HTTPS','The canonical URL uses http. Prefer https if the site supports it.');else add('pass','HTTPS','The canonical URL uses https.');
+  if(href.indexOf('#')>-1)add('warn','Fragment','The canonical URL contains a # fragment. Remove it.');
+  if(pageUrl){
+    const a=norm(pageUrl),b=norm(cu);
+    if(a.href===b.href)add('pass','Self-referencing canonical','The canonical URL matches the page URL.');
+    else if(a.host!==b.host)add('warn','Different host','The canonical points to another host ('+b.host+'). Confirm that this is intended.');
+    else if(a.pathname.replace(/\/$/,'')===b.pathname.replace(/\/$/,'')&&a.search===b.search)add('warn','Trailing slash','The canonical differs from the page URL only by a trailing slash. Match your preferred version.');
+    else if(a.pathname===b.pathname)add('pass','Parameters removed','The canonical drops URL parameters ('+(a.search||'none')+' to '+(b.search||'none')+'). This is normal for tracking or filter URLs.');
+    else add('warn','Different page','The canonical points to a different page. This page is treated as a duplicate of it. Confirm that this is intended.');
+  }else add('pass','Canonical URL found','Add the page URL to compare it with the canonical.');
+  if(p.noindex)add('warn','Canonical and noindex','The page also has a noindex robots meta tag. These send mixed signals. Use one.');
+  if(p.og){const o=toUrl(p.og,pageUrl||undefined);if(o&&norm(o).href!==norm(cu).href)add('warn','og:url mismatch','og:url is "'+p.og.slice(0,100)+'" and differs from the canonical.')}
+  return{C,canon:cu}
+}
+function render(C,pageUrl,canon,extraNode){
+  const res=$('#res');res.innerHTML='';const box=el('div','out');
+  const f=C.filter(c=>c.lv==='fail').length,w=C.filter(c=>c.lv==='warn').length,p=C.filter(c=>c.lv==='pass').length;
+  const v=el('div','verdict '+(f?'block':w?'':'allow'),f?'Needs fixing: '+f+' problem'+(f>1?'s':'')+(w?' and '+w+' warning'+(w>1?'s':''):''):w?'Mostly good: '+w+' warning'+(w>1?'s':'')+' to review':'Looks good: '+p+' of '+p+' checks passed');
+  if(w&&!f){v.style.background='var(--warn-bg)';v.style.color='#8a6200'}box.appendChild(v);
+  const cmp=el('div','compare');const d1=el('div');d1.appendChild(el('b',null,'Page URL'));d1.appendChild(document.createTextNode(pageUrl||'Not provided'));cmp.appendChild(d1);
+  const d2=el('div');d2.appendChild(el('b',null,'Canonical URL'));d2.appendChild(document.createTextNode(canon?canon.href:'Not found'));cmp.appendChild(d2);box.appendChild(cmp);
+  C.forEach(c=>{const d=el('div','check '+c.lv);d.appendChild(el('span','ic',c.lv==='pass'?'✅':c.lv==='warn'?'⚠️':'❌'));const x=el('div');x.appendChild(el('b',null,c.name));x.appendChild(el('p',null,c.msg));d.appendChild(x);box.appendChild(d)});
+  if(extraNode)box.appendChild(extraNode);res.appendChild(box);
+}
+async function fetchHtml(u){const r=await fetch('/api/scan?url='+encodeURIComponent(u));const j=await r.json();return j.success?j.html:null}
+async function runUrl(){
+  const res=$('#res');let u=$('#u').value.trim();if(!u){res.innerHTML='<p class="muted">Enter a page URL first.</p>';return}
+  if(!/^https?:\/\//i.test(u))u='https://'+u;const pu=toUrl(u);if(!pu){res.innerHTML='<p class="muted">That does not look like a valid URL.</p>';return}
+  res.innerHTML='<p class="muted">Fetching the page...</p>';$('#go').disabled=true;
+  try{
+    const html=await fetchHtml(pu.href);
+    if(html===null){res.innerHTML='';res.appendChild(el('p','muted','Could not fetch that page. Check the URL, or paste the HTML instead.'));return}
+    const p=parse(html);const a=analyse(p,pu);
+    if(a.canon&&norm(a.canon).href!==norm(pu).href){
+      res.innerHTML='<p class="muted">Checking the canonical URL...</p>';
+      const th=await fetchHtml(a.canon.href);
+      if(th===null)a.C.push({lv:'warn',name:'Canonical target',msg:'The canonical URL could not be fetched. Make sure it returns 200 and is not blocked.'});
+      else{const tp=parse(th),tc=tp.head.concat(tp.body)[0];
+        if(!tc)a.C.push({lv:'pass',name:'Canonical target',msg:'The canonical URL loads. It has no canonical tag of its own.'});
+        else{const tu=toUrl(tc,a.canon);if(tu&&norm(tu).href===norm(a.canon).href)a.C.push({lv:'pass',name:'Canonical target',msg:'The canonical URL loads and points to itself, so there is no chain.'});
+          else a.C.push({lv:'warn',name:'Canonical chain',msg:'The canonical URL points to yet another URL ('+(tu?tu.href:tc).slice(0,120)+'). Point duplicates straight at the final page.'})}}
+    }
+    render(a.C,pu.href,a.canon);
+    if(!a.canon){$('#res').appendChild(el('p','muted','If your site adds the canonical tag with JavaScript, it may not appear in the raw HTML. Switch to "Paste HTML" and test the rendered markup.'))}
+  }catch(e){res.innerHTML='';res.appendChild(el('p','muted','Could not reach the scanner. Try again, or paste the HTML instead.'))}
+  finally{$('#go').disabled=false}
+}
+function runHtml(){
+  const h=$('#h').value;if(!h.trim()){$('#res').innerHTML='<p class="muted">Paste the page HTML or the canonical tag first.</p>';return}
+  let pu=null;const raw=$('#pu').value.trim();if(raw)pu=toUrl(/^https?:\/\//i.test(raw)?raw:'https://'+raw);
+  const a=analyse(parse(h),pu);render(a.C,pu?pu.href:'',a.canon)
+}
+$('#go').onclick=()=>mode==='url'?runUrl():runHtml();
+$('#u').addEventListener('keydown',e=>{if(e.key==='Enter')runUrl()});
+$('#sample').onclick=()=>{setMode('html');$('#h').value='<head>\n<link rel="canonical" href="https://www.example.com/shoes/">\n<link rel="canonical" href="https://www.example.com/shoes?color=red">\n</head>';$('#pu').value='https://www.example.com/shoes?color=red';runHtml()};
+</script>
+</body>
+</html>
