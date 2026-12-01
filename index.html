@@ -233,6 +233,11 @@ textarea:focus,input:focus{outline:none;border-color:var(--blue-deep);box-shadow
 .snip pre{background:var(--ink);color:#e6edf3;border-radius:10px;padding:12px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.5;margin:0}
 .copy{position:absolute;top:8px;right:8px;background:#ffffff22;border:1px solid #ffffff33;color:#fff;border-radius:6px;font-size:11px;font-weight:700;padding:4px 8px;cursor:pointer;transition:background .2s ease}
 .copy:hover{background:#ffffff44}
+.where{margin-top:8px;font-size:13px;color:var(--ink-soft)}
+.where summary{cursor:pointer;font-weight:700;color:var(--blue-deep)}
+.where ul{margin:8px 0 0;padding-left:18px}
+.where li{margin:4px 0;line-height:1.5}
+.where code{font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
 
 /* FIX PACK & EXPORT ACTION BOX */
 .fixpack{background:linear-gradient(135deg,var(--blue-soft),var(--surface));border:1px solid var(--line);border-radius:var(--r);padding:24px;margin-top:28px}
@@ -921,6 +926,7 @@ function renderCards(list){
               <button class="copy" onclick="copyFix(this)">Copy Fix</button>
               <pre><code>${esc(c.fix)}</code></pre>
             </div>
+            ${whereToAdd(c)}
           ` : ''}
         </div>
       `;
@@ -929,6 +935,47 @@ function renderCards(list){
   });
 
   container.innerHTML = html;
+}
+
+function whereToAdd(c){
+  const f = c.fix || '';
+  let kind = 'head';
+  if(c.id === 'llms') kind = 'llms';
+  else if(c.id === 'aibots' || /^\s*User-agent:/mi.test(f)) kind = 'robots';
+  else if(c.id === 'alt' || c.id === 'cls') kind = 'img';
+  else if(c.id === 'render') kind = 'script';
+  else if(/ld\+json/i.test(f) || c.id === 'schema' || c.id === 'breadcrumb') kind = 'jsonld';
+  const L = {
+    head: ['Paste this inside the &lt;head&gt; of the page (between <code>&lt;head&gt;</code> and <code>&lt;/head&gt;</code>).', [
+      '<b>HTML site:</b> open the page file and paste it in the head, then upload the file.',
+      '<b>WordPress:</b> use Yoast SEO or Rank Math (page SEO settings), or a plugin such as WPCode to insert it in the header.',
+      '<b>Shopify:</b> Online Store, Themes, Edit code, <code>theme.liquid</code>, inside the head.',
+      '<b>Wix / Squarespace:</b> Settings, Custom Code (Wix) or Code Injection, Header (Squarespace).']],
+    jsonld: ['Paste the whole <code>&lt;script type="application/ld+json"&gt;</code> block inside the head or the body of the page.', [
+      '<b>HTML site:</b> paste it before <code>&lt;/head&gt;</code>.',
+      '<b>WordPress:</b> use a schema plugin (Rank Math, Yoast) or WPCode with the location set to Site Wide Header.',
+      '<b>Shopify:</b> add it to <code>theme.liquid</code> before <code>&lt;/head&gt;</code>.',
+      'Test it afterwards in the SEOGlint Schema Markup Validator.']],
+    robots: ['Save this as <code>robots.txt</code> in the root of your domain so it opens at <code>yourdomain.com/robots.txt</code>.', [
+      '<b>HTML site / hosting:</b> create or edit the file in the top folder (the same level as index.html).',
+      '<b>WordPress:</b> Yoast SEO, Tools, File editor, or Rank Math, General Settings, Edit robots.txt.',
+      '<b>Shopify:</b> Online Store, Themes, Edit code, add <code>robots.txt.liquid</code>.',
+      '<b>Wix:</b> Marketing and SEO, Robots.txt Editor.']],
+    llms: ['Save this as <code>llms.txt</code> in the root of your domain so it opens at <code>yourdomain.com/llms.txt</code>.', [
+      '<b>HTML site / hosting:</b> upload the file to the top folder (public_html or public).',
+      '<b>WordPress:</b> upload via your host file manager or FTP, or use a plugin that supports llms.txt.',
+      '<b>Shopify / Wix / Squarespace:</b> these platforms do not allow root files, so ask support, or add a redirect from /llms.txt to a page that holds the text.']],
+    img: ['Edit the <code>&lt;img&gt;</code> tags on the page.', [
+      '<b>HTML site:</b> add the missing <code>alt</code>, <code>width</code> and <code>height</code> attributes in each tag.',
+      '<b>WordPress:</b> Media Library, click the image, fill in Alternative Text.',
+      '<b>Shopify:</b> Products or Files, click the image, Edit alt text.']],
+    script: ['Add <code>defer</code> or <code>async</code> to the script tags in the head.', [
+      '<b>HTML site:</b> change <code>&lt;script src="..."&gt;</code> to <code>&lt;script defer src="..."&gt;</code>.',
+      '<b>WordPress:</b> use a performance plugin (WP Rocket, Perfmatters) and enable Defer JavaScript.',
+      '<b>Shopify:</b> edit <code>theme.liquid</code> and add <code>defer</code> to non-critical scripts.']]
+  };
+  const v = L[kind];
+  return `<details class="where"><summary>Where do I add this?</summary><p style="margin:8px 0 0">${v[0]}</p><ul>${v[1].map(x=>'<li>'+x+'</li>').join('')}</ul></details>`;
 }
 
 function esc(s){ return String(s).replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
