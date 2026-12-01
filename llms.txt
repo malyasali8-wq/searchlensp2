@@ -13,6 +13,7 @@
 ## Free SEO tools
 - [Free SEO tools hub](https://www.seoglint.com/free-seo-tools.html): all free SEO, schema, sitemap, robots.txt and AI search tools.
 - [Robots.txt generator and checker](https://www.seoglint.com/robots-txt-generator.html): build and test a valid robots.txt, including AI crawler rules.
+- [Title tag checker](https://www.seoglint.com/title-tag-checker.html): check title length, pixel width and a Google-style preview for any URL or pasted title.
 - [Sitemap.xml generator](https://www.seoglint.com/sitemap-generator.html) and [sitemap checker](https://www.seoglint.com/sitemap-checker.html): create and validate an XML sitemap.
 - [Schema markup generator](https://www.seoglint.com/schema-generator.html), [FAQ schema generator](https://www.seoglint.com/faq-schema-generator.html) and [schema markup validator](https://www.seoglint.com/schema-markup-validator.html): create and check JSON-LD.
 - [Meta tag generator](https://www.seoglint.com/meta-tag-generator.html) and [OG meta tags checker](https://www.seoglint.com/open-graph-preview.html): meta title, description and Open Graph tags.
