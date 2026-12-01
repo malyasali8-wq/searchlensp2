@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.seoglint.com/</loc>
     <lastmod>2026-11-02</lastmod>
@@ -14,24 +14,49 @@
   </url>
   <url>
     <loc>https://www.seoglint.com/blog/website-not-showing-on-google.html</loc>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/website-not-showing-on-google-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/gsc-url-inspection-homepage.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/sitemap-generator-input.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/sitemap-generator-output.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/gsc-sitemap-report.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/gsc-page-indexing-report.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/gsc-indexed-pages-report.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/gsc-search-performance.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/seoglint-scanner-input.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/seoglint-scanner-results.webp</image:loc></image:image>
     <lastmod>2026-11-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.seoglint.com/blog/json-ld-schema-errors-tested.html</loc>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/json-ld-schema-errors-hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/test-01-trailing-comma.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/test-02-single-quotes.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/test-03-unquoted-key.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/test-04-missing-comma.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/test-05-missing-context.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/test-06-organization-missing-name.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/test-07-faq-missing-mainentity.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/test-08-breadcrumb-missing-items.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/test-09-event-missing-details.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/test-10-product-missing-fields.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/test-11-video-missing-fields.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/test-12-misspelled-schema-type.webp</image:loc></image:image>
     <lastmod>2026-11-26</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.seoglint.com/blog/google-ai-search-2026-how-to-rank.html</loc>
+    <image:image><image:loc>https://www.seoglint.com/blog/google-ai-search-2026-hero.png</image:loc></image:image>
     <lastmod>2026-11-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://www.seoglint.com/blog/how-to-get-cited-by-ai-search-engines.html</loc>
+    <image:image><image:loc>https://www.seoglint.com/blog/how-to-get-cited-hero.png</image:loc></image:image>
     <lastmod>2026-11-02</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -171,6 +196,7 @@
   </url>
   <url>
     <loc>https://www.seoglint.com/blog/ai-crawler-blocking-llms-txt-study.html</loc>
+    <image:image><image:loc>https://www.seoglint.com/blog/ai-crawler-blocking-llms-txt-study-hero.png</image:loc></image:image>
     <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
