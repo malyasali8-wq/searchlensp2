@@ -13,6 +13,7 @@
 ## Free SEO tools
 - [Free SEO tools hub](https://www.seoglint.com/free-seo-tools.html): all free SEO, schema, sitemap, robots.txt and AI search tools.
 - [Robots.txt generator and checker](https://www.seoglint.com/robots-txt-generator.html): build and test a valid robots.txt, including AI crawler rules.
+- [AI search optimization guide](https://www.seoglint.com/blog/ai-search-optimization-guide.html): 7 practical best practices for ChatGPT, Google AI Overviews and Perplexity, with a free audit walkthrough and checklist.
 - [AI Crawler Blocking and llms.txt Stats: 1,022 Top Websites](https://www.seoglint.com/blog/ai-crawler-blocking-llms-txt-study.html): Original SEOGlint scan of 1,022 top sites: 17.0% block at least one AI crawler in robots.txt and 17.8% publish llms.txt, with method and limits.
 - [Canonical tag checker](https://www.seoglint.com/canonical-tag-checker.html): check the canonical URL of any page and find missing, multiple or conflicting rel canonical tags.
 - [Canonical tag SEO guide](https://www.seoglint.com/canonical-tag.html): what a canonical tag is, self-referencing canonicals, best practices and fixes.
