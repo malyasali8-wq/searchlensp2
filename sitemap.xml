@@ -29,6 +29,15 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.seoglint.com/blog/organization-schema-generator-small-business.html</loc>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/organization-schema-generator-small-business.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/generator-organization-schema-output.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/validator-organization-schema-result.webp</image:loc></image:image>
+    <lastmod>2026-12-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.seoglint.com/blog/json-ld-schema-errors-tested.html</loc>
     <image:image><image:loc>https://www.seoglint.com/blog/img/json-ld-schema-errors-hero.webp</image:loc></image:image>
     <image:image><image:loc>https://www.seoglint.com/blog/img/test-01-trailing-comma.webp</image:loc></image:image>
