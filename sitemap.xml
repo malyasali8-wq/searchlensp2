@@ -29,6 +29,14 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.seoglint.com/blog/seo-title-length.html</loc>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/seo-title-length.webp</image:loc></image:image>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/seo-title-checker-screenshot.webp</image:loc></image:image>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.seoglint.com/blog/organization-schema-generator-small-business.html</loc>
     <image:image><image:loc>https://www.seoglint.com/blog/img/organization-schema-generator-small-business.webp</image:loc></image:image>
     <image:image><image:loc>https://www.seoglint.com/blog/img/generator-organization-schema-output.webp</image:loc></image:image>

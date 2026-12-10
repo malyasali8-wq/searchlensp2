@@ -40,6 +40,7 @@
 ## Blog
 - [SEOGlint Blog](https://www.seoglint.com/blog.html): weekly SEO, GEO and AEO tips and guides.
 - [Why Is My Website Not Showing Up on Google? 7 Fixes With Real Search Console Data](https://www.seoglint.com/blog/website-not-showing-on-google.html): How to tell indexing problems from ranking problems, with a status-based troubleshooter, printable checklist and real Search Console observations.
+- [SEO Title Length: 60 Characters vs 580 Pixels Tested](https://www.seoglint.com/blog/seo-title-length.html): why titles get cut off, what Google says about title links and rewrites, 8 measured before-and-after title examples and a downloadable CSV of 39 measured page titles.
 - [How to Generate Organization Schema for a Small Business](https://www.seoglint.com/blog/organization-schema-generator-small-business.html): step-by-step Organization JSON-LD guide with generator and validator screenshots, WordPress and HTML placement, and duplicate-schema fixes.
 - [12 JSON-LD and Schema Markup Mistakes: Real Tests and Fixes](https://www.seoglint.com/blog/json-ld-schema-errors-tested.html): 12 flawed JSON-LD snippets tested in the SEOGlint validator, with screenshots, observed messages and proposed fixes.
 - [Google AI Search 2026: 9 Ways to Rank in AI Overviews](https://www.seoglint.com/blog/google-ai-search-2026-how-to-rank.html): how to get your website cited in Google AI Overviews, AI Mode, and generative search results.
