@@ -2,6 +2,7 @@
 # Standard crawlers: full access
 User-agent: *
 Allow: /
+Disallow: /api/
 
 # AI search / citation crawlers — explicitly welcomed (this is an AI-search tool!)
 User-agent: OAI-SearchBot
