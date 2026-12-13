@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en-US" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crawled – Currently Not Indexed: Fix or Wait? 40-URL Study</title>
+<meta name="description" content="Fix Crawled – currently not indexed in Google Search Console. Compare crawl dates, check rendered HTML and use our 40-URL audit to decide what to fix.">
+<link rel="canonical" href="https://www.seoglint.com/blog/crawled-currently-not-indexed.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5AB8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F15" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="SEOGlint">
+<meta property="og:title" content="Crawled – Currently Not Indexed: Fix or Wait? 40-URL Study">
+<meta property="og:description" content="39 of 40 SEOGlint URLs were indexed. See how we compared crawl dates, canonicals and live tests to decide what to fix for Crawled – currently not indexed.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.seoglint.com/blog/crawled-currently-not-indexed.html">
+<meta property="og:image" content="https://www.seoglint.com/blog/img/crawled-currently-not-indexed.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Grid of 40 squares: 39 blue for indexed URLs and one amber for the excluded URL">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-13">
+<meta property="article:modified_time" content="2026-12-13">
+<meta property="article:author" content="Muhammad Ilyas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Crawled – Currently Not Indexed: Fix or Wait? 40-URL Study">
+<meta name="twitter:description" content="39 of 40 SEOGlint URLs were indexed. See how we compared crawl dates, canonicals and live tests to decide what to fix for Crawled – currently not indexed.">
+<meta name="twitter:image" content="https://www.seoglint.com/blog/img/crawled-currently-not-indexed.webp">
+<meta name="twitter:image:alt" content="Grid of 40 squares: 39 blue for indexed URLs and one amber for the excluded URL">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://www.seoglint.com/blog/crawled-currently-not-indexed.html#article", "headline": "Crawled – Currently Not Indexed: How to Fix It or When to Wait", "description": "Fix Crawled – currently not indexed in Google Search Console. Compare crawl dates, check rendered HTML and use our 40-URL audit to decide what to fix.", "image": ["https://www.seoglint.com/blog/img/crawled-currently-not-indexed.webp"], "url": "https://www.seoglint.com/blog/crawled-currently-not-indexed.html", "mainEntityOfPage": "https://www.seoglint.com/blog/crawled-currently-not-indexed.html", "inLanguage": "en-US", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "wordCount": 3121, "author": {"@type": "Person", "name": "Muhammad Ilyas", "url": "https://www.seoglint.com/about.html", "jobTitle": "Founder of SEOGlint", "sameAs": ["https://www.linkedin.com/in/muhammad-ilyas-35a093320/"]}, "publisher": {"@type": "Organization", "@id": "https://www.seoglint.com/#organization", "name": "SEOGlint", "url": "https://www.seoglint.com/", "logo": {"@type": "ImageObject", "url": "https://www.seoglint.com/favicon-512x512.png", "width": 512, "height": 512}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.seoglint.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.seoglint.com/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Crawled – Currently Not Indexed", "item": "https://www.seoglint.com/blog/crawled-currently-not-indexed.html"}]}, {"@type": "FAQPage", "@id": "https://www.seoglint.com/blog/crawled-currently-not-indexed.html#faq", "mainEntity": [{"@type": "Question", "name": "My live test passes. Why is my page still not indexed?", "acceptedAnswer": {"@type": "Answer", "text": "A live test checks whether Google can access the current page. It cannot confirm index membership. Return to the stored URL Inspection result and compare the last crawl with your edit. If the crawl is older, save the live HTML as evidence of the change. If it is newer, check the selected canonical and main content."}}, {"@type": "Question", "name": "URL Inspection says “URL is on Google,” but the Pages report says otherwise. Which should I trust?", "acceptedAnswer": {"@type": "Answer", "text": "For one exact address, start with the stored URL Inspection result. Compare the protocol, hostname, trailing slash and parameters with the example in the Pages report. If they match and the preferred page is indexed, record both dates and let the grouped report refresh. Avoid changing a working page to clear an older entry."}}, {"@type": "Question", "name": "Why was my page indexed and then dropped?", "acceptedAnswer": {"@type": "Answer", "text": "Start with a date when the URL earned impressions. Save its current inspection, then compare the last known working version with the current page. Look for a changed canonical, missing main text or a new redirect. If several URLs dropped together, compare a page that stayed indexed on the same template. A temporary return after requesting indexing does not identify the cause."}}, {"@type": "Question", "name": "Only WordPress /feed/ URLs are excluded. Should I add noindex?", "acceptedAnswer": {"@type": "Answer", "text": "Inspect the article without /feed/ first. If it is indexed, open the feed address and confirm it serves the expected syndication feed. If you want searchers to find the article, that outcome may already be correct. Leave a working feed available to subscribers. An exclusion count alone is no reason to change its settings."}}, {"@type": "Question", "name": "What if URL Inspection says “URL is unknown to Google”?", "acceptedAnswer": {"@type": "Answer", "text": "Start with discovery. Verify the published address, link to it from an indexed page and include the preferred URL in your sitemap. Run a live test before requesting indexing. With “Crawled – currently not indexed,” you already have a recorded visit to investigate."}}, {"@type": "Question", "name": "Crawled – currently not indexed vs Discovered – currently not indexed", "acceptedAnswer": {"@type": "Answer", "text": "With Discovered, Google knows the URL but has yet to crawl it according to the report. With Crawled, a visit has already happened. "}}, {"@type": "Question", "name": "Can an HTTP 200 page still be missing from Google?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Our December 11 audit returned HTTP 200 for the title guide. The December 13 inspection still showed it outside the index. "}}, {"@type": "Question", "name": "What does “not indexed” mean for a product or article?", "acceptedAnswer": {"@type": "Answer", "text": "The message refers to the URLs in that group. For a store, check the main product address separately from a campaign link. The product may already be searchable under its clean address even though the campaign URL is excluded."}}, {"@type": "Question", "name": "What should I check on Blogger or Shopify?", "acceptedAnswer": {"@type": "Answer", "text": "On Blogger, compare a public post with its label archive. Check the post’s robots settings and inspect the post URL itself. On Shopify, compare the main product URL with a collection path or variant link. Confirm which address Google selected and whether it shows the product you want customers to reach."}}, {"@type": "Question", "name": "Does this status mean my page was penalized?", "acceptedAnswer": {"@type": "Answer", "text": "The status alone gives no evidence of a penalty. Check the Manual Actions report if you suspect one. Avoid deleting useful pages based on this label alone."}}, {"@type": "Question", "name": "How long does it take Google to index a page?", "acceptedAnswer": {"@type": "Answer", "text": "Google says a recrawl can take days to weeks. There is no guaranteed indexing deadline. Track the first recorded crawl after your change and the first inspection showing inclusion separately. A crawl timestamp cannot tell you the exact moment the page entered the index."}}, {"@type": "Question", "name": "Why is my website not showing up on Google?", "acceptedAnswer": {"@type": "Answer", "text": "Inspect the homepage and one article separately. If both are indexed, check impressions and queries in Search Console. If neither is indexed, check for sitewide indexing problems."}}]}]}</script>
+<style>
+:root{--bg:#E9F4FF;--surface:#fff;--surface-2:#D9ECFF;--ink:#0D1117;--ink-soft:#465A73;--ink-faint:#7C8DA6;--line:#CBE3FB;--blue:#5AB8F5;--blue-deep:#1287DE;--blue-soft:#E4F3FF;--yellow:#FFCB2D;--yellow-deep:#F2B705;--yellow-soft:#FFF3C9;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--r:18px;--shadow:0 12px 40px -12px rgba(18,135,222,.28)}
+:root[data-theme="dark"]{--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.68;-webkit-font-smoothing:antialiased}
+.wrap{max-width:800px;margin:0 auto;padding:0 22px}
+a{color:var(--blue-deep);text-decoration:none}a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--ink);position:relative;flex:none}
+.logo::before{content:"";position:absolute;inset:0;border-radius:50%;margin:8px;border:2.3px solid var(--blue)}
+.logo::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2.3px;background:var(--yellow);transform-origin:left;transform:translateY(-50%) rotate(-35deg);border-radius:2px}
+.btn{font-family:var(--sans);font-weight:700;font-size:14.5px;border-radius:12px;padding:11px 18px;cursor:pointer;border:2px solid transparent;display:inline-flex;align-items:center;gap:8px;transition:transform .12s,box-shadow .2s}
+.btn-y{background:var(--yellow);color:#141414;box-shadow:0 5px 0 var(--yellow-deep)}.btn-y:hover{transform:translateY(-1px);text-decoration:none}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}.btn-ghost:hover{background:var(--surface-2);text-decoration:none}
+.tgl{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-soft);width:38px;height:36px;border-radius:10px;cursor:pointer;font-size:15px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--blue-soft);color:var(--blue-deep);font-weight:700;font-size:13px;padding:6px 13px;border-radius:99px;margin:40px 0 14px}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.1;letter-spacing:-.03em;margin:0 0 12px}
+.meta{color:var(--ink-faint);font-size:14px;margin:0 0 10px}
+.lede{color:var(--ink-soft);font-size:19px;margin:0 0 8px}
+article{margin:26px 0 10px}
+article h2{font-size:clamp(21px,3.4vw,27px);font-weight:800;letter-spacing:-.02em;margin:34px 0 10px}
+article h3{font-size:18px;font-weight:800;margin:24px 0 6px}
+article p{color:var(--ink-soft);margin:0 0 14px}
+article ul,article ol{color:var(--ink-soft);padding-left:22px;margin:0 0 14px}article li{margin:7px 0}
+article code{background:var(--surface-2);padding:2px 6px;border-radius:5px;font-family:var(--mono);font-size:13px}
+article strong{color:var(--ink)}
+.keypoint{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:12px;padding:16px 18px;margin:0 0 20px}
+.keypoint p{margin:0}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15.5px}
+.faq p{padding:0 0 12px;color:var(--ink-soft)}
+.adbox{margin:26px 0;padding:10px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;text-align:center;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.adbox span{color:var(--ink-faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ctaband{background:var(--ink);color:#fff;border-radius:var(--r);padding:34px;text-align:center;margin:40px 0}
+.ctaband h3{font-size:clamp(21px,3.4vw,28px);font-weight:800;margin:0 0 8px}.ctaband h3 .hl{color:var(--yellow)}
+.ctaband p{color:#aebfd4;margin:0 0 20px}
+.related{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:30px 0}
+.related h4{margin:0 0 10px;font-size:15px}
+.related a{display:inline-block;margin:0 10px 8px 0;font-weight:600}
+footer{padding:32px 0;color:var(--ink-faint);font-size:13.5px;text-align:center;border-top:1px solid var(--line);margin-top:20px}
+footer a{color:var(--ink-soft)}
+.crumbs{font-size:13px;color:var(--ink-soft);padding:14px 0 0}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.crumbs li+li::before{content:'›';margin-right:6px;color:var(--ink-faint)}.crumbs a{color:var(--blue-deep);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.byline{font-size:14px;color:var(--ink-soft);margin:-4px 0 18px}.byline a{color:var(--blue-deep);text-decoration:none;font-weight:600}.byline a:hover{text-decoration:underline}
+.logo{background:url(/logo-mark.png) center/cover no-repeat!important}.logo::before,.logo::after{display:none!important}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 18px;margin:0 0 22px}.toc summary{cursor:pointer;font-weight:800;padding:12px 0;font-size:15.5px}.toc ol{margin:0 0 10px;padding-left:20px;columns:1}.toc li{margin:5px 0;font-size:14.5px}@media(min-width:700px){.toc ol{columns:2;column-gap:28px}}
+.tw{overflow-x:auto;margin:0 0 16px;-webkit-overflow-scrolling:touch}article table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface);border:1px solid var(--line)}article th,article td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}article th{background:var(--surface-2);color:var(--ink);font-size:13px}article td:first-child{color:var(--ink);font-weight:600}article tr:last-child td{border-bottom:0}
+.codewrap{margin:0 0 16px;border:1px solid #26303E;border-radius:12px;overflow:hidden;background:#0D1117}.codebar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 14px;background:#151A23;color:#93A4BC;font:600 12px var(--mono)}.copybtn{font:700 12px var(--sans);background:#1D2531;color:#EAF2FB;border:1px solid #2c3a4d;border-radius:8px;padding:5px 12px;cursor:pointer}.copybtn:hover{background:#26303E}.codewrap pre{margin:0;padding:14px 16px;overflow-x:auto;color:#E6EDF3;font:13px/1.6 var(--mono)}.codewrap pre code{background:none;padding:0;color:inherit;font-size:13px}
+.shot,.diagram{margin:0 0 20px}.shot img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}.shot figcaption,.diagram figcaption,.herofig figcaption{font-size:13px;color:var(--ink-faint);margin-top:8px}.herofig{margin:0 0 20px}.herofig img{width:100%;height:auto;border-radius:var(--r);display:block}
+.diagram svg{width:100%;height:auto;display:block}.dg-box{fill:var(--surface);stroke:var(--line);stroke-width:2}.dg-top{font:800 20px var(--sans);fill:var(--ink)}.dg-sub{font:500 13px var(--sans);fill:var(--ink-soft)}.dg-c1{fill:#5AB8F5;fill-opacity:.35;stroke:#1287DE;stroke-width:2}.dg-c2{fill:#FFCB2D;fill-opacity:.38;stroke:#F2B705;stroke-width:2}.dg-c3{fill:#6CC4FF;fill-opacity:.25;stroke:#1287DE;stroke-width:2;stroke-dasharray:5 4}.dg-l{font:800 20px var(--sans);fill:var(--ink)}.dg-s{font:500 12px var(--sans);fill:var(--ink-soft)}
+.chkwrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 20px}ul.chk{list-style:none;padding:0;margin:0}ul.chk li{margin:6px 0}ul.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;color:var(--ink-soft)}ul.chk input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--blue-deep)}ul.chk input:checked+span{text-decoration:line-through;opacity:.65}.chkprog{font-weight:700;color:var(--ink);margin:0 0 10px!important}.chktools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.author{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:0 0 20px}.author p{margin:6px 0 0;color:var(--ink-soft)}
+article h2.faqh{margin-top:34px}.faq details[open] summary{color:var(--blue-deep)}
+@media print{body.pc *{visibility:hidden}body.pc #checklist-wrap,body.pc #checklist-wrap *{visibility:visible}body.pc #checklist-wrap{position:absolute;left:0;top:0;width:100%;border:0}body.pc .chktools{display:none}}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="Muhammad Ilyas">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5149192401268270"
+     crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5149192401268270">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WY46K3N8J3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WY46K3N8J3');
+</script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="809MygusmVxxAMGEOR6kvw" async></script>
+<style>.herofig{margin:0 0 22px}.herofig img{width:100%;height:auto;display:block;border-radius:var(--r);border:1px solid var(--line)}pre.codeblk{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;font-size:13px;line-height:1.5}article code{overflow-wrap:anywhere}
+article fieldset{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:20px 0;min-width:0}article legend{padding:0 6px;max-width:100%}article label{display:block;font-weight:600;margin:12px 0 6px}article select,article input{display:block;width:100%;min-height:44px;padding:10px;font:inherit;font-size:16px;border-radius:8px;border:1px solid var(--line);background:var(--bg,#fff);color:inherit}article output{display:block;font-weight:600;margin-top:14px;line-height:1.5}article fieldset .btn{margin-top:14px}
+article figure{margin:22px 0;border:1px solid var(--line);border-radius:var(--r);padding:18px}article figure.herofig{border:0;padding:0}article figcaption{font-size:14px;color:var(--ink-faint);margin-bottom:8px}.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:6px;margin:14px 0;max-width:360px}.dots i{background:#146199;border-radius:4px;aspect-ratio:1}.dots i:last-child{background:#ffd150;border:2px dashed #523d00}article caption{text-align:left;font-size:14px;color:var(--ink-faint);padding:0 0 8px}@media print{article fieldset{display:none}}</style>
+<body>
+<nav><div class="wrap nav">
+  <a class="brand" href="/"><span class="logo"></span>SEOGlint</a>
+  <div style="display:flex;gap:10px;align-items:center">
+    <a href="/blog.html" style="font-weight:600;font-size:14px;color:var(--ink-soft)">Blog</a>
+    <button class="tgl" id="theme" title="Theme">◐</button>
+    <a href="/" class="btn btn-ghost">Audit a page</a>
+  </div>
+</div></nav>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog.html">Blog</a></li><li aria-current="page">How to Fix Crawled – Currently Not Indexed</li></ol></nav></div>
+<main class="wrap">
+<span class="eyebrow">Technical SEO</span>
+<h1>Crawled – Currently Not Indexed: How to Fix It or When to Wait</h1>
+<p class="byline">By <a href="/about.html" rel="author">Muhammad Ilyas</a>, Founder of SEOGlint</p>
+<p class="meta">Blog · Published <time datetime="2026-12-13">December 13, 2026</time> · Updated <time datetime="2026-12-13">December 13, 2026</time> · 14 min read</p>
+<figure class="herofig"><img src="/blog/img/crawled-currently-not-indexed-800.webp" srcset="/blog/img/crawled-currently-not-indexed-800.webp 800w, /blog/img/crawled-currently-not-indexed.webp 1200w" sizes="(max-width: 800px) 100vw, 756px" alt="Grid of 40 squares: 39 blue for indexed URLs and one amber for the excluded URL" title="Crawled currently not indexed: 40-URL study" width="1200" height="630" fetchpriority="high" loading="eager" decoding="async"></figure><article><div class="keypoint"><p><strong>What does “Crawled – currently not indexed” mean?</strong> Google fetched your URL but hadn’t added it to the index when the report was updated. Before editing anything, check whether the last crawl happened after your last change. If it came earlier, the stored result cannot tell you whether the fix worked.</p></div><p><em>Data collected December 11–13, 2026 from SEOGlint’s own Search Console inspection records. CSV files are linked below.</em></p><div aria-label="Table of contents" class="toc" role="navigation"><details open=""><summary>In this guide</summary><ol><li><a href="#why-is-my-page-crawled-but-currently-not-indexed">Why is my page crawled but currently not indexed?</a></li><li><a href="#next">What should you check next?</a></li><li><a href="#audit">Two pages, the same crawl timestamp and different outcomes</a></li><li><a href="#three-pages-passed-the-same-checks-only-two-were-indexed">Three pages passed the same checks. Only two were indexed.</a></li><li><a href="#diagnosis">How to check if a page is indexed by Google</a></li><li><a href="#fix">Crawled – Currently Not Indexed: How to Fix One URL</a></li><li><a href="#examples">Three situations that call for different fixes</a></li><li><a href="#how-to-diagnose-google-indexing-issues-across-hundreds-of-urls">How to diagnose Google indexing issues across hundreds of URLs</a></li><li><a href="#request">How to request indexing in Google Search Console</a></li><li><a href="#failed">Why did “Validate Fix” fail for Crawled – currently not indexed?</a></li><li><a href="#performance">How to tell whether the fix worked</a></li><li><a href="#ai">Can a page appear in Google AI Overviews before it is indexed?</a></li><li><a href="#questions">Why do Search Console reports disagree?</a></li><li><a href="#other-indexing-questions">Other indexing questions</a></li></ol></details></div>
+
+<p><strong>What is the difference between crawling and indexing?</strong> Crawling retrieves a page. Indexing involves processing its content and deciding whether to store it for search. A successful fetch confirms only the first step.</p>
+<h2 id="why-is-my-page-crawled-but-currently-not-indexed">Why is my page crawled but currently not indexed?</h2>
+<p>The status alone cannot tell you why. Inspect the exact URL, compare the last crawl with your deployment time and look for a distinctive sentence in the live HTML. If the text is present, compare the selected canonical and the closest indexed page.</p>
+
+<h2 id="next">What should you check next?</h2>
+<p>Choose the closest match from your stored URL Inspection report.</p>
+<fieldset><label for="status">What does your inspection show?</label>
+<select id="status"><option>URL unknown or discovered only</option><option>Live test passes, still excluded</option><option>Fetch failed or access blocked</option><option>Indexing prohibited</option><option>Different canonical selected</option><option>Last crawl before my edit</option><option>Later crawl, still excluded</option><option>URL already indexed</option></select>
+<button type="button" id="check" class="btn btn-y" style="color:#141414">Show next step</button><output id="answer" aria-live="polite"></output><a id="route" hidden>Read the relevant steps →</a></fieldset>
+
+<h2 id="audit">Two pages, the same crawl timestamp and different outcomes</h2>
+<p>Our crawler got HTTP 200 responses from all 40 sitemap URLs on December 11. All 40 had matching canonical records. Those two checks alone couldn’t identify the one page missing from Google’s index.</p>
+<figure><figcaption>December 11, 2026 · SEOGlint sitemap sample</figcaption><div class="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b>39 of 40 indexed (97.5%)</b> · One excluded URL, the title length guide. Each square represents one URL.</figure>
+<p>Five of those URLs had a last crawl dated December 10. Here they are in time order, including the two with identical timestamps.</p>
+<div class="tw"><table><caption>December 11 audit · last crawl on December 10, 2026</caption><thead><tr><th>Page</th><th>Time in UTC</th><th>Indexed?</th></tr></thead><tbody>
+<tr><td>Keyword density checker</td><td>05:10:15</td><td>Yes</td></tr>
+<tr><td>Title tag checker</td><td>12:39:58</td><td>Yes</td></tr>
+<tr><td>Blog home</td><td>12:44:06</td><td>Yes</td></tr>
+<tr><td><strong>Title length guide</strong></td><td><strong>12:44:06</strong></td><td><strong>No</strong></td></tr>
+<tr><td>Google AI search guide</td><td>12:44:54</td><td>Yes</td></tr></tbody></table></div>
+<p>The title tag checker was crawled four minutes and eight seconds earlier. Both it and the blog home were indexed. Neither timestamp tells us when those pages first entered the index.</p>
+<p><strong>What you can repeat.</strong> Export a group of URLs, sort by last crawl and keep the indexed rows beside the excluded ones. A report filtered to excluded pages alone would have hidden both comparisons. If you can, choose pages with a similar age, purpose and template.</p>
+<p><a href="/data/seoglint-canonical-audit-40-urls.csv" download>Download all 40 audit rows</a> · <a href="/data/seoglint-indexing-evidence.csv" download>Download the four inspection records</a>. Blank fields in the first inspection mean those details were not recorded in that export. The second file includes a repeat observation of the title guide.</p>
+<h2 id="three-pages-passed-the-same-checks-only-two-were-indexed">Three pages passed the same checks. Only two were indexed.</h2>
+<p>On December 13, we compared the excluded guide with two newer articles using stored URL Inspection records. Times are UTC. These records reflect past crawls.</p>
+<div class="tw"><table><thead><tr><th>SEOGlint article</th><th>Last reported crawl</th><th>Index status on Dec 13</th></tr></thead><tbody>
+<tr><td><a href="/blog/seo-title-length.html">SEO title length</a></td><td>Dec 10<br>12:44:06</td><td>Crawled, currently not indexed</td></tr>
+<tr><td><a href="/blog/alternate-page-with-proper-canonical-tag.html">Alternate page with proper canonical tag</a></td><td>Dec 11<br>07:27:30</td><td>Submitted and indexed</td></tr>
+<tr><td><a href="/blog/schema-markup-validator-vs-rich-results-test.html">Schema validator comparison</a></td><td>Dec 12<br>03:49:37</td><td>Submitted and indexed</td></tr>
+</tbody></table></div>
+<p>For all three URLs, Google reported a successful mobile fetch. Crawling and indexing were allowed. Each page declared itself as canonical, and Google selected that same URL. The title guide also appeared in the sitemap listed in its inspection record.</p>
+<p>On December 11 and 13, the title guide showed the same last crawl, December 10 at 12:44:06 UTC. Two inspections gave us one unchanged crawl record. Changing a canonical that Google already accepted would have addressed the wrong problem.</p>
+<p><strong>What we don’t know</strong> is why Google left the guide out. These records don’t contain a content quality score. They also don’t show whether a visitor found the guide helpful. The records also do not show whether “Request indexing” was used for each page, so that is another difference we cannot rule out. Three deliberately chosen pages cannot establish a sitewide indexing rate or prove that one article format performs better.</p>
+<h2 id="diagnosis">How to check if a page is indexed by Google</h2>
+<p>Open the <strong>Page indexing report</strong> under Indexing → Pages. Under the reasons pages aren’t indexed, select <strong>Crawled – currently not indexed</strong>. Choose one example URL that you actually want searchers to land on. Copy the complete address, including any query parameters, into the Google Search Console URL Inspection tool. Read the stored verdict before starting a live test. </p>
+
+<div class="tw"><table><thead><tr><th>Inspection field</th><th>What to look for</th><th>What it cannot prove</th></tr></thead><tbody>
+<tr><td>Last crawl</td><td>Was it after the update?</td><td>When indexing happened</td></tr>
+<tr><td>Crawl allowed?</td><td>Whether robots.txt permitted access</td><td>That the server returned the intended content</td></tr>
+<tr><td>Page fetch</td><td>Did Google retrieve a response?</td><td>That the article body rendered correctly</td></tr>
+<tr><td>Indexing allowed?</td><td>Whether Google found a directive blocking indexing</td><td>That Google chose to include the page</td></tr>
+<tr><td>Google-selected canonical</td><td>Which address Google chose, when reported</td><td>That the page ranks for your target query</td></tr></tbody></table></div>
+
+<h2 id="fix">Crawled – Currently Not Indexed: How to Fix One URL</h2><p>Start with the earliest check that fails. Record what changed before trying a second fix.</p>
+<h3>1. Check which version Google could have seen</h3>
+<p>Open the exact URL in Google Search Console. Expand Page indexing and record the last crawl. Find the deployment time in your CMS or release history. Convert both timestamps to the same time zone.</p>
+
+<fieldset id="timeline"><legend><strong>Did the reported crawl follow your edit?</strong></legend>
+<p>Use the same time zone for both values. Include seconds if available. </p>
+<label for="edit">When the change went live</label><input id="edit" type="datetime-local" step="1">
+<label for="crawl">Last crawl in URL Inspection</label><input id="crawl" type="datetime-local" step="1">
+<p><button id="compare" type="button" class="btn btn-y" style="color:#141414">Compare timestamps</button></p><output id="timing" aria-live="polite"></output></fieldset>
+
+<h3>2. Compare the stored result with a live test</h3>
+<p>Use <strong>Test live URL</strong> to check what Google can retrieve now. Open the tested page and search its rendered HTML for a distinctive sentence from the updated section. Pick a phrase that appears only in the article, away from the navigation and footer.</p>
+<ul><li><strong>The phrase is missing.</strong> Compare the public page while signed out. Check whether a consent prompt, delayed script or unpublished CMS revision keeps the content from appearing.</li>
+<li><strong>The phrase appears, but the last crawl predates the edit.</strong> Save the live result and the deployment time. A later crawl will give you a better comparison.</li>
+<li><strong>The phrase appears and a later crawl is recorded.</strong> Check the selected canonical again. If it still matches, review what a visitor can accomplish on this page.</li></ul>
+<p>See the difference between live and stored results in Google’s <a href="https://support.google.com/webmasters/answer/9012289?hl=en" rel="noopener" target="_blank">URL Inspection documentation</a>.</p>
+<h3 id="content">3. Compare the page with its closest alternative</h3>
+<p>For our title guide, the first comparison we would make is with our <a href="/title-tag-checker.html">title tag checker</a>. A tool and a guide can both answer questions about title length. Give each a clear job.</p>
+<div class="tw"><table><thead><tr><th>Reader’s task</th><th>Where it belongs</th></tr></thead><tbody>
+<tr><td>Check a title I already wrote</td><td>The checker should accept the title and show the measurement.</td></tr>
+<tr><td>Decide which words to remove</td><td>The guide should show an edit and explain what meaning it preserves.</td></tr>
+<tr><td>Verify the revised title</td><td>The guide should link directly to the checker beside the example.</td></tr>
+</tbody></table></div>
+
+
+<h3>4. Check internal links to the article</h3>
+<p>Start on a related page and follow the links a visitor would use. For a title guide, look near the checker’s result where someone might ask how to improve a title. A link labeled “See how to shorten a title without losing the main search phrase” gives that reader a reason to continue.</p>
+<p>Our inspection listed a sitemap as a referring source for the title guide. The list alone cannot establish that the article has no internal links. Verify the navigation before calling a page orphaned.</p>
+<h2 id="examples">Three situations that call for different fixes</h2>
+<p>These examples illustrate what can change after a crawl. They are troubleshooting scenarios, separate from the SEOGlint observations. A new inspection may report a more specific exclusion reason.</p>
+<h3 id="blocked">A WordPress article shows an unexpected noindex directive</h3>
+<p>Imagine an editor copied a private campaign page to create a public guide. The guide appears in the navigation, yet the live test reports that indexing is blocked. Look in the page source for a robots directive and inspect the final document’s response headers in your browser’s Network panel.</p>
+<pre class="codeblk"><code>&lt;meta name="robots" content="noindex"&gt;</code></pre>
+<p>The server can send the same instruction through an HTTP header.</p>
+<pre class="codeblk"><code>X-Robots-Tag: noindex</code></pre>
+<p>Check the post’s search visibility setting, the SEO plugin and any server rule applying to the directory. Correct the source of the unintended instruction. Clear the relevant cache and verify that the directive is gone from both places. Preserve deliberate restrictions on private pages.</p>
+<p>Adding an <code>index</code> tag beside a conflicting <code>noindex</code> leaves the restrictive instruction in place. Blocking the page in robots.txt can also prevent Google from seeing a changed directive. See <a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing" rel="noopener" target="_blank">Google’s noindex documentation</a>.</p>
+<h3>Can an empty product page trigger a soft 404?</h3>
+<p>The header, menu and footer load. The product request fails, leaving “Loading…” where the item should be. A simple HTTP checker reports success. Search the rendered HTML for a product-specific identifier and a sentence from the description. Compare a working product on the same template.</p>
+<p>If the failing page lacks both values, investigate the product feed, script errors and access to required resources. Restore the main content and check it again in the tested HTML. An empty or error-like page can also lead to a <a href="https://developers.google.com/search/docs/crawling-indexing/http-network-errors" rel="noopener" target="_blank">soft 404</a> classification. Our title guide had no recorded soft 404 verdict.</p>
+<h3 id="canonical">Two collection URLs show almost the same products</h3>
+<p>Compare <code>/chairs/</code> with <code>/chairs/?sort=price</code>. When the only difference is sort order, a shopper may need the control while searchers need just one landing page. Check whether the preferred collection is indexed and whether internal links and the sitemap point to it.</p>
+<p><strong>Alternate page with proper canonical tag</strong> can be the intended outcome for a sorting URL. <a href="/blog/alternate-page-with-proper-canonical-tag.html">See three real examples</a>.</p>
+<p><strong>Duplicate, Google chose different canonical than user</strong> means Google selected another address. Compare the <a href="/canonical-tag-checker.html">declared canonical</a>, Google’s choice and both pages’ content. If the pages serve different needs, check whether the template points both to the same parent.</p>
+<h2 id="how-to-diagnose-google-indexing-issues-across-hundreds-of-urls">How to diagnose Google indexing issues across hundreds of URLs</h2>
+<p>Group the addresses by template, then compare an affected page with an indexed page from each group. Start with a small sample you can inspect manually. A useful first pass might include a new article, an older article, a product and a filtered collection.</p>
+<ul><li><strong>One template stands out.</strong> Compare its rendered content, canonical and robots settings against a working example. Check which release changed that template.</li>
+<li><strong>Only tracking or sort URLs appear.</strong> Verify the clean destinations before spending time on the variants.</li>
+<li><strong>Important pages across several templates disappear together.</strong> Check shared changes such as a migration, CDN rule or deployment. Compare dates against the last successful crawl for each page.</li></ul>
+<p>For navigation, verify that important destinations use an actual link such as <code>&lt;a href="/guides/"&gt;Guides&lt;/a&gt;</code>. A card that responds only to a JavaScript click can be harder to discover. See <a href="https://developers.google.com/search/docs/crawling-indexing/links-crawlable" rel="noopener" target="_blank">Google’s crawlable link examples</a>.</p>
+
+<h2 id="request">How to request indexing in Google Search Console</h2>
+<p>Google’s <a href="https://support.google.com/webmasters/answer/7440203?hl=en" rel="noopener" target="_blank">Page indexing report</a> says there is no need to resubmit an unchanged URL simply because it has this status. After a substantial update, you can request indexing through URL Inspection. Google’s <a href="https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl" rel="noopener" target="_blank">recrawl guidance</a> explains that repeat requests for the same address won’t speed up crawling.</p>
+<ol><li>Choose the correct property in Search Console. Paste the full preferred URL into the inspection bar.</li><li>Run <strong>Test live URL</strong>. Confirm that the updated article appears in the tested HTML and indexing is allowed.</li><li>Return to the inspection result and select <strong>Request indexing</strong> if available. Record the request time separately from the last crawl.</li></ol>
+<h2 id="failed">Why did “Validate Fix” fail for Crawled – currently not indexed?</h2>
+<p>Open the issue in the Page indexing report and view the validation details. A failed validation means Google found an instance of the issue during its checks. It doesn’t establish that every page failed or identify the underlying cause. Inspect the URL listed in the failure before restarting the process.</p>
+<ol><li><strong>Check the affected address.</strong> If you edited a product page but the failure lists a filtered collection, investigate that collection separately. Decide which URL should appear in search.</li>
+<li><strong>Compare the timestamps.</strong> Record when the change was published, the reported crawl time and the validation result. A stored crawl that predates your edit cannot establish what the newer version contained.</li>
+<li><strong>Verify the change across the affected group.</strong> If a template caused the problem, check other pages using it. Restart validation only after the previous run has ended and you have addressed the relevant examples. See <a href="https://support.google.com/webmasters/answer/7440203?hl=en" rel="noopener" target="_blank">Google’s validation process</a>.</li></ol>
+
+<h3>Should I use Request Indexing or Validate Fix?</h3>
+<p>Use Request Indexing in URL Inspection to ask Google to revisit a specific updated page. Use Validate Fix, where available, to have Google recheck an issue across affected URLs. Neither action guarantees inclusion. If the clean URL is indexed and the excluded examples are intentional duplicates, there may be nothing to fix.</p>
+<h2 id="performance">How to tell whether the fix worked</h2>
+<p>Verify template changes on a second page before applying them more widely.</p>
+<div class="tw"><table><thead><tr><th>Milestone</th><th>Evidence to save</th></tr></thead><tbody>
+<tr><td>Fix deployed</td><td>Timestamp and a distinctive line visible in the updated HTML.</td></tr>
+<tr><td>Google revisited</td><td>A later crawl time and the crawled content, if available.</td></tr>
+<tr><td>Intended page indexed</td><td>Stored inspection showing inclusion for the preferred address.</td></tr>
+<tr><td>Searchers found it</td><td>Performance data filtered to that URL, with the date range and queries recorded.</td></tr></tbody></table></div>
+<p><a href="/data/indexing-tracker-template.csv" download>Download the blank indexing tracker</a>. Add a new row at each inspection so you can compare observations instead of overwriting the previous result.</p>
+<h2 id="ai">Can a page appear in Google AI Overviews before it is indexed?</h2>
+<p>Google requires a page to be indexed and eligible for a search snippet before it can appear as a supporting link in AI Overviews or AI Mode. Check the preferred URL first. Once it is indexed, look for unintended <code>nosnippet</code> or <code>max-snippet:0</code> restrictions. Keep key findings in readable text beside any charts.</p>
+<p>Eligibility does not guarantee a citation. Google’s <a href="https://developers.google.com/search/docs/appearance/ai-features" rel="noopener" target="_blank">AI search guidance</a> requires no special AI markup. Other search services have their own discovery systems.</p>
+
+<h2 id="questions">Why do Search Console reports disagree?</h2>
+<h3>My live test passes. Why is my page still not indexed?</h3>
+<p>A live test checks whether Google can access the current page. It cannot confirm index membership. Return to the stored URL Inspection result and compare the last crawl with your edit. If the crawl is older, save the live HTML as evidence of the change. If it is newer, check the selected canonical and main content.</p>
+<h3>URL Inspection says “URL is on Google,” but the Pages report says otherwise. Which should I trust?</h3>
+<p>For one exact address, start with the stored URL Inspection result. Compare the protocol, hostname, trailing slash and parameters with the example in the Pages report. If they match and the preferred page is indexed, record both dates and let the grouped report refresh. Avoid changing a working page to clear an older entry.</p>
+<h3>Why was my page indexed and then dropped?</h3>
+<p>Start with a date when the URL earned impressions. Save its current inspection, then compare the last known working version with the current page. Look for a changed canonical, missing main text or a new redirect. If several URLs dropped together, compare a page that stayed indexed on the same template. A temporary return after requesting indexing does not identify the cause.</p>
+<h3>Only WordPress /feed/ URLs are excluded. Should I add noindex?</h3>
+<p>Inspect the article without <code>/feed/</code> first. If it is indexed, open the feed address and confirm it serves the expected syndication feed. If you want searchers to find the article, that outcome may already be correct. Leave a working feed available to subscribers. An exclusion count alone is no reason to change its settings.</p>
+<h2 id="other-indexing-questions">Other indexing questions</h2>
+<h3 id="discovery">What if URL Inspection says “URL is unknown to Google”?</h3>
+<p>Start with discovery. Verify the published address, link to it from an indexed page and include the preferred URL in your sitemap. Run a live test before requesting indexing. With “Crawled – currently not indexed,” you already have a recorded visit to investigate.</p>
+<h3>Crawled – currently not indexed vs Discovered – currently not indexed</h3><p>With Discovered, Google knows the URL but has yet to crawl it according to the report. With Crawled, a visit has already happened. </p>
+<h3>Can an HTTP 200 page still be missing from Google?</h3><p>Yes. Our December 11 audit returned HTTP 200 for the title guide. The December 13 inspection still showed it outside the index. </p>
+<h3>What does “not indexed” mean for a product or article?</h3>
+<p>The message refers to the URLs in that group. For a store, check the main product address separately from a campaign link. The product may already be searchable under its clean address even though the campaign URL is excluded.</p>
+<h3>What should I check on Blogger or Shopify?</h3>
+<p>On Blogger, compare a public post with its label archive. Check the post’s robots settings and inspect the post URL itself. On Shopify, compare the main product URL with a collection path or variant link. Confirm which address Google selected and whether it shows the product you want customers to reach.</p>
+<h3>Does this status mean my page was penalized?</h3><p>The status alone gives no evidence of a penalty. Check the Manual Actions report if you suspect one. Avoid deleting useful pages based on this label alone.</p>
+<h3>How long does it take Google to index a page?</h3><p>Google says a <a href="https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl" rel="noopener" target="_blank">recrawl can take days to weeks</a>. There is no guaranteed indexing deadline. Track the first recorded crawl after your change and the first inspection showing inclusion separately. A crawl timestamp cannot tell you the exact moment the page entered the index.</p>
+<div class="keypoint"><p><strong>Our next check</strong> is whether the title guide’s last crawl moves beyond December 10 at 12:44:06 UTC. Until then, the two inspections document one unchanged crawl record. We have no confirmed recovery to report.</p></div>
+<h3>Why is my website not showing up on Google?</h3>
+<p>Inspect the homepage and one article separately. If both are indexed, check impressions and queries in Search Console. If neither is indexed, <a href="/blog/website-not-showing-on-google.html">check for sitewide indexing problems</a>.</p>
+</article><div class="related"><h4>Related guides and free tools</h4><a href="/blog/alternate-page-with-proper-canonical-tag.html">Alternate page with proper canonical tag</a><a href="/blog/website-not-showing-on-google.html">Website not showing on Google</a><a href="/blog/seo-title-length.html">SEO title length guide</a><a href="/canonical-tag-checker.html">Canonical tag checker</a><a href="/sitemap-checker.html">Sitemap checker</a><a href="/free-seo-tools.html">All free SEO tools</a></div><aside class="author"><b>About the author</b><p><a href="/about.html" rel="author">Muhammad Ilyas</a> is the founder of SEOGlint, a free website checker for SEO, technical issues and AI search readiness.</p></aside><div class="ctaband"><h3>Find indexing problems <span class="hl">for free</span></h3><p>Run a free audit and check your canonical, sitemap and robots settings in one place.</p><a href="/free-seo-tools.html" class="btn btn-y" style="color:#141414">Open the free SEO tools</a></div>
+</main>
+<footer class="wrap" style="padding:32px 22px;text-align:center;font-size:13px;color:var(--ink-faint);border-top:1px solid var(--line);margin-top:48px"><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-bottom:12px"><a href="/" style="color:var(--ink-soft)">Home</a><a href="/free-seo-tools.html" style="color:var(--ink-soft)">Free SEO Tools</a><a href="/blog.html" style="color:var(--ink-soft)">Blog</a><a href="/about.html" style="color:var(--ink-soft)">About</a><a href="/contact.html" style="color:var(--ink-soft)">Contact</a><a href="/privacy.html" style="color:var(--ink-soft)">Privacy</a><a href="/terms.html" style="color:var(--ink-soft)">Terms</a></div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:12px;font-size:12px" aria-label="SEOGlint on social media and developer platforms"><a href="https://github.com/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">GitHub</a><a href="https://github.com/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">GitHub (official)</a><a href="https://x.com/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">X</a><a href="https://www.linkedin.com/company/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">LinkedIn</a><a href="https://www.facebook.com/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Facebook</a><a href="https://www.instagram.com/seoglintofficial/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Instagram</a><a href="https://www.pinterest.com/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Pinterest</a><a href="https://www.threads.net/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Threads</a><a href="https://bsky.app/profile/seoglintofficial.bsky.social" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Bluesky</a><a href="https://medium.com/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Medium</a><a href="https://substack.com/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Substack</a><a href="https://dev.to/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">DEV</a><a href="https://hackernoon.com/u/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">HackerNoon</a><a href="https://www.indiehackers.com/product/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Indie Hackers</a><a href="https://peerlist.io/seoglint66" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Peerlist</a><a href="https://www.quora.com/profile/Seo-Glint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Quora</a><a href="https://flipboard.com/@SeoGlint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Flipboard</a></div><p style="margin:0">&copy; 2026 SEOGlint &mdash; Free SEO, GEO &amp; AEO Audit Tool.</p></footer>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme');try{var s=localStorage.getItem('sl');if(s)r.setAttribute('data-theme',s)}catch(e){}if(b)b.onclick=function(){var n=(r.getAttribute('data-theme')||'light')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('sl',n)}catch(e){}}})();
+</script>
+<script>
+
+const targets=['discovery','questions','diagnosis','blocked','canonical','timeline','content','performance'];
+const tips=['Check that the preferred address is public, linked and listed in your sitemap.','Read the stored verdict. A successful live test alone cannot establish whether the page is indexed.','Check the final HTTP response and crawl permissions. Run a live test after fixing unintended blocks.','Review the robots meta tag and X-Robots-Tag header. Remove noindex only if the page should appear in search.','Inspect both addresses. If the chosen page is the intended equivalent, you may need no change.','Check the updated text in the live test. Record the edit time and compare it with a later crawl.','Compare the rendered main content, closest competing page and internal links. Document one useful improvement.','Switch to the Performance report. Check queries, impressions and position for the exact page.'];
+const el=id=>document.getElementById(id);
+el('check').onclick=()=>{const i=el('status').selectedIndex;el('answer').textContent=tips[i];el('route').href='#'+targets[i];el('route').hidden=false};
+el('status').onchange=()=>{el('answer').textContent='';el('route').hidden=true}
+
+
+function timing(a,b){
+if(!Number.isFinite(a)||!Number.isFinite(b))return 'Enter both timestamps first.';
+if(a===b)return 'The times match at the precision entered. Check the rendered content before drawing a conclusion.';
+if(b<a)return 'The crawl came first. Check the updated content with a live test and record the next crawl.';
+return 'The crawl came after the edit. Check the crawled HTML if available. A cache could still have served the older version.';
+}
+document.getElementById('compare').onclick=()=>{document.getElementById('timing').textContent=timing(document.getElementById('edit').valueAsNumber,document.getElementById('crawl').valueAsNumber)}
+
+</script>
+</body>
+</html>

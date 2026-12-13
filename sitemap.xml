@@ -29,6 +29,13 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.seoglint.com/blog/crawled-currently-not-indexed.html</loc>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/crawled-currently-not-indexed.webp</image:loc></image:image>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.seoglint.com/blog/schema-markup-validator-vs-rich-results-test.html</loc>
     <image:image><image:loc>https://www.seoglint.com/blog/img/schema-validator-vs-rich-results-test.webp</image:loc></image:image>
     <image:image><image:loc>https://www.seoglint.com/blog/img/google-rich-results-test-no-items-detected.webp</image:loc></image:image>
