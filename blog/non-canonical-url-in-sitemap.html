@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en-US" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Non-Canonical URL in Sitemap: How to Fix It + Free Tool</title>
+<meta name="description" content="Fix a non-canonical URL in your sitemap: compare up to 500 URLs, find canonical chains and loops, and decide when to change the tag or the XML.">
+<link rel="canonical" href="https://www.seoglint.com/blog/non-canonical-url-in-sitemap.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5AB8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F15" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="SEOGlint">
+<meta property="og:title" content="Non-Canonical URL in Sitemap: How to Fix It + Free Tool">
+<meta property="og:description" content="Decide whether to change the canonical tag, update the XML or keep a useful alternate page. Compare up to 500 sitemap URLs in your browser.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.seoglint.com/blog/non-canonical-url-in-sitemap.html">
+<meta property="og:image" content="https://www.seoglint.com/blog/img/non-canonical-url-in-sitemap.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three different answers: the XML sitemap is what you list, the canonical tag is what you prefer, and Google selection is what Google chose">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-15">
+<meta property="article:modified_time" content="2026-12-15">
+<meta property="article:author" content="Muhammad Ilyas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Non-Canonical URL in Sitemap: How to Fix It + Free Tool">
+<meta name="twitter:description" content="Decide whether to change the canonical tag, update the XML or keep a useful alternate page. Compare up to 500 sitemap URLs in your browser.">
+<meta name="twitter:image" content="https://www.seoglint.com/blog/img/non-canonical-url-in-sitemap.webp">
+<meta name="twitter:image:alt" content="Three different answers: the XML sitemap is what you list, the canonical tag is what you prefer, and Google selection is what Google chose">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://www.seoglint.com/blog/non-canonical-url-in-sitemap.html#article", "headline": "How to Fix a Non-Canonical URL in Your Sitemap", "description": "Fix a non-canonical URL in your sitemap: compare up to 500 URLs, find canonical chains and loops, and decide when to change the tag or the XML.", "image": ["https://www.seoglint.com/blog/img/non-canonical-url-in-sitemap.webp"], "url": "https://www.seoglint.com/blog/non-canonical-url-in-sitemap.html", "mainEntityOfPage": "https://www.seoglint.com/blog/non-canonical-url-in-sitemap.html", "inLanguage": "en-US", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "wordCount": 4183, "author": {"@type": "Person", "name": "Muhammad Ilyas", "url": "https://www.seoglint.com/about.html", "jobTitle": "Founder of SEOGlint", "sameAs": ["https://www.linkedin.com/in/muhammad-ilyas-35a093320/"]}, "publisher": {"@type": "Organization", "@id": "https://www.seoglint.com/#organization", "name": "SEOGlint", "url": "https://www.seoglint.com/", "logo": {"@type": "ImageObject", "url": "https://www.seoglint.com/favicon-512x512.png", "width": 512, "height": 512}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.seoglint.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.seoglint.com/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Non-Canonical URL in Sitemap", "item": "https://www.seoglint.com/blog/non-canonical-url-in-sitemap.html"}]}, {"@type": "FAQPage", "@id": "https://www.seoglint.com/blog/non-canonical-url-in-sitemap.html#faq", "mainEntity": [{"@type": "Question", "name": "How long does it take for a canonical change to take effect?", "acceptedAnswer": {"@type": "Answer", "text": "Google has to crawl the page again before it can see the new tag, and a recrawl can take days to weeks. Record the deployment date, then compare it with the last crawl date in URL Inspection before deciding the fix failed."}}, {"@type": "Question", "name": "Should a canonical URL be absolute or relative?", "acceptedAnswer": {"@type": "Answer", "text": "Google supports both, but an absolute URL with the protocol and host leaves no room for a template to resolve it against the wrong base. Use the full address, and match the protocol, host and trailing slash exactly."}}, {"@type": "Question", "name": "Is a non-canonical URL in a sitemap an error?", "acceptedAnswer": {"@type": "Answer", "text": "Not by itself. It is a warning that two of your own signals disagree. When the canonical target is the page you want in search, list that target and the warning is resolved. When the flagged page deserves its own result, the tag is what needs changing."}}, {"@type": "Question", "name": "Can a sitemap override a canonical tag?", "acceptedAnswer": {"@type": "Answer", "text": "No reliable override exists. Sitemap inclusion is a weaker signal. If you want Google to prefer a different page, make the canonical declaration, permanent redirects where appropriate, internal links and sitemap consistent."}}, {"@type": "Question", "name": "Can a non-canonical URL still appear in Google?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A URL you consider secondary can be selected by Google. Inspect both addresses to identify the chosen version. When Google selects the intended main page, exclusion of the duplicate is usually expected."}}, {"@type": "Question", "name": "Should I redirect every non-canonical URL?", "acceptedAnswer": {"@type": "Answer", "text": "No. A useful alternate such as a printable view may need to remain accessible. A permanent redirect makes sense when an old address has been permanently replaced and visitors should go straight to its successor."}}, {"@type": "Question", "name": "What does “3xx redirect in sitemap” mean?", "acceptedAnswer": {"@type": "Answer", "text": "Check the status code and Location header. A 301 or 308 usually indicates a permanent move. A 302 or 307 normally indicates a temporary one. A redirect sends the request elsewhere. An HTML canonical can be served on a page that loads normally. Both can lead you to change the sitemap, but only the redirect changes where the visitor lands automatically."}}, {"@type": "Question", "name": "Will removing a URL from the sitemap remove it from search?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google can still discover the address from links. If a public page must be excluded, review the noindex instructions. Protect private material with access controls."}}]}]}</script>
+<style>
+:root{--bg:#E9F4FF;--surface:#fff;--surface-2:#D9ECFF;--ink:#0D1117;--ink-soft:#465A73;--ink-faint:#7C8DA6;--line:#CBE3FB;--blue:#5AB8F5;--blue-deep:#1287DE;--blue-soft:#E4F3FF;--yellow:#FFCB2D;--yellow-deep:#F2B705;--yellow-soft:#FFF3C9;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--r:18px;--shadow:0 12px 40px -12px rgba(18,135,222,.28)}
+:root[data-theme="dark"]{--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.68;-webkit-font-smoothing:antialiased}
+.wrap{max-width:800px;margin:0 auto;padding:0 22px}
+a{color:var(--blue-deep);text-decoration:none}a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--ink);position:relative;flex:none}
+.logo::before{content:"";position:absolute;inset:0;border-radius:50%;margin:8px;border:2.3px solid var(--blue)}
+.logo::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2.3px;background:var(--yellow);transform-origin:left;transform:translateY(-50%) rotate(-35deg);border-radius:2px}
+.btn{font-family:var(--sans);font-weight:700;font-size:14.5px;border-radius:12px;padding:11px 18px;cursor:pointer;border:2px solid transparent;display:inline-flex;align-items:center;gap:8px;transition:transform .12s,box-shadow .2s}
+.btn-y{background:var(--yellow);color:#141414;box-shadow:0 5px 0 var(--yellow-deep)}.btn-y:hover{transform:translateY(-1px);text-decoration:none}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}.btn-ghost:hover{background:var(--surface-2);text-decoration:none}
+.tgl{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-soft);width:38px;height:36px;border-radius:10px;cursor:pointer;font-size:15px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--blue-soft);color:var(--blue-deep);font-weight:700;font-size:13px;padding:6px 13px;border-radius:99px;margin:40px 0 14px}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.1;letter-spacing:-.03em;margin:0 0 12px}
+.meta{color:var(--ink-faint);font-size:14px;margin:0 0 10px}
+.lede{color:var(--ink-soft);font-size:19px;margin:0 0 8px}
+article{margin:26px 0 10px}
+article h2{font-size:clamp(21px,3.4vw,27px);font-weight:800;letter-spacing:-.02em;margin:34px 0 10px}
+article h3{font-size:18px;font-weight:800;margin:24px 0 6px}
+article p{color:var(--ink-soft);margin:0 0 14px}
+article ul,article ol{color:var(--ink-soft);padding-left:22px;margin:0 0 14px}article li{margin:7px 0}
+article code{background:var(--surface-2);padding:2px 6px;border-radius:5px;font-family:var(--mono);font-size:13px}
+article strong{color:var(--ink)}
+.keypoint{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:12px;padding:16px 18px;margin:0 0 20px}
+.keypoint p{margin:0}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15.5px}
+.faq p{padding:0 0 12px;color:var(--ink-soft)}
+.adbox{margin:26px 0;padding:10px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;text-align:center;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.adbox span{color:var(--ink-faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ctaband{background:var(--ink);color:#fff;border-radius:var(--r);padding:34px;text-align:center;margin:40px 0}
+.ctaband h3{font-size:clamp(21px,3.4vw,28px);font-weight:800;margin:0 0 8px}.ctaband h3 .hl{color:var(--yellow)}
+.ctaband p{color:#aebfd4;margin:0 0 20px}
+.related{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:30px 0}
+.related h4{margin:0 0 10px;font-size:15px}
+.related a{display:inline-block;margin:0 10px 8px 0;font-weight:600}
+footer{padding:32px 0;color:var(--ink-faint);font-size:13.5px;text-align:center;border-top:1px solid var(--line);margin-top:20px}
+footer a{color:var(--ink-soft)}
+.crumbs{font-size:13px;color:var(--ink-soft);padding:14px 0 0}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.crumbs li+li::before{content:'›';margin-right:6px;color:var(--ink-faint)}.crumbs a{color:var(--blue-deep);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.byline{font-size:14px;color:var(--ink-soft);margin:-4px 0 18px}.byline a{color:var(--blue-deep);text-decoration:none;font-weight:600}.byline a:hover{text-decoration:underline}
+.logo{background:url(/logo-mark.png) center/cover no-repeat!important}.logo::before,.logo::after{display:none!important}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 18px;margin:0 0 22px}.toc summary{cursor:pointer;font-weight:800;padding:12px 0;font-size:15.5px}.toc ol{margin:0 0 10px;padding-left:20px;columns:1}.toc li{margin:5px 0;font-size:14.5px}@media(min-width:700px){.toc ol{columns:2;column-gap:28px}}
+.tw{overflow-x:auto;margin:0 0 16px;-webkit-overflow-scrolling:touch}article table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface);border:1px solid var(--line)}article th,article td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}article th{background:var(--surface-2);color:var(--ink);font-size:13px}article td:first-child{color:var(--ink);font-weight:600}article tr:last-child td{border-bottom:0}
+.codewrap{margin:0 0 16px;border:1px solid #26303E;border-radius:12px;overflow:hidden;background:#0D1117}.codebar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 14px;background:#151A23;color:#93A4BC;font:600 12px var(--mono)}.copybtn{font:700 12px var(--sans);background:#1D2531;color:#EAF2FB;border:1px solid #2c3a4d;border-radius:8px;padding:5px 12px;cursor:pointer}.copybtn:hover{background:#26303E}.codewrap pre{margin:0;padding:14px 16px;overflow-x:auto;color:#E6EDF3;font:13px/1.6 var(--mono)}.codewrap pre code{background:none;padding:0;color:inherit;font-size:13px}
+.shot,.diagram{margin:0 0 20px}.shot img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}.shot figcaption,.diagram figcaption,.herofig figcaption{font-size:13px;color:var(--ink-faint);margin-top:8px}.herofig{margin:0 0 20px}.herofig img{width:100%;height:auto;border-radius:var(--r);display:block}
+.diagram svg{width:100%;height:auto;display:block}.dg-box{fill:var(--surface);stroke:var(--line);stroke-width:2}.dg-top{font:800 20px var(--sans);fill:var(--ink)}.dg-sub{font:500 13px var(--sans);fill:var(--ink-soft)}.dg-c1{fill:#5AB8F5;fill-opacity:.35;stroke:#1287DE;stroke-width:2}.dg-c2{fill:#FFCB2D;fill-opacity:.38;stroke:#F2B705;stroke-width:2}.dg-c3{fill:#6CC4FF;fill-opacity:.25;stroke:#1287DE;stroke-width:2;stroke-dasharray:5 4}.dg-l{font:800 20px var(--sans);fill:var(--ink)}.dg-s{font:500 12px var(--sans);fill:var(--ink-soft)}
+.chkwrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 20px}ul.chk{list-style:none;padding:0;margin:0}ul.chk li{margin:6px 0}ul.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;color:var(--ink-soft)}ul.chk input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--blue-deep)}ul.chk input:checked+span{text-decoration:line-through;opacity:.65}.chkprog{font-weight:700;color:var(--ink);margin:0 0 10px!important}.chktools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.author{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:0 0 20px}.author p{margin:6px 0 0;color:var(--ink-soft)}
+article h2.faqh{margin-top:34px}.faq details[open] summary{color:var(--blue-deep)}
+@media print{body.pc *{visibility:hidden}body.pc #checklist-wrap,body.pc #checklist-wrap *{visibility:visible}body.pc #checklist-wrap{position:absolute;left:0;top:0;width:100%;border:0}body.pc .chktools{display:none}}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="Muhammad Ilyas">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5149192401268270"
+     crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5149192401268270">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WY46K3N8J3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WY46K3N8J3');
+</script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="809MygusmVxxAMGEOR6kvw" async></script>
+<style>.herofig{margin:0 0 22px}.herofig img{width:100%;height:auto;display:block;border-radius:var(--r)}
+article figure{margin:26px 0}article figure img{width:100%;height:auto;display:block;border-radius:var(--r)}article figcaption{font-size:13px;color:var(--ink-faint);margin-top:8px;line-height:1.45}article figcaption dl{margin:6px 0 0}article figcaption dt{font-weight:700;margin-top:6px}article figcaption dd{margin:0}
+article pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;font-size:13px;line-height:1.55}article code{overflow-wrap:anywhere}
+article .box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:22px 0}article .box h2,article .box h3{margin-top:0}
+article textarea{width:100%;padding:10px;margin:12px 0;font:inherit;font-size:16px;border-radius:8px;border:1px solid var(--line);background:var(--bg,#fff);color:inherit}
+article .box label{display:block;font-weight:600}article .box .btn{margin:4px 6px 4px 0}
+#summary{font-weight:700;display:block;margin-top:8px}#results{max-height:360px;overflow:auto}#results p{border-top:1px solid var(--line);padding-top:12px;margin:12px 0 0;font-size:15px}
+article details{border-top:1px solid var(--line);padding:12px 0}article details summary{cursor:pointer;font-weight:700}
+@media print{article .box .btn,article textarea{display:none}}</style>
+<body>
+<nav><div class="wrap nav">
+  <a class="brand" href="/"><span class="logo"></span>SEOGlint</a>
+  <div style="display:flex;gap:10px;align-items:center">
+    <a href="/blog.html" style="font-weight:600;font-size:14px;color:var(--ink-soft)">Blog</a>
+    <button class="tgl" id="theme" title="Theme">◐</button>
+    <a href="/" class="btn btn-ghost">Audit a page</a>
+  </div>
+</div></nav>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog.html">Blog</a></li><li aria-current="page">Non-Canonical URL in Sitemap</li></ol></nav></div>
+<main class="wrap">
+<span class="eyebrow">Technical SEO</span>
+<h1>How to Fix a Non-Canonical URL in Your Sitemap</h1>
+<p class="byline">By <a href="/about.html" rel="author">Muhammad Ilyas</a>, Founder of SEOGlint</p>
+<p class="meta">Blog · Published <time datetime="2026-12-15">December 15, 2026</time> · Updated <time datetime="2026-12-15">December 15, 2026</time> · 19 min read</p>
+<figure class="herofig"><img src="/blog/img/sitemap-canonical-three-answers.svg" fetchpriority="high" decoding="async" alt="Three different answers: the XML sitemap is what you list, the canonical tag is what you prefer, and Google selection is what Google chose" width="1200" height="630"></figure><article><div class="keypoint"><p><strong>Quick answer:</strong> A <strong>non-canonical URL in a sitemap</strong> is an address you list for indexing even though the page names another URL as its preferred version. If the other URL is correct, list that one instead. If the original page deserves its own search result, correct its canonical tag and keep the sitemap entry.</p></div><p><em>Last reviewed December 15, 2026 against Google’s canonicalization and sitemap documentation. The 40-URL audit data is downloadable below.</em></p><div aria-label="Table of contents" class="toc" role="navigation"><details open=""><summary>In this guide</summary><ol><li><a href="#decision">What does “non-canonical page in sitemap” mean in Ahrefs?</a></li><li><a href="#how-to-fix-a-non-canonical-url-in-a-sitemap-step-by-step">How to fix a non-canonical URL in a sitemap, step by step</a></li><li><a href="#names">The same problem under three different names</a></li><li><a href="#compare">How can I check canonical URLs in bulk for free?</a></li><li><a href="#xml">Before and after — an XML sitemap you can copy</a></li><li><a href="#redirects">How do 3xx redirects affect a sitemap audit?</a></li><li><a href="#examples">Ten sitemap warnings and the action each one needs</a></li><li><a href="#which-related-audit-warning-should-you-fix-first">Which related audit warning should you fix first?</a></li><li><a href="#mistakes">Four changes that clear the warning without fixing anything</a></li><li><a href="#cms">How do I fix a non-canonical URL in WordPress, Shopify or custom HTML?</a></li><li><a href="#verify">How do I know which canonical Google selected?</a></li><li><a href="#questions">Common questions about sitemap and canonical conflicts</a></li></ol></details></div>
+
+<section class="box"><h2 style="margin-top:0" id="which-fix-fits-your-url">Which fix fits your URL?</h2>
+<p>Choose the result you see for the address in the XML file.</p>
+<details><summary>It loads the same content as the preferred URL</summary><p>Open the preferred URL. If it returns 200, allows indexing and represents the same content, list it once. Remove the alternate entry. <a href="#xml">See the XML change</a>.</p></details>
+<details><summary>It shows a different product or article</summary><p>Keep the useful address in your sitemap. Check for an inherited canonical in the page template. If each page should stand alone, give each its own canonical URL. <a href="#cms">Find the CMS setting</a>.</p></details>
+<details><summary>It redirects or the target fails to load</summary><p>Follow the first response to its destination. A broken target needs attention before you replace any sitemap rows. <a href="#redirects">Trace the redirects</a>.</p></details>
+<details><summary>The URL and tag agree, but Google picked another page</summary><p>Check the stored inspection date and compare the rendered pages. <a href="#verify">Review Google’s choice</a> before editing the XML again.</p></details>
+<p><a href="#compare">Have a spreadsheet? Compare up to 500 rows ↓</a></p></section>
+<p>Imagine your store sells a left-handed guitar. Its page names the right-handed model as canonical. Removing the left-handed URL from the sitemap would clear the warning while leaving the actual mistake in place. First decide which page a left-handed buyer should find.</p>
+
+<h2 id="decision">What does “non-canonical page in sitemap” mean in Ahrefs?</h2>
+<p>The <a href="https://help.ahrefs.com/en/articles/2652498-non-canonical-page-in-sitemap-error-in-site-audit" rel="noopener" target="_blank">Ahrefs Site Audit warning</a> tells you that a URL in a sitemap points to another canonical. It does not establish which page Google chose. Keep these three observations separate when you investigate.</p>
+
+<p>A sitemap communicates a preference. Google treats permanent redirects and canonical annotations as stronger signals than sitemap inclusion. Even when they agree, Google can select a different representative for a group of duplicate pages. See <a href="https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls" rel="noopener" target="_blank">Google’s guide to consolidating duplicate URLs</a>.</p>
+<h3>Which address should stay in the sitemap?</h3>
+<p>Open both pages side by side. Compare what someone can read, choose or buy. If a visitor following one URL would be surprised to land on the other, investigate the difference before consolidating them.</p>
+<figure><img src="/blog/img/sitemap-canonical-two-resolutions.svg" loading="lazy" decoding="async" alt="Two ways to resolve a mismatch: list the preferred URL when content is the same, check the tag when pages are distinct, compare both pages when unsure" width="1200" height="630"></figure>
+<p>Consider the guitar again. A campaign URL that adds a tracking code to the left-handed guitar can point back to the clean product URL. The right-handed model has a different purpose. If each model has a distinct public page with its own specifications and availability, check that the product template gives each its own preferred URL.</p>
+<h3>Should I remove a non-canonical URL from my sitemap?</h3>
+<p>Remove the duplicate entry when its canonical target is the page you want in search and you have checked that target. Keep the underlying page available if customers still need it. Removing a row from XML does not require deleting a product or changing a campaign link.</p>
+<p>For a self-referencing canonical, the declared URL is the same as the page address. This is useful on the preferred version. Applying it to every tracking URL just to silence an audit can send a separate preference for every copy.</p>
+<h2 id="how-to-fix-a-non-canonical-url-in-a-sitemap-step-by-step">How to fix a non-canonical URL in a sitemap, step by step</h2>
+<h3>1. Locate the exact entry in the live XML</h3>
+<p>Open the submitted sitemap in Search Console. If the root file lists other sitemaps, open the relevant child file. Search for the entire address in a page-level <code>&lt;loc&gt;</code> element. A reference inside an image element or alternate-language annotation serves a different purpose.</p>
+<p>Record the child file and the date of the audit. If the URL is missing today, compare the old report with a fresh crawl before changing the site. An old product feed, a cached sitemap and a current sitemap can contain different lists.</p>
+<p>Use the <a href="/sitemap-checker.html">SEOGlint Sitemap Checker</a> to review the XML. A well-formed file can still list the wrong page. Check the page itself next.</p>
+<h3>2. Capture the first response and the final page</h3>
+<p>A browser can hide the difference between a redirect and a direct visit. Open the Network panel in your browser’s developer tools, enable Preserve log, load the address and inspect the first document request. Follow each Location header until you reach the final response.</p>
+<figure><img src="/blog/img/sitemap-canonical-redirect-trace.svg" loading="lazy" decoding="async" alt="Redirect trace: /old-guitar/ returns 301, /guitars/left/ returns 200 and its canonical is /guitars/left/" width="1200" height="630"></figure>
+<p>If the original address redirects, a canonical tag on the final page describes that final page. Assigning it to the first URL in a spreadsheet can make a redirect look like a canonical tag error. Keep one row per request when you investigate a chain.</p>
+<h3>3. Read the canonical declaration</h3>
+<p>On a page that loads directly, inspect the HTML head for a link with <code>rel="canonical"</code>. Review the HTTP Link header too, particularly for PDFs. Compare the source with the rendered head if JavaScript changes metadata. If a plugin and a theme disagree, find both sources before removing either one.</p>
+<p>Run the original address and its proposed replacement through the <a href="/canonical-tag-checker.html">Canonical Tag Checker</a>. Confirm that the preferred page is public, serves the intended content, allows indexing and does not point onward to a third URL.</p>
+<details><summary>Find the tag without an SEO plugin</summary><p>On a desktop, open the published page and choose View Page Source. Search for <code>canonical</code> and confirm the match is a link in the head, rather than a word inside a script. Then open the Elements panel in developer tools and repeat the search in the live head. If a different URL appears after the page loads, investigate the script that changes it.</p><p>For the HTTP version, select the document in Network and look under Response Headers for <code>Link</code>. A PDF may use a header like this one.</p><pre>Link: &lt;https://example.com/size-guide/&gt;; rel="canonical"</pre><p>This example assumes the PDF and HTML contain the same guide. A PDF with separate instructions may deserve a search result of its own.</p></details>
+<h3>4. Change the rule that produced the error</h3>
+<p>Group the affected rows by shared pattern. A single tracking address might come from a hand-built list. Hundreds of products pointing to one category suggest a template problem. Compare one affected product with a working product that uses the same template. Look for a missing product ID, an inherited setting or an outdated primary domain.</p>
+<h2 id="names">The same problem under three different names</h2><p>Crawlers and Search Console describe this situation differently. Matching the names first saves you from chasing two reports that mean the same thing.</p><div class="tw"><table><thead><tr><th>Where you see it</th><th>What it is called</th><th>What it means</th></tr></thead><tbody><tr><td>Ahrefs Site Audit</td><td>Non-canonical page in sitemap</td><td>A sitemap lists a URL that names another page as canonical.</td></tr><tr><td>Screaming Frog</td><td>Canonicalised, under Canonicals</td><td>The page points to a different canonical URL.</td></tr><tr><td>Google Search Console</td><td><a href="/blog/alternate-page-with-proper-canonical-tag.html">Alternate page with proper canonical tag</a></td><td>Google followed your canonical and indexed the preferred page instead. Google says there is nothing you need to do.</td></tr><tr><td>Google Search Console</td><td>Duplicate, Google chose different canonical than user</td><td>Google selected an address other than the one you declared. Compare both pages.</td></tr></tbody></table></div><p>A crawler warning describes your markup. A Search Console status describes Google’s decision. Fix the markup when it is wrong, and read the status before assuming the markup caused it.</p><h2 id="compare">How can I check canonical URLs in bulk for free?</h2>
+<p>Copy three columns from a spreadsheet in this order — sitemap URL, first HTTP status and declared canonical URL. Paste up to 500 tab-separated rows without headers. Leave the third cell blank if you found no declaration. Use the first response before following redirects.</p>
+<section class="box"><h3>Compare sitemap entries</h3>
+<p>This comparison runs locally. It reads your pasted data and makes no network requests. It cannot fetch pages, detect a second tag or tell you which URL Google chose.</p>
+<p>Use public URLs only. Sample buttons replace your input. Select <strong>Try 8 rows</strong> for a worked example or <strong>Replay 40 URLs</strong> for our dated audit. The replay uses the inspection export’s canonical field in the third column, which may differ from a live HTML declaration.</p><label for="rows">Sitemap URL · HTTP status · Canonical URL</label>
+<textarea id="rows" rows="5" spellcheck="false" placeholder="Paste three columns here or select Try 8 rows"></textarea>
+<button id="run" class="btn btn-y" style="color:#141414">Compare rows</button> <button class="btn" id="sample">Try 8 rows</button> <button class="btn" id="replay">Replay 40 URLs</button> <button class="btn" id="chain">Try chain</button> <button class="btn" id="loop">Try loop</button> <button class="btn" id="clear">Clear</button>
+<p id="summary" role="status"></p><div id="results" tabindex="0" role="region" aria-label="Comparison results"></div></section>
+<details><summary>Check the tool with eight sample rows</summary>
+<p><a href="/data/canonical-comparison-sample.tsv" download="canonical-test.tsv">Download the sample data</a>. Paste all eight lines into the box or choose Try 8 rows. These are made-up URLs. The expected result is one exact match and seven rows to review.</p>
+<div class="tw"><table><thead><tr><th>Row</th><th>Expected finding</th></tr></thead><tbody>
+<tr><td>1</td><td>The product URL points to itself.</td></tr>
+<tr><td>2</td><td>A campaign URL points directly to the product.</td></tr>
+<tr><td>3</td><td>A sale URL points to the campaign URL. Shorten the chain if all three pages are equivalent.</td></tr>
+<tr><td>4–5</td><td>Two pages point at each other. Choose a single destination for equivalent content.</td></tr>
+<tr><td>6–8</td><td>A 301, a missing declaration and a 404 each require a different check.</td></tr>
+</tbody></table></div></details>
+<p>Start with a canonical mismatch, then check the destination independently. An exact match means only that the supplied strings agree and you reported a 200 response. The comparator deliberately keeps case, query strings and trailing slashes intact. A difference is a reason to inspect the pair, not an instruction to delete a URL.</p>
+<p><a href="/data/sitemap-canonical-review-worksheet.csv" download="sitemap-review.csv">Download the audit worksheet</a> to record both URLs, your intended destination, the reason for the decision and the result after the next crawl.</p>
+<h3>How can I find a canonical chain or a canonical loop?</h3>
+<p>Include each target as its own row in the comparison. A canonical chain occurs when A names B and B names C. A canonical loop occurs when following the declarations brings you back to a page you already visited. These are page annotations. Unlike HTTP redirects, they do not move a visitor between pages.</p>
+<p>Try these illustrative rows using the buttons above. Choose <strong>Try chain</strong> or <strong>Try loop</strong> to replace the input with a sample. Save your own rows first.</p>
+<div class="tw"><table><thead><tr><th>Page</th><th>Declared canonical</th><th>What it tells you</th></tr></thead><tbody>
+<tr><td>/sale/blue/</td><td>/blue/</td><td>The sale page points to a second address.</td></tr>
+<tr><td>/blue/</td><td>/guitars/blue/</td><td>The second address points onward.</td></tr>
+<tr><td>/guitars/blue/</td><td>/guitars/blue/</td><td>The chain ends with a self-reference.</td></tr></tbody></table></div>
+<p>If all three pages are equivalent and the final guitar page is the intended destination, point both alternates directly to it and list it once. If the sale page describes an independent offer, review its purpose before changing the tag. If a target is absent from the pasted data, the tool cannot establish where the chain ends.</p>
+<h2 id="xml">Before and after — an XML sitemap you can copy</h2>
+<p>In this example, both addresses show the same left-handed guitar. The campaign link must keep working for email attribution. Only the clean version belongs in the regular search sitemap.</p>
+<h3>Before</h3>
+<pre>&lt;url&gt;
+  &lt;loc&gt;https://example.com/guitars/left/?ref=email&lt;/loc&gt;
+&lt;/url&gt;</pre>
+<h3>After</h3>
+<pre>&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://example.com/guitars/left/&lt;/loc&gt;
+  &lt;/url&gt;
+&lt;/urlset&gt;</pre>
+<p>Use the same canonical link in the HTML head of both versions when they serve the same content.</p>
+<pre>&lt;link rel="canonical"
+      href="https://example.com/guitars/left/"&gt;</pre>
+<p>If the clean address is already in the file, remove the redundant entry. Keep campaign tracking where it is useful. Point ordinary navigation directly at the clean URL so visitors do not pick up an email campaign label while browsing the store.</p>
+<h3>Why do the URLs look different in XML and in my browser?</h3>
+<p>An ampersand inside an XML address is written as <code>&amp;amp;</code>. A browser normally displays the decoded character <code>&amp;</code>. Compare the parsed address with the canonical URL before treating this as a mismatch.</p>
+<pre>XML    /shop/?model=left&amp;amp;size=full
+URL    /shop/?model=left&amp;size=full</pre>
+<p>These represent the same query string. Copy the decoded address into the comparator. Avoid replacing every encoded character indiscriminately. For example, <code>%26</code> inside a parameter value may represent part of a product name. Turning it into a separator can change what the store displays.</p>
+<p>When regenerating the sitemap, keep <code>lastmod</code> tied to significant changes to the actual page. A scheduled rebuild by itself is a poor reason to update every date. See <a href="https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap" rel="noopener" target="_blank">Google’s sitemap formatting guidance</a>.</p>
+<h2 id="redirects">How do 3xx redirects affect a sitemap audit?</h2>
+<p>For a permanent move, replace the old sitemap entry with the final preferred URL once you verify the destination. For a temporary promotion, confirm which product page should return when the campaign ends. Replacing every temporary redirect with its current destination can leave expired sales pages in your sitemap.</p>
+<h3>How to spot redirect chains</h3>
+<p>Suppose the XML lists <code>/shop/left</code>. A 301 adds a trailing slash and a second 301 sends visitors to <code>/guitars/left/</code>. The final page returns 200 and names itself as canonical. Record both hops. Update the sitemap and ordinary links to the final page. Where you control both permanent redirects, send each old address directly to the final page. Retest the old links before closing the issue.</p>
+<h2 id="examples">Ten sitemap warnings and the action each one needs</h2>
+<p>These worked examples are hypothetical. They distinguish canonical conflicts from nearby issues that often appear in the same audit. Each recommendation assumes the described business intent is correct.</p>
+<div class="tw"><table><thead><tr><th>Observation</th><th>What to check or change</th></tr></thead><tbody>
+<tr><td>1. A tracking URL names the clean page.</td><td>Compare the content. If it is identical, list the clean page once and keep the campaign link available.</td></tr>
+<tr><td>2. An old slug returns 301.</td><td>For a completed permanent move, replace the old entry with its eligible final destination. Keep the redirect for old links.</td></tr>
+<tr><td>3. A product temporarily returns 302 to a sale.</td><td>Check when the promotion ends. Avoid replacing the permanent product address everywhere with a temporary campaign.</td></tr>
+<tr><td>4. A product names the homepage.</td><td>Inspect the fallback URL in the product template. Restore the individual product canonical if the page is distinct.</td></tr>
+<tr><td>5. Page two of a category names page one.</td><td>Where each page shows different items, give each its own URL and canonical. Keep links to subsequent pages crawlable.</td></tr>
+<tr><td>6. A price sort names the unsorted list.</td><td>Check whether only order changes. If so, keep the preferred collection in the sitemap.</td></tr>
+<tr><td>7. Two canonical tags disagree.</td><td>Compare theme, SEO plugin and response headers. Leave one consistent declaration for the intended URL.</td></tr>
+<tr><td>8. The chosen target returns 404.</td><td>Restore it if it should exist. Otherwise select a genuine equivalent or remove the incorrect reference.</td></tr>
+<tr><td>9. A page names itself but has noindex.</td><td>Decide whether it should appear in search. Keep intentional exclusions out of the regular sitemap. Correct an accidental directive.</td></tr>
+<tr><td>10. There is no canonical tag.</td><td>Missing markup alone does not establish a conflict. Check the HTTP header, duplicate versions and Google’s selection.</td></tr>
+</tbody></table></div>
+<p>For pagination, see <a href="https://developers.google.com/search/docs/specialty/ecommerce/pagination-and-incremental-page-loading" rel="noopener" target="_blank">Google’s guidance on sequential pages</a>. Avoid applying a rule that strips every query parameter. A parameter can identify a different set of products.</p>
+<h2 id="which-related-audit-warning-should-you-fix-first">Which related audit warning should you fix first?</h2>
+<h3>“Canonical URL has no incoming internal links”</h3>
+<p>A sitemap can list the right product even when every category links to a tracking version. Check the incoming links report for the exact preferred URL. Open the collection and inspect the product link. If its destination includes a campaign parameter, change the link to the clean product address. Crawl again from the homepage without seeding the crawl with the sitemap. Confirm that shoppers can reach the preferred page directly.</p>
+<h3>“Duplicate page without canonical tag”</h3>
+<p>Compare the two pages before adding a tag. If both must remain available and show the same item, choose the preferred address, declare it consistently on both and list it once. If one page permanently replaces the other, consider a redirect. If the pages serve distinct needs, check whether the distinguishing details actually appear in the rendered content.</p>
+<p>For the underlying rules about choosing canonical pages, see the <a href="/canonical-tag.html">canonical tag SEO guide</a>.</p>
+<h2 id="mistakes">Four changes that clear the warning without fixing anything</h2><ul><li><strong>Deleting the sitemap row and nothing else.</strong> The warning disappears, the wrong canonical stays. Google can still find the page through links.</li><li><strong>Making every URL self-canonical.</strong> This silences the audit and tells Google that every tracking copy is its own preferred page.</li><li><strong>Adding noindex to the alternate.</strong> A canonical consolidates signals, noindex removes a page from results. Mixing the two on duplicates can drop the group entirely.</li><li><strong>Blocking the alternate in robots.txt.</strong> Google then cannot fetch the page to read its canonical tag, so the annotation never gets used.</li></ul><p>Before you edit anything, write down which address a visitor should land on. Every change below should serve that answer.</p><h2 id="cms">How do I fix a non-canonical URL in WordPress, Shopify or custom HTML?</h2>
+<h3>WordPress</h3>
+<p>Find out which component generates the affected child sitemap. Open the flagged post and check whether its SEO settings specify a custom canonical. A copied post may have retained the original post’s override. If the new post serves its own purpose, correct the override and inspect the published HTML before changing sitemap settings.</p>
+<p>If the alternate is intentional, adjust the sitemap generator’s inclusion settings. Check whether an exclusion switch also adds noindex before using it. For a developer maintaining the WordPress core post sitemap, the <a href="https://developer.wordpress.org/reference/hooks/wp_sitemaps_posts_query_args/" rel="noopener" target="_blank">wp_sitemaps_posts_query_args hook</a> controls which posts the query retrieves. A plugin with its own sitemap may use a different mechanism.</p>
+<h3>Shopify</h3>
+<p><a href="https://help.shopify.com/en/manual/promoting-marketing/seo/find-site-map" rel="noopener" target="_blank">Shopify generates sitemap files automatically</a>. Confirm the flagged URL is actually listed in the product sitemap. A collection-based path found through navigation may never appear in the XML. Check the product URL in the file against the primary domain and the canonical rendered by the theme.</p>
+<p>If the issue began after installing an app, compare an affected product with one outside the app’s scope. Check whether both the app and the theme output a canonical. Preview template changes on a copy and verify the published version afterward.</p>
+<h3>Custom HTML and static sites</h3>
+<p>Generate the sitemap and the canonical link from the same preferred URL field. Keep aliases in a separate redirect list. For a static build, compare the generated XML with the final HTML before deployment. Fail the build for an unexpected production link to a staging domain. Flag intentional exceptions for review.</p>
+<p>For a small site, use the <a href="/sitemap-generator.html">XML Sitemap Generator</a> after you have selected the preferred addresses. Reopen the deployed file to make sure the published version contains the same entries.</p>
+<h3>What if the warning appeared after a domain migration?</h3>
+<p>Separate the old domain’s migration file from the current production sitemap. During a move, a deliberately retained list of old URLs can help you monitor their replacement. A redirect there can be expected. The new domain’s regular sitemap should list the final preferred addresses.</p>
+<p>Check a product, a category and a blog post. For each, follow the old address to its matching new page. Verify that the new page does not declare the old host as canonical. If only blog posts still point back, check the blog template before changing the redirect rules for the entire site. See <a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes" rel="noopener" target="_blank">Google’s site migration guidance</a>.</p>
+<h2 id="verify">How do I know which canonical Google selected?</h2>
+<p>Inspect the exact URL in Google Search Console. Expand Page indexing in the stored result and compare <strong>User-declared canonical</strong> with <strong>Google-selected canonical</strong> when available. Inspect the preferred destination separately. The live test checks the current page and cannot predict Google’s final selection.</p>
+<figure><img src="/blog/img/sitemap-canonical-verify-after-release.svg" loading="lazy" decoding="async" alt="Two checks after a release: read the new XML and HTML on your site, check the last crawl date in Search Console, then compare both canonicals after a recrawl" width="1200" height="630"></figure>
+<p>If the last crawl predates your change, record the result as pending. If the new crawl still shows a different selection, compare the rendered content of both pages, the links pointing to them and any redirects. A new sitemap submission alone cannot resolve conflicting page templates. Consult the <a href="https://support.google.com/webmasters/answer/9012289?hl=en" rel="noopener" target="_blank">URL Inspection documentation</a> for the distinction between indexed and live results.</p>
+<h3>What counts as a successful fix?</h3>
+<p>Check the two addresses separately. A duplicate can stay out of the index while the preferred page performs exactly as intended. Here is how to read three possible results for the guitar example.</p>
+<div class="tw"><table><thead><tr><th>Stored inspection after a fresh crawl</th><th>Next action</th></tr></thead><tbody>
+<tr><td>The campaign URL is an alternate. Google chose the clean product URL, which is indexed.</td><td>Close the duplicate issue. Keep the campaign link for attribution. Track impressions on the product URL.</td></tr>
+<tr><td>Google selected the right-handed guitar for the left-handed product.</td><td>Compare the rendered specifications and availability. Check whether both products inherit one canonical from the same template.</td></tr>
+<tr><td>The preferred product is excluded and there is no selected canonical to compare.</td><td>Read the exclusion reason first. Check the last crawl, access and indexing directives before changing the sitemap again.</td></tr>
+</tbody></table></div>
+<h3>Why did Google choose a different canonical after my fix?</h3>
+<p>Start with the selected URL itself. Compare the main text, product details and available choices as Google can render them. Two pages with different titles may look nearly identical when a product widget fails to load. Check the rendered HTML for the information that makes each page valuable.</p>
+<p>Then review internal links from the pages customers actually use. If the sitemap lists the new address while every category still links to an older version, correct the navigation. Record the dates of the deployment, the sitemap read and the page crawl separately. A recent sitemap read does not tell you when Google last saw the HTML.</p>
+<h3 id="audit">Why did only 39 of 40 matching URLs appear in the index?</h3>
+<p>On December 11, 2026, SEOGlint recorded 40 sitemap URLs. We compared each URL in the export with the canonical address reported by inspection, then grouped the rows by Search Console coverage. All 40 matched the recorded address. Only 39 were reported as submitted and indexed.</p>
+<figure><img src="/blog/img/sitemap-canonical-40-url-audit.svg" loading="lazy" decoding="async" alt="40 matching addresses on 11 December 2026: 39 indexed (97.5%) and one crawled but excluded (2.5%)" width="1200" height="630"></figure>
+<p><strong>Reproduce the comparison.</strong> Use <a href="#compare">Replay 40 URLs</a> above. The checker compares the exported addresses and returns 40 exact matches. Now open the source CSV below and look at the coverage column. The difference between those two checks is the point of this audit.</p>
+<p>Our SEO title length guide returned HTTP 200 and matched the recorded canonical. Its status was “Crawled – currently not indexed.” Changing its sitemap entry would have addressed a mismatch we could not find. The export does not tell us why Google excluded it.</p>
+<p><a href="/data/seoglint-canonical-audit-40-urls.csv" download="seoglint-sample.csv">Download the 40-row source sample</a>. Compare columns B and I and filter column G for the excluded page. This is a dated check of the exported fields. It does not measure the effect of a canonical fix or show both canonical fields separately.</p>
+<h2 id="questions">Common questions about sitemap and canonical conflicts</h2>
+<h3>How long does it take for a canonical change to take effect?</h3><p>Google has to crawl the page again before it can see the new tag, and a recrawl can take days to weeks. Record the deployment date, then compare it with the last crawl date in URL Inspection before deciding the fix failed.</p><h3>Should a canonical URL be absolute or relative?</h3><p>Google supports both, but an absolute URL with the protocol and host leaves no room for a template to resolve it against the wrong base. Use the full address, and match the protocol, host and trailing slash exactly.</p><h3>Is a non-canonical URL in a sitemap an error?</h3><p>Not by itself. It is a warning that two of your own signals disagree. When the canonical target is the page you want in search, list that target and the warning is resolved. When the flagged page deserves its own result, the tag is what needs changing.</p><h3>Can a sitemap override a canonical tag?</h3>
+<p>No reliable override exists. Sitemap inclusion is a weaker signal. If you want Google to prefer a different page, make the canonical declaration, permanent redirects where appropriate, internal links and sitemap consistent.</p>
+<h3>Can a non-canonical URL still appear in Google?</h3>
+<p>Yes. A URL you consider secondary can be selected by Google. Inspect both addresses to identify the chosen version. When Google selects the intended main page, exclusion of the duplicate is usually expected.</p>
+<h3>Should I redirect every non-canonical URL?</h3>
+<p>No. A useful alternate such as a printable view may need to remain accessible. A permanent redirect makes sense when an old address has been permanently replaced and visitors should go straight to its successor.</p>
+<h3>What does “3xx redirect in sitemap” mean?</h3>
+<p>Check the status code and Location header. A 301 or 308 usually indicates a permanent move. A 302 or 307 normally indicates a temporary one. A redirect sends the request elsewhere. An HTML canonical can be served on a page that loads normally. Both can lead you to change the sitemap, but only the redirect changes where the visitor lands automatically.</p>
+<h3>Will removing a URL from the sitemap remove it from search?</h3>
+<p>No. Google can still discover the address from links. If a public page must be excluded, review the <a href="https://developers.google.com/search/docs/crawling-indexing/block-indexing" rel="noopener" target="_blank">noindex instructions</a>. Protect private material with access controls.</p>
+
+<div class="keypoint"><p><strong>Before closing the audit.</strong>Save the original row, the corrected XML entry, the final page’s declaration and the latest inspection date. Mark the site change complete when you can reproduce it. Record Google’s selection separately when a fresh result is available.</p></div>
+</article><div class="related"><h4>Related guides and free tools</h4><a href="/sitemap-checker.html">Sitemap checker</a><a href="/canonical-tag-checker.html">Canonical tag checker</a><a href="/canonical-tag.html">Canonical tag guide</a><a href="/blog/alternate-page-with-proper-canonical-tag.html">Alternate page with proper canonical tag</a><a href="/blog/crawled-currently-not-indexed.html">Crawled – currently not indexed</a><a href="/blog/discovered-currently-not-indexed.html">Discovered – currently not indexed</a><a href="/sitemap-generator.html">XML sitemap generator</a><a href="/free-seo-tools.html">All free SEO tools</a></div><aside class="author"><b>About the author</b><p><a href="/about.html" rel="author">Muhammad Ilyas</a> is the founder of SEOGlint, a free website checker for SEO, technical issues and AI search readiness.</p></aside><div class="ctaband"><h3>Check your sitemap and canonicals <span class="hl">for free</span></h3><p>Find redirects, non-canonical entries and broken rows before your next crawl.</p><a href="/sitemap-checker.html" class="btn btn-y" style="color:#141414">Open the sitemap checker</a></div>
+</main>
+<footer class="wrap" style="padding:32px 22px;text-align:center;font-size:13px;color:var(--ink-faint);border-top:1px solid var(--line);margin-top:48px"><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-bottom:12px"><a href="/" style="color:var(--ink-soft)">Home</a><a href="/free-seo-tools.html" style="color:var(--ink-soft)">Free SEO Tools</a><a href="/blog.html" style="color:var(--ink-soft)">Blog</a><a href="/about.html" style="color:var(--ink-soft)">About</a><a href="/contact.html" style="color:var(--ink-soft)">Contact</a><a href="/privacy.html" style="color:var(--ink-soft)">Privacy</a><a href="/terms.html" style="color:var(--ink-soft)">Terms</a></div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:12px;font-size:12px" aria-label="SEOGlint on social media and developer platforms"><a href="https://github.com/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">GitHub</a><a href="https://github.com/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">GitHub (official)</a><a href="https://x.com/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">X</a><a href="https://www.linkedin.com/company/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">LinkedIn</a><a href="https://www.facebook.com/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Facebook</a><a href="https://www.instagram.com/seoglintofficial/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Instagram</a><a href="https://www.pinterest.com/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Pinterest</a><a href="https://www.threads.net/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Threads</a><a href="https://bsky.app/profile/seoglintofficial.bsky.social" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Bluesky</a><a href="https://medium.com/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Medium</a><a href="https://substack.com/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Substack</a><a href="https://dev.to/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">DEV</a><a href="https://hackernoon.com/u/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">HackerNoon</a><a href="https://www.indiehackers.com/product/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Indie Hackers</a><a href="https://peerlist.io/seoglint66" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Peerlist</a><a href="https://www.quora.com/profile/Seo-Glint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Quora</a><a href="https://flipboard.com/@SeoGlint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Flipboard</a></div><p style="margin:0">&copy; 2026 SEOGlint &mdash; Free SEO, GEO &amp; AEO Audit Tool.</p></footer>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme');try{var s=localStorage.getItem('sl');if(s)r.setAttribute('data-theme',s)}catch(e){}if(b)b.onclick=function(){var n=(r.getAttribute('data-theme')||'light')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('sl',n)}catch(e){}}})();
+</script>
+<script>const by=id=>document.getElementById(id);
+function compare(line){
+ const cells=line.split('\t').map(s=>s.trim()),[u,s,c]=cells;
+ const valid=x=>/^https?:\/\//i.test(x)&&!/[\s]/.test(x)&&(()=>{try{return !!new URL(x).hostname}catch{return false}})();
+ if(cells.length>3||!valid(u)||!/^\d{3}$/.test(s)||+s<100||+s>599)return 'Check input — use an absolute URL and a three-digit status.';
+ if(s==="304")return "304 Not Modified — request a fresh response without cache validators.";
+ if(/^3/.test(s))return '3xx — verify the response and Location before choosing a destination.';
+ if(s!=='200')return 'Review response — verify public content and availability.';
+ if(!c)return 'Missing declaration — check the HTTP header and HTML.';
+ if(!valid(c))return 'Review target — supply a resolved absolute URL.';
+ return u===c?'Exact text match — verify indexability separately.':'Mismatch — compare content and inspect the preferred page.';
+}
+by('run').onclick=()=>{
+ let rows=by('rows').value.split(/\r?\n/).filter(x=>x.trim()),out=by('results');out.replaceChildren();
+ if(!rows.length||rows.length>500){by('summary').textContent='Paste 1 to 500 rows.';return}
+ const graph=new Map();
+ for(const line of rows){
+  const [u,,c]=line.split('\t').map(v=>v.trim());
+  if(!u)continue;
+  graph.set(u,graph.has(u)?null:/^(Exact|Mismatch)/.test(compare(line))?c:'');
+ }
+ function trace(u){
+  const visited=new Set();
+  while(graph.has(u)){
+   if(visited.has(u))return 'Canonical loop — repeated URL '+u;
+   visited.add(u);
+   const next=graph.get(u);
+   if(next===null)return 'Duplicate input — check repeated rows for '+u;
+   if(!next)return 'Target needs review — inspect the row for '+u;
+   if(next===u)return visited.size>2?'Canonical chain — ends at '+u:'Mismatch — target names itself. Verify both pages.';
+   u=next;
+  }
+  return (visited.size>1?'Canonical chain — ':'Mismatch — ')+'target missing from sample. Inspect '+u;
+ }
+ let count=0;
+ rows.forEach((line,i)=>{let msg=compare(line),p=document.createElement('p');if(msg.startsWith('Exact')&&graph.get(line.split('\t')[0].trim())===null)msg='Duplicate input — verify repeated rows.';if(msg.startsWith('Mismatch'))msg=trace(line.split('\t')[0].trim());p.textContent=(i+1)+'. '+line.split('\t')[0]+' — '+msg;out.append(p);if(msg.startsWith('Exact'))count++});
+ by('summary').textContent=rows.length+(rows.length===1?' row • ':' rows • ')+count+(count===1?' exact match • ':' exact matches • ')+(rows.length-count)+' to review';
+};
+by('sample').onclick=()=>{by('rows').value="https://example.com/product\t200\thttps://example.com/product\nhttps://example.com/product?ref=email\t200\thttps://example.com/product\nhttps://example.com/sale\t200\thttps://example.com/product?ref=email\nhttps://example.com/a\t200\thttps://example.com/b\nhttps://example.com/b\t200\thttps://example.com/a\nhttps://example.com/old\t301\t\nhttps://example.com/guide\t200\t\nhttps://example.com/gone\t404\t\n";by('run').click()};
+by('replay').onclick=()=>{by('rows').value="https://www.seoglint.com/\t200\thttps://www.seoglint.com/\nhttps://www.seoglint.com/blog.html\t200\thttps://www.seoglint.com/blog.html\nhttps://www.seoglint.com/blog/website-not-showing-on-google.html\t200\thttps://www.seoglint.com/blog/website-not-showing-on-google.html\nhttps://www.seoglint.com/blog/seo-title-length.html\t200\thttps://www.seoglint.com/blog/seo-title-length.html\nhttps://www.seoglint.com/blog/organization-schema-generator-small-business.html\t200\thttps://www.seoglint.com/blog/organization-schema-generator-small-business.html\nhttps://www.seoglint.com/blog/json-ld-schema-errors-tested.html\t200\thttps://www.seoglint.com/blog/json-ld-schema-errors-tested.html\nhttps://www.seoglint.com/blog/google-ai-search-2026-how-to-rank.html\t200\thttps://www.seoglint.com/blog/google-ai-search-2026-how-to-rank.html\nhttps://www.seoglint.com/blog/how-to-get-cited-by-ai-search-engines.html\t200\thttps://www.seoglint.com/blog/how-to-get-cited-by-ai-search-engines.html\nhttps://www.seoglint.com/meta-tag-generator.html\t200\thttps://www.seoglint.com/meta-tag-generator.html\nhttps://www.seoglint.com/schema-generator.html\t200\thttps://www.seoglint.com/schema-generator.html\nhttps://www.seoglint.com/robots-txt-generator.html\t200\thttps://www.seoglint.com/robots-txt-generator.html\nhttps://www.seoglint.com/sitemap-generator.html\t200\thttps://www.seoglint.com/sitemap-generator.html\nhttps://www.seoglint.com/llms-txt-generator.html\t200\thttps://www.seoglint.com/llms-txt-generator.html\nhttps://www.seoglint.com/about.html\t200\thttps://www.seoglint.com/about.html\nhttps://www.seoglint.com/privacy.html\t200\thttps://www.seoglint.com/privacy.html\nhttps://www.seoglint.com/terms.html\t200\thttps://www.seoglint.com/terms.html\nhttps://www.seoglint.com/contact.html\t200\thttps://www.seoglint.com/contact.html\nhttps://www.seoglint.com/geo-vs-seo-vs-aeo.html\t200\thttps://www.seoglint.com/geo-vs-seo-vs-aeo.html\nhttps://www.seoglint.com/optimize-for-ai-overviews.html\t200\thttps://www.seoglint.com/optimize-for-ai-overviews.html\nhttps://www.seoglint.com/robots-txt-for-ai-crawlers.html\t200\thttps://www.seoglint.com/robots-txt-for-ai-crawlers.html\nhttps://www.seoglint.com/what-is-llms-txt.html\t200\thttps://www.seoglint.com/what-is-llms-txt.html\nhttps://www.seoglint.com/seo-audit-checklist.html\t200\thttps://www.seoglint.com/seo-audit-checklist.html\nhttps://www.seoglint.com/ai-visibility-checker.html\t200\thttps://www.seoglint.com/ai-visibility-checker.html\nhttps://www.seoglint.com/open-graph-preview.html\t200\thttps://www.seoglint.com/open-graph-preview.html\nhttps://www.seoglint.com/core-web-vitals-checker.html\t200\thttps://www.seoglint.com/core-web-vitals-checker.html\nhttps://www.seoglint.com/faq-schema-generator.html\t200\thttps://www.seoglint.com/faq-schema-generator.html\nhttps://www.seoglint.com/search-experience-optimization.html\t200\thttps://www.seoglint.com/search-experience-optimization.html\nhttps://www.seoglint.com/free-seo-tools.html\t200\thttps://www.seoglint.com/free-seo-tools.html\nhttps://www.seoglint.com/schema-markup-validator.html\t200\thttps://www.seoglint.com/schema-markup-validator.html\nhttps://www.seoglint.com/generative-engine-optimization.html\t200\thttps://www.seoglint.com/generative-engine-optimization.html\nhttps://www.seoglint.com/blog/ai-search-optimization-guide.html\t200\thttps://www.seoglint.com/blog/ai-search-optimization-guide.html\nhttps://www.seoglint.com/blog/ai-crawler-blocking-llms-txt-study.html\t200\thttps://www.seoglint.com/blog/ai-crawler-blocking-llms-txt-study.html\nhttps://www.seoglint.com/canonical-tag.html\t200\thttps://www.seoglint.com/canonical-tag.html\nhttps://www.seoglint.com/canonical-tag-checker.html\t200\thttps://www.seoglint.com/canonical-tag-checker.html\nhttps://www.seoglint.com/keyword-density-checker.html\t200\thttps://www.seoglint.com/keyword-density-checker.html\nhttps://www.seoglint.com/title-tag-checker.html\t200\thttps://www.seoglint.com/title-tag-checker.html\nhttps://www.seoglint.com/sitemap-checker.html\t200\thttps://www.seoglint.com/sitemap-checker.html\nhttps://www.seoglint.com/what-is-schema-markup.html\t200\thttps://www.seoglint.com/what-is-schema-markup.html\nhttps://www.seoglint.com/og-image-size.html\t200\thttps://www.seoglint.com/og-image-size.html\nhttps://www.seoglint.com/seoglint-vs-other-seo-tools.html\t200\thttps://www.seoglint.com/seoglint-vs-other-seo-tools.html";by('run').click()};
+by('clear').onclick=()=>{by('rows').value='';by('results').replaceChildren();by('summary').textContent=''};
+by('rows').oninput=()=>{by('results').replaceChildren();by('summary').textContent=''};
+
+for(const mode of ['chain','loop'])by(mode).onclick=()=>{
+ const urls=['sale/blue','blue','guitars/blue'].map(x=>'https://example.com/'+x+'/');
+ by('rows').value=urls.map((u,i)=>[u,200,urls[i+1]||(mode==='loop'?urls[0]:u)].join('\t')).join('\n');
+ by('run').click();
+};
+</script>
+</body>
+</html>

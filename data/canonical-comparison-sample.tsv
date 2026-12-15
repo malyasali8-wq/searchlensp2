@@ -1,0 +1,8 @@
+https://example.com/product	200	https://example.com/product
+https://example.com/product?ref=email	200	https://example.com/product
+https://example.com/sale	200	https://example.com/product?ref=email
+https://example.com/a	200	https://example.com/b
+https://example.com/b	200	https://example.com/a
+https://example.com/old	301	
+https://example.com/guide	200	
+https://example.com/gone	404	

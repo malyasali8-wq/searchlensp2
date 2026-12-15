@@ -29,6 +29,13 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.seoglint.com/blog/non-canonical-url-in-sitemap.html</loc>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/non-canonical-url-in-sitemap.webp</image:loc></image:image>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.seoglint.com/blog/discovered-currently-not-indexed.html</loc>
     <image:image><image:loc>https://www.seoglint.com/blog/img/discovered-currently-not-indexed.webp</image:loc></image:image>
     <lastmod>2026-12-14</lastmod>
