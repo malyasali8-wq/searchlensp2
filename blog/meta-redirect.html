@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en-US" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meta Redirect in HTML: Examples, Free Generator &amp; SEO</title>
+<meta name="description" content="Build a meta redirect in HTML with our free generator, compare it with a 301 or 302, and see why an old URL can return 200 OK while the browser moves on.">
+<link rel="canonical" href="https://www.seoglint.com/blog/meta-redirect.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5AB8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F15" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="SEOGlint">
+<meta property="og:title" content="Meta Redirect in HTML: Examples, Free Generator &amp; SEO">
+<meta property="og:description" content="A meta redirect sends the browser on while the server still returns 200 OK. Build one, compare it with a 301, and test the move properly.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.seoglint.com/blog/meta-redirect.html">
+<meta property="og:image" content="https://www.seoglint.com/blog/img/meta-redirect.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Server rule sends a 301 response; an HTML fallback returns 200 OK and the browser reads the tag; Google reads 0 seconds as permanent and any delay as temporary">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-16">
+<meta property="article:modified_time" content="2026-12-16">
+<meta property="article:author" content="Muhammad Ilyas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Meta Redirect in HTML: Examples, Free Generator &amp; SEO">
+<meta name="twitter:description" content="A meta redirect sends the browser on while the server still returns 200 OK. Build one, compare it with a 301, and test the move properly.">
+<meta name="twitter:image" content="https://www.seoglint.com/blog/img/meta-redirect.webp">
+<meta name="twitter:image:alt" content="Server rule sends a 301 response; an HTML fallback returns 200 OK and the browser reads the tag; Google reads 0 seconds as permanent and any delay as temporary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://www.seoglint.com/blog/meta-redirect.html#article", "headline": "Meta Redirect in HTML: When to Use It and When to Use a 301", "description": "Build a meta redirect in HTML with our free generator, compare it with a 301 or 302, and see why an old URL can return 200 OK while the browser moves on.", "image": ["https://www.seoglint.com/blog/img/meta-redirect.webp"], "url": "https://www.seoglint.com/blog/meta-redirect.html", "mainEntityOfPage": "https://www.seoglint.com/blog/meta-redirect.html", "inLanguage": "en-US", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "wordCount": 3179, "author": {"@type": "Person", "name": "Muhammad Ilyas", "url": "https://www.seoglint.com/about.html", "jobTitle": "Founder of SEOGlint", "sameAs": ["https://www.linkedin.com/in/muhammad-ilyas-35a093320/"]}, "publisher": {"@type": "Organization", "@id": "https://www.seoglint.com/#organization", "name": "SEOGlint", "url": "https://www.seoglint.com/", "logo": {"@type": "ImageObject", "url": "https://www.seoglint.com/favicon-512x512.png", "width": 512, "height": 512}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.seoglint.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.seoglint.com/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Meta Redirect in HTML", "item": "https://www.seoglint.com/blog/meta-redirect.html"}]}, {"@type": "FAQPage", "@id": "https://www.seoglint.com/blog/meta-redirect.html#faq", "mainEntity": [{"@type": "Question", "name": "Is a meta refresh redirect bad for SEO?", "acceptedAnswer": {"@type": "Answer", "text": "Not in itself. Google interprets an instant meta refresh as a permanent redirect, so a correctly built one passes the move it is meant to signal. The problems come from the way it is usually implemented: a delay that turns a permanent move into a temporary signal, a loop, a destination that is not the equivalent page, or internal links still pointing at the old address."}}, {"@type": "Question", "name": "How long should the delay be?", "acceptedAnswer": {"@type": "Answer", "text": "Zero, unless the visitor needs to read something first. Any number above zero changes how Google reads the move, and it makes every visitor wait for a page you have already decided to leave. If a message matters, show it with a link people can click instead of a countdown."}}, {"@type": "Question", "name": "Does a meta redirect pass link equity?", "acceptedAnswer": {"@type": "Answer", "text": "Google treats an instant meta refresh as a permanent redirect, and says ranking signals are consolidated to the destination for permanent redirects. A server-side 301 remains the method it recommends, because it is the one it can interpret most reliably."}}, {"@type": "Question", "name": "Is a zero-second meta redirect the same as a 301?", "acceptedAnswer": {"@type": "Answer", "text": "Google treats both as permanent redirect signals. A 301 is an HTTP response. An instant HTML redirect requires the browser to receive a document and process its instructions. Tools that inspect only the HTTP status can report different results."}}, {"@type": "Question", "name": "Can I use a meta refresh redirect without JavaScript?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Browsers can process the HTML instruction without JavaScript. Keep a visible destination link for people whose browser settings prevent automatic refresh."}}, {"@type": "Question", "name": "Does meta refresh hurt SEO?", "acceptedAnswer": {"@type": "Answer", "text": "Its effect depends on the implementation. A delayed move can send a temporary signal for a permanent change. Loops, irrelevant targets and old internal links create other problems. Resolve the specific mismatch before assuming the tag explains a traffic drop."}}, {"@type": "Question", "name": "Should I use a canonical tag instead of a redirect?", "acceptedAnswer": {"@type": "Answer", "text": "Use a redirect when visitors should leave the old address. A canonical tag expresses a preference among equivalent pages that remain accessible. It does not move a visitor. See the canonical tag SEO guide for examples."}}, {"@type": "Question", "name": "Why does the old URL still appear on Google?", "acceptedAnswer": {"@type": "Answer", "text": "Check whether Google has revisited it since deployment. Verify that the move is permanent, the target works and internal links agree. If the last recorded crawl predates the change, the stored result cannot yet show how Google handled the new setup."}}]}]}</script>
+<style>
+:root{--bg:#E9F4FF;--surface:#fff;--surface-2:#D9ECFF;--ink:#0D1117;--ink-soft:#465A73;--ink-faint:#7C8DA6;--line:#CBE3FB;--blue:#5AB8F5;--blue-deep:#1287DE;--blue-soft:#E4F3FF;--yellow:#FFCB2D;--yellow-deep:#F2B705;--yellow-soft:#FFF3C9;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--r:18px;--shadow:0 12px 40px -12px rgba(18,135,222,.28)}
+:root[data-theme="dark"]{--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.68;-webkit-font-smoothing:antialiased}
+.wrap{max-width:800px;margin:0 auto;padding:0 22px}
+a{color:var(--blue-deep);text-decoration:none}a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--ink);position:relative;flex:none}
+.logo::before{content:"";position:absolute;inset:0;border-radius:50%;margin:8px;border:2.3px solid var(--blue)}
+.logo::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2.3px;background:var(--yellow);transform-origin:left;transform:translateY(-50%) rotate(-35deg);border-radius:2px}
+.btn{font-family:var(--sans);font-weight:700;font-size:14.5px;border-radius:12px;padding:11px 18px;cursor:pointer;border:2px solid transparent;display:inline-flex;align-items:center;gap:8px;transition:transform .12s,box-shadow .2s}
+.btn-y{background:var(--yellow);color:#141414;box-shadow:0 5px 0 var(--yellow-deep)}.btn-y:hover{transform:translateY(-1px);text-decoration:none}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}.btn-ghost:hover{background:var(--surface-2);text-decoration:none}
+.tgl{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-soft);width:38px;height:36px;border-radius:10px;cursor:pointer;font-size:15px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--blue-soft);color:var(--blue-deep);font-weight:700;font-size:13px;padding:6px 13px;border-radius:99px;margin:40px 0 14px}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.1;letter-spacing:-.03em;margin:0 0 12px}
+.meta{color:var(--ink-faint);font-size:14px;margin:0 0 10px}
+.lede{color:var(--ink-soft);font-size:19px;margin:0 0 8px}
+article{margin:26px 0 10px}
+article h2{font-size:clamp(21px,3.4vw,27px);font-weight:800;letter-spacing:-.02em;margin:34px 0 10px}
+article h3{font-size:18px;font-weight:800;margin:24px 0 6px}
+article p{color:var(--ink-soft);margin:0 0 14px}
+article ul,article ol{color:var(--ink-soft);padding-left:22px;margin:0 0 14px}article li{margin:7px 0}
+article code{background:var(--surface-2);padding:2px 6px;border-radius:5px;font-family:var(--mono);font-size:13px}
+article strong{color:var(--ink)}
+.keypoint{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:12px;padding:16px 18px;margin:0 0 20px}
+.keypoint p{margin:0}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15.5px}
+.faq p{padding:0 0 12px;color:var(--ink-soft)}
+.adbox{margin:26px 0;padding:10px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;text-align:center;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.adbox span{color:var(--ink-faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ctaband{background:var(--ink);color:#fff;border-radius:var(--r);padding:34px;text-align:center;margin:40px 0}
+.ctaband h3{font-size:clamp(21px,3.4vw,28px);font-weight:800;margin:0 0 8px}.ctaband h3 .hl{color:var(--yellow)}
+.ctaband p{color:#aebfd4;margin:0 0 20px}
+.related{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:30px 0}
+.related h4{margin:0 0 10px;font-size:15px}
+.related a{display:inline-block;margin:0 10px 8px 0;font-weight:600}
+footer{padding:32px 0;color:var(--ink-faint);font-size:13.5px;text-align:center;border-top:1px solid var(--line);margin-top:20px}
+footer a{color:var(--ink-soft)}
+.crumbs{font-size:13px;color:var(--ink-soft);padding:14px 0 0}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.crumbs li+li::before{content:'›';margin-right:6px;color:var(--ink-faint)}.crumbs a{color:var(--blue-deep);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.byline{font-size:14px;color:var(--ink-soft);margin:-4px 0 18px}.byline a{color:var(--blue-deep);text-decoration:none;font-weight:600}.byline a:hover{text-decoration:underline}
+.logo{background:url(/logo-mark.png) center/cover no-repeat!important}.logo::before,.logo::after{display:none!important}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 18px;margin:0 0 22px}.toc summary{cursor:pointer;font-weight:800;padding:12px 0;font-size:15.5px}.toc ol{margin:0 0 10px;padding-left:20px;columns:1}.toc li{margin:5px 0;font-size:14.5px}@media(min-width:700px){.toc ol{columns:2;column-gap:28px}}
+.tw{overflow-x:auto;margin:0 0 16px;-webkit-overflow-scrolling:touch}article table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface);border:1px solid var(--line)}article th,article td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}article th{background:var(--surface-2);color:var(--ink);font-size:13px}article td:first-child{color:var(--ink);font-weight:600}article tr:last-child td{border-bottom:0}
+.codewrap{margin:0 0 16px;border:1px solid #26303E;border-radius:12px;overflow:hidden;background:#0D1117}.codebar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 14px;background:#151A23;color:#93A4BC;font:600 12px var(--mono)}.copybtn{font:700 12px var(--sans);background:#1D2531;color:#EAF2FB;border:1px solid #2c3a4d;border-radius:8px;padding:5px 12px;cursor:pointer}.copybtn:hover{background:#26303E}.codewrap pre{margin:0;padding:14px 16px;overflow-x:auto;color:#E6EDF3;font:13px/1.6 var(--mono)}.codewrap pre code{background:none;padding:0;color:inherit;font-size:13px}
+.shot,.diagram{margin:0 0 20px}.shot img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}.shot figcaption,.diagram figcaption,.herofig figcaption{font-size:13px;color:var(--ink-faint);margin-top:8px}.herofig{margin:0 0 20px}.herofig img{width:100%;height:auto;border-radius:var(--r);display:block}
+.diagram svg{width:100%;height:auto;display:block}.dg-box{fill:var(--surface);stroke:var(--line);stroke-width:2}.dg-top{font:800 20px var(--sans);fill:var(--ink)}.dg-sub{font:500 13px var(--sans);fill:var(--ink-soft)}.dg-c1{fill:#5AB8F5;fill-opacity:.35;stroke:#1287DE;stroke-width:2}.dg-c2{fill:#FFCB2D;fill-opacity:.38;stroke:#F2B705;stroke-width:2}.dg-c3{fill:#6CC4FF;fill-opacity:.25;stroke:#1287DE;stroke-width:2;stroke-dasharray:5 4}.dg-l{font:800 20px var(--sans);fill:var(--ink)}.dg-s{font:500 12px var(--sans);fill:var(--ink-soft)}
+.chkwrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 20px}ul.chk{list-style:none;padding:0;margin:0}ul.chk li{margin:6px 0}ul.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;color:var(--ink-soft)}ul.chk input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--blue-deep)}ul.chk input:checked+span{text-decoration:line-through;opacity:.65}.chkprog{font-weight:700;color:var(--ink);margin:0 0 10px!important}.chktools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.author{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:0 0 20px}.author p{margin:6px 0 0;color:var(--ink-soft)}
+article h2.faqh{margin-top:34px}.faq details[open] summary{color:var(--blue-deep)}
+@media print{body.pc *{visibility:hidden}body.pc #checklist-wrap,body.pc #checklist-wrap *{visibility:visible}body.pc #checklist-wrap{position:absolute;left:0;top:0;width:100%;border:0}body.pc .chktools{display:none}}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="Muhammad Ilyas">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5149192401268270"
+     crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5149192401268270">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WY46K3N8J3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WY46K3N8J3');
+</script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="809MygusmVxxAMGEOR6kvw" async></script>
+<style>.herofig{margin:0 0 22px}.herofig img{width:100%;height:auto;display:block;border-radius:var(--r)}
+article pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;font-size:13.5px;line-height:1.55}article code{overflow-wrap:anywhere}
+article .box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin:22px 0}
+article .box label{display:block;font-weight:600;margin-bottom:12px}article .box input{display:block;width:100%;min-height:44px;margin-top:6px;padding:10px;font:inherit;font-size:16px;border-radius:8px;border:1px solid var(--line);background:var(--bg,#fff);color:inherit}
+article .box .btn{margin:4px 6px 4px 0}article textarea{width:100%;padding:12px;margin:12px 0;font:14px/1.6 ui-monospace,monospace;border-radius:8px;border:1px solid var(--line);background:var(--bg,#fff);color:inherit}
+article #notice{font-weight:600}
+article figure:not(.herofig){background:#092c40;color:#fff;border-radius:var(--r);padding:20px;margin:26px 0}
+article figure:not(.herofig) figcaption{color:#fff;font-weight:700;font-size:21px;line-height:1.35}article figure:not(.herofig) figcaption small{color:#80ead4;font-size:13px;font-weight:600}
+article figure:not(.herofig) div{display:grid;grid-template-columns:33% 1fr;gap:12px;padding:12px 0;border-top:1px solid #386074;margin-top:10px;font-size:15.5px}
+article figure:not(.herofig) b{color:#ffdc70}
+article details{border-top:1px solid var(--line);padding:12px 0}article details summary{cursor:pointer;font-weight:700}
+@media(max-width:560px){article figure:not(.herofig) div{display:block}article figure:not(.herofig) b{display:block}}
+@media print{article .box{display:none}}</style>
+<body>
+<nav><div class="wrap nav">
+  <a class="brand" href="/"><span class="logo"></span>SEOGlint</a>
+  <div style="display:flex;gap:10px;align-items:center">
+    <a href="/blog.html" style="font-weight:600;font-size:14px;color:var(--ink-soft)">Blog</a>
+    <button class="tgl" id="theme" title="Theme">◐</button>
+    <a href="/" class="btn btn-ghost">Audit a page</a>
+  </div>
+</div></nav>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog.html">Blog</a></li><li aria-current="page">Meta Redirect in HTML</li></ol></nav></div>
+<main class="wrap">
+<span class="eyebrow">Technical SEO</span>
+<h1>Meta Redirect in HTML: When to Use It and When to Use a 301</h1>
+<p class="byline">By <a href="/about.html" rel="author">Muhammad Ilyas</a>, Founder of SEOGlint</p>
+<p class="meta">Blog · Published <time datetime="2026-12-16">December 16, 2026</time> · Updated <time datetime="2026-12-16">December 16, 2026</time> · 14 min read</p>
+<figure class="herofig"><img src="/blog/img/meta-redirect-800.webp" srcset="/blog/img/meta-redirect-800.webp 800w, /blog/img/meta-redirect.webp 1200w" sizes="(max-width: 800px) 100vw, 756px" alt="Server rule sends a 301 response; an HTML fallback returns 200 OK and the browser reads the tag; Google reads 0 seconds as permanent and any delay as temporary" title="Meta redirect in HTML" width="1200" height="630" fetchpriority="high" loading="eager" decoding="async"></figure><article><div class="keypoint"><p><strong>Quick answer:</strong> A meta redirect is an HTML instruction that tells a browser to open another URL after loading a page. For a permanent move, use a server-side 301 or 308 if you can. If you can edit only the old HTML file, an instant meta refresh with a working link is a practical fallback.</p></div><p><em>Last reviewed December 16, 2026 against Google’s redirects documentation, MDN and the W3C technique for client-side redirects. The generator was checked with the eight tests listed below.</em></p><div aria-label="Table of contents" class="toc" role="navigation"><details open=""><summary>In this guide</summary><ol><li><a href="#example">How do I redirect an HTML page immediately?</a></li><li><a href="#what-is-meta-refresh-and-how-does-google-handle-it">What is meta refresh, and how does Google handle it?</a></li><li><a href="#choose">Meta redirect vs. 301 vs. 302 — which should I use?</a></li><li><a href="#builder">Build an instant HTML redirect</a></li><li><a href="#limits">Four things a meta redirect cannot do</a></li><li><a href="#test">How do I check whether my redirect works?</a></li><li><a href="#cases">Why is my meta redirect not working?</a></li><li><a href="#worked-example-retiring-a-store-s-size-chart">Worked example — retiring a store’s size chart</a></li><li><a href="#what-should-i-update-for-google-after-a-permanent-move">What should I update for Google after a permanent move?</a></li><li><a href="#faq">Meta redirection questions</a></li></ol></details></div>
+
+<p>Here is the puzzle that makes this worth checking. You open an old page and land on the new one. Your SEO crawler reports <strong>200 OK</strong> for the old address. Both observations can be correct. The server delivered a page successfully, and that page told the browser to leave.</p>
+
+<h2 id="example">How do I redirect an HTML page immediately?</h2>
+<p>Put the following line inside the old page’s <code>&lt;head&gt;</code>. Replace the example address with the full final URL. The zero means there is no intentional wait. The browser still has to receive and process the HTML.</p>
+<pre>&lt;meta http-equiv="refresh" content="0; url=https://example.com/new-guide/"&gt;</pre>
+<p>If the page has moved permanently and you have no redirect settings, use this complete file as a starting point. The visible link gives visitors a way forward if automatic navigation is disabled.</p>
+<pre>&lt;!doctype html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;title&gt;The sizing guide has moved&lt;/title&gt;
+  &lt;meta http-equiv="refresh"
+        content="0; url=https://example.com/new-guide/"&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;p&gt;Open the &lt;a href="https://example.com/new-guide/"&gt;new sizing guide&lt;/a&gt;.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+<p>Save a backup before replacing anything. Publish this file at the <strong>old address only</strong>. If a shared layout inserts the same instruction on the destination page, the browser may keep reloading it.</p>
+<h2 id="what-is-meta-refresh-and-how-does-google-handle-it">What is meta refresh, and how does Google handle it?</h2>
+<p>Meta refresh is the HTML mechanism. With a destination it can send the visitor elsewhere. Without a destination it can reload the same document. The destination and the delay answer two different questions.</p>
+<figure><figcaption><small>SEOGlint &nbsp; / &nbsp; 01</small><br>Read the content attribute</figcaption><div><b>0; url=/new/</b><span>Open the new page immediately</span></div><div><b>5; url=/new/</b><span>Wait five seconds, then navigate</span></div><div><b>5</b><span>Reload the current document after five seconds</span></div></figure>
+<p><a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects" rel="noopener" target="_blank">Google Search Central</a> describes an instant meta refresh redirect as permanent and a delayed one as temporary. That distinction concerns how Google interprets the move. It does not change the HTTP response code your server sends.</p>
+<h3>Does a five-second countdown help SEO?</h3>
+<p>Adding five seconds changes the signal Google receives. If the old page has been retired for good, a countdown also makes every visitor wait for an address you already know. If people need to read a message, give them time to read it and a link they can choose.</p>
+<p>A visitor listening through a screen reader may still be hearing the page title when the countdown ends. The <a href="https://www.w3.org/WAI/WCAG22/Techniques/html/H76" rel="noopener" target="_blank">W3C technique for instant client-side redirects</a> describes a zero delay on a page dedicated to redirecting. It does not establish accessibility for every timed page.</p>
+<h3>Which redirect method does Google read most reliably?</h3><p>Google lists redirect methods in order of how likely it is to interpret them correctly, and recommends a permanent server-side redirect whenever possible. A meta refresh sits in the middle, above a JavaScript redirect.</p><div class="tw"><table><thead><tr><th>Method</th><th>Where it runs</th><th>How Google reads it</th></tr></thead><tbody><tr><td>Server-side 301 or 308</td><td>Server, before any HTML is sent</td><td>Permanent. The most reliable option and the one Google recommends.</td></tr><tr><td>Server-side 302 or 307</td><td>Server</td><td>Temporary.</td></tr><tr><td>Instant meta refresh, or a <code>Refresh: 0</code> HTTP header</td><td>Browser, after the page loads</td><td>Permanent.</td></tr><tr><td>Delayed meta refresh, or a Refresh header with a delay</td><td>Browser, after a wait</td><td>Temporary.</td></tr><tr><td>JavaScript <code>location</code></td><td>Browser, only once the page renders</td><td>Permanent, but Google says to use it only when you cannot do a server-side or meta refresh redirect, because it may never see the redirect if rendering fails.</td></tr></tbody></table></div><p>That order is worth remembering when a developer offers to add a line of JavaScript. If you can edit the HTML head, the meta tag is the safer of the two.</p><h3>What is the Refresh HTTP header?</h3><p>The Refresh header is the HTTP equivalent of the meta tag. A server can send <code>Refresh: 0; url=https://www.example.com/newlocation</code> instead of putting the tag in the HTML. The same delay rule applies: zero seconds is read as permanent and any delay as temporary. It is worth knowing about because a crawler report can look identical to a meta refresh case, while the instruction is nowhere in the HTML. Check the response headers before you go searching the page source.</p><h2 id="choose">Meta redirect vs. 301 vs. 302 — which should I use?</h2>
+<p>Decide whether the old address should return to service. Then check what you can change on the host. Even a static site may offer redirect rules through its hosting dashboard.</p>
+<div class="tw"><table><thead><tr><th>Situation</th><th>Recommended action</th></tr></thead><tbody>
+<tr><td>A guide has a permanent new slug.</td><td>Set a 301 or 308 from the old URL directly to the new one. Update ordinary links to the final address.</td></tr>
+<tr><td>A store is showing a temporary replacement page.</td><td>Use a 302 or 307 if appropriate. Record when the original page should return and who will remove the rule.</td></tr>
+<tr><td>Only the old HTML file is editable.</td><td>For a permanent move, use an instant meta refresh and a visible link. Test both paths.</td></tr>
+<tr><td>Two useful versions need to stay available.</td><td>For equivalent content, consider a canonical link. Keep both accessible if visitors need both.</td></tr>
+<tr><td>The original product is gone and has no equivalent.</td><td>Consider a helpful 404 or 410 response. Sending every retired product to the homepage can frustrate shoppers.</td></tr>
+<tr><td>The URL receives form submissions.</td><td>Review the application flow with its developer. A meta refresh starts a new navigation and cannot preserve a submitted request body.</td></tr>
+</tbody></table></div>
+<p>For ordinary article links, a permanent server redirect is usually straightforward. For requests that carry data, the difference between 301 and 308 or between 302 and 307 can matter. The 307 and 308 codes preserve the request method. See <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Redirections" rel="noopener" target="_blank">MDN’s guide to HTTP redirections</a>.</p>
+<figure><figcaption><small>SEOGlint &nbsp; / &nbsp; 02</small><br>Two paths to the same page</figcaption><div><b>Server rule</b><span>Old URL → 301 response → new URL</span></div><div><b>HTML fallback</b><span>Old URL → 200 response → browser reads tag → new URL</span></div><div><b>What to record</b><span>First status and final address</span></div></figure>
+<h2 id="builder">Build an instant HTML redirect</h2>
+<p>Use this generator when you have decided to move a public page permanently and cannot set an HTTP redirect. Enter the old URL to check for an obvious loop. The generated HTML belongs only at that address.</p>
+<section class="box">
+<label>Old page URL<input id="old" type="url" placeholder="https://example.com/size-chart/"></label>
+<label>New page URL<input id="dest" type="url" placeholder="https://example.com/sizing-guide/"></label>
+<label>Visible link text<input id="label" maxlength="120" placeholder="Open the new sizing guide"></label>
+<button id="build" class="btn btn-y" style="color:#141414">Generate HTML</button> <button id="demo" class="btn">Try example</button> <button id="clear" class="btn">Clear</button>
+<p id="notice" role="status"></p><textarea aria-label="Generated HTML" id="result" rows="10" readonly hidden></textarea>
+<button id="copy" class="btn" hidden>Copy HTML</button>
+<noscript>Use the complete HTML example above. The generator requires JavaScript.</noscript>
+</section>
+<p>The generator runs in this tab. It does not visit either URL, publish a page or execute the output. It accepts absolute HTTP and HTTPS addresses without embedded credentials. It rejects identical URLs even if only the fragment differs. It cannot detect a server redirect back to the old address, so test the full route before launch.</p>
+<h3>Can I keep query parameters?</h3>
+<p>A fixed tag contains a fixed destination. If someone arrives at <code>/old/?ref=partner</code> and the tag names <code>/new/</code>, the original query string is not automatically copied. Decide which parameters the new page genuinely needs. A language choice may affect the visitor’s experience. A campaign label may affect reporting.</p>
+<p>For a known destination with two parameters, type the ordinary URL into the generator. An ampersand will appear as <code>&amp;amp;</code> in the generated HTML. This is the escaped form of the separator. For different parameters on each visit, use a tested hosting or application rule and confirm the actual arrival address.</p>
+<h3>What we tested in this generator</h3>
+<p>We ran eight local checks against the code that builds the HTML. The table lists the inputs and expected behavior so you can repeat the checks. Unless specified, use <code>https://example.com/old/</code> as the source and a short link label.</p>
+<div class="tw"><table><thead><tr><th>Test</th><th>Expected result</th></tr></thead><tbody>
+<tr><td>1. Destination <code>https://example.com/new/</code></td><td>The refresh and visible link use the same destination.</td></tr>
+<tr><td>2. Destination ends in <code>?a=1&amp;b=2</code></td><td>The separator is escaped in both HTML attributes.</td></tr>
+<tr><td>3. Link text is <code>Size &amp; fit</code></td><td>The label is escaped as text.</td></tr>
+<tr><td>4. Old and new URLs are identical.</td><td>Output is blocked.</td></tr>
+<tr><td>5. Add only <code>#details</code> to the old URL.</td><td>Output is blocked because this targets the same document.</td></tr>
+<tr><td>6. Enter only <code>/new/</code>.</td><td>A full destination URL is requested.</td></tr>
+<tr><td>7. Leave the link text blank.</td><td>A descriptive label is requested.</td></tr>
+<tr><td>8. Use <code>https://EXAMPLE.com:443/old/</code>.</td><td>The normalized address matches the old page and is blocked.</td></tr>
+</tbody></table></div>
+<p>These checks cover the generated text and input validation. They do not measure browser navigation, rankings or how quickly Google will change a listing.</p>
+<h2 id="limits">Four things a meta redirect cannot do</h2><ul><li><strong>It cannot change the HTTP status code.</strong> The old address still answers 200 OK. Any report that reads only the status code will disagree with your browser, and both are right.</li><li><strong>It cannot run before the page is delivered.</strong> The server has to send the whole document first, so the visitor pays for one extra request and the old page can flash on screen.</li><li><strong>It cannot preserve a request method or a submitted form body.</strong> The browser starts a fresh navigation. For anything that carries data, you need a 307 or 308 on the server.</li><li><strong>It cannot work if the page never loads.</strong> If the old URL starts returning a 404 or 500, the tag inside it is never read. A server rule keeps working because it answers before the document.</li></ul><h2 id="test">How do I check whether my redirect works?</h2>
+<p>Check the first response, the browser’s next action and the final page. Looking only at the address bar hides the evidence you need to distinguish a working server rule from an HTML workaround.</p>
+<h3>1. Record the first request</h3>
+<p>Open the browser’s developer tools before visiting the old URL. In Network, turn on Preserve log and disable the cache while developer tools are open. Filter for document requests. Paste the original address directly into the address bar and load it.</p>
+<p>Select the first document request. Record its status and inspect the response headers. If you see a 301 with a Location header, follow that target in the log. If the response is 200, inspect its HTML for <code>http-equiv="refresh"</code>. Also check whether the server sent a <code>Refresh</code> response header.</p>
+<figure><figcaption><small>SEOGlint &nbsp; / &nbsp; 03</small><br>Illustrative network log</figcaption><div><b>01   /old/</b><span>200 OK · HTML with an instant refresh</span></div><div><b>02   /new/</b><span>200 OK · final article</span></div><div><b>Diagnosis</b><span>The browser followed HTML. No HTTP 301 occurred.</span></div></figure>
+<h3>2. Compare the original HTML with the final page</h3>
+<p>After navigation, View Source may show the destination. Use the Response panel of the original document request instead. If it contains no refresh instruction and the browser still moves, check for client-side scripts and inspect which request initiated the navigation.</p>
+<p>For a second observation, run this command in a terminal with curl installed. Replace the sample URL with the public page you manage.</p>
+<pre>curl -sS -D headers.txt -o old-page.html https://example.com/old/</pre>
+<p>Use an empty working folder because the command writes two files. Open both as plain text. The command makes a GET request and does not follow redirects. A downloaded HTML file can contain an active refresh if opened in a browser. A terminal fetch and a browser may receive different pages depending on cookies, device rules or caching.</p>
+<h3>3. Test the destination as a visitor</h3>
+<p>Open the final URL directly in a private window. Confirm that the expected content loads without a login or another unwanted move. If the original link promised a size chart, check that a shopper can actually find the measurements. A successful response from the homepage does not satisfy that task.</p>
+<h3>4. Record the result before and after the change</h3>
+<p><a href="/data/redirect-audit-worksheet.csv" download>Download the redirect audit worksheet</a>. Use a separate row for each old address. Store the first response, intended target, actual destination and test date. Keep Google’s recorded crawl date separate from the day you deployed the fix.</p>
+<h2 id="cases">Why is my meta redirect not working?</h2>
+<p>Start with the symptom you can reproduce. Change one thing at a time and repeat the same request. These are illustrative troubleshooting cases.</p>
+<details open><summary>The old address reloads every few seconds</summary><p>Look for <code>content="5"</code> with no URL. That instruction reloads the current page. Also check whether a shared template puts the redirect on the destination itself. Remove the instruction from the target before testing again.</p></details>
+<details><summary>The tag is in the editor but missing from the published page</summary><p>Compare the live response with the editor. A page builder may escape markup or strip metadata from a content block. Check the hosting redirect settings first. If HTML is your only option, use a page-specific head setting and verify the result after publishing.</p></details>
+<details><summary>The browser lands in the wrong folder</summary><p>A relative destination may resolve against the current directory or a base URL. Compare the requested address in Network with the one you intended. A full HTTPS destination removes that ambiguity.</p></details>
+<details><summary>The browser says there are too many redirects</summary><p>Read the document requests in order. If the original page sends the browser to the new one and a server rule sends it back, correct the returning rule. Test each address separately. Clearing cookies may hide a symptom without correcting the route.</p></details>
+<details><summary>My site audit reports a critical meta refresh issue</summary><p>Locate the source URL in the audit and decide whether it still needs to exist. If the page has permanently moved and you control the host, replace the workaround with a direct permanent redirect. An audit severity label alone does not establish a Google penalty.</p></details>
+<figure><figcaption><small>SEOGlint &nbsp; / &nbsp; 04</small><br>Follow a loop one step at a time</figcaption><div><b>Page A</b><span>HTML sends the browser to B</span></div><div><b>Page B</b><span>Server sends the browser back to A</span></div><div><b>Repair</b><span>Remove the return trip. Confirm the chosen target stays open.</span></div></figure>
+<h2 id="worked-example-retiring-a-store-s-size-chart">Worked example — retiring a store’s size chart</h2>
+<p>A fictional shop has three addresses. A printed care label points to <code>/sizes/</code>. An earlier redesign introduced <code>/fit/</code>. The current guide is <code>/size-guide/</code>. The printed link must keep working for customers with older purchases.</p>
+<p>At first, the oldest page returns 200 and waits five seconds before opening the middle page. The middle page returns a 301 to the new guide. A shopper eventually arrives, but the store has two independent settings to maintain and an unnecessary wait.</p>
+<p>With hosting access, the team can point both old addresses directly to the final guide using permanent redirects. It can then remove the stale HTML instruction, update the product links and keep the old addresses working for printed labels. If the store can edit only the first HTML file, an instant refresh straight to the final guide removes the middle step.</p>
+<figure><figcaption><small>SEOGlint &nbsp; / &nbsp; 05</small><br>Size chart migration · example</figcaption><div><b>Before</b><span>/sizes/ → five-second wait → /fit/ → /size-guide/</span></div><div><b>After</b><span>/sizes/ → /size-guide/</span></div><div><b>Also keep</b><span>/fit/ → /size-guide/</span></div></figure>
+<p>To verify the repair, start from the printed address as well as the intermediate one. Test the destination itself. This catches a common oversight — fixing the menu link while leaving every old customer’s printed link unchanged.</p>
+<h2 id="what-should-i-update-for-google-after-a-permanent-move">What should I update for Google after a permanent move?</h2>
+<ol><li><strong>Internal links.</strong> Update navigation and relevant articles so readers go straight to the final page. This avoids new redirect chains.</li>
+<li><strong>Canonical declaration.</strong> Check the destination with the <a href="/canonical-tag-checker.html">canonical tag checker</a>. If the new page is the preferred version, investigate any declaration pointing back to the retired address.</li>
+<li><strong>XML sitemap.</strong> For routine maintenance, list the preferred final URL. Use the <a href="/sitemap-checker.html">sitemap checker</a> to review the file. During a larger migration, keep any old-URL tracking list separate.</li>
+<li><strong>Search Console.</strong> Inspect both URLs. Compare the stored last crawl with the release date. A live test checks current access. It cannot tell you which canonical Google will select next.</li></ol>
+<p>Use <a href="https://support.google.com/webmasters/answer/9012289?hl=en" rel="noopener" target="_blank">Google’s URL Inspection guide</a> to interpret stored results. If the new page is indexed but gets no clicks, investigate the queries and impressions separately. See <a href="/blog/website-not-showing-on-google.html">why a website may be missing from search results</a>.</p>
+<h2 id="faq">Meta redirection questions</h2>
+<h3>Is a meta refresh redirect bad for SEO?</h3><p>Not in itself. Google interprets an instant meta refresh as a permanent redirect, so a correctly built one passes the move it is meant to signal. The problems come from the way it is usually implemented: a delay that turns a permanent move into a temporary signal, a loop, a destination that is not the equivalent page, or internal links still pointing at the old address.</p><h3>How long should the delay be?</h3><p>Zero, unless the visitor needs to read something first. Any number above zero changes how Google reads the move, and it makes every visitor wait for a page you have already decided to leave. If a message matters, show it with a link people can click instead of a countdown.</p><h3>Does a meta redirect pass link equity?</h3><p>Google treats an instant meta refresh as a permanent redirect, and says ranking signals are consolidated to the destination for permanent redirects. A server-side 301 remains the method it recommends, because it is the one it can interpret most reliably.</p><h3>Is a zero-second meta redirect the same as a 301?</h3>
+<p>Google treats both as permanent redirect signals. A 301 is an HTTP response. An instant HTML redirect requires the browser to receive a document and process its instructions. Tools that inspect only the HTTP status can report different results.</p>
+<h3>Can I use a meta refresh redirect without JavaScript?</h3>
+<p>Yes. Browsers can process the HTML instruction without JavaScript. Keep a visible destination link for people whose browser settings prevent automatic refresh.</p>
+<h3>Does meta refresh hurt SEO?</h3>
+<p>Its effect depends on the implementation. A delayed move can send a temporary signal for a permanent change. Loops, irrelevant targets and old internal links create other problems. Resolve the specific mismatch before assuming the tag explains a traffic drop.</p>
+<h3>Should I use a canonical tag instead of a redirect?</h3>
+<p>Use a redirect when visitors should leave the old address. A canonical tag expresses a preference among equivalent pages that remain accessible. It does not move a visitor. See the <a href="/canonical-tag.html">canonical tag SEO guide</a> for examples.</p>
+<h3>Why does the old URL still appear on Google?</h3>
+<p>Check whether Google has revisited it since deployment. Verify that the move is permanent, the target works and internal links agree. If the last recorded crawl predates the change, the stored result cannot yet show how Google handled the new setup.</p>
+<div class="keypoint"><p><strong>A final test before you close the ticket.</strong>Give someone the oldest link you can find. Ask them to locate the information it promised. Record where they landed and check the first HTTP response yourself. Those two observations tell you whether the visitor’s problem and the technical problem are both resolved.</p></div>
+</article><div class="related"><h4>Related guides and free tools</h4><a href="/canonical-tag.html">Canonical tag guide</a><a href="/canonical-tag-checker.html">Canonical tag checker</a><a href="/blog/non-canonical-url-in-sitemap.html">Non-canonical URL in sitemap</a><a href="/sitemap-checker.html">Sitemap checker</a><a href="/meta-tag-generator.html">Meta tag generator</a><a href="/blog/website-not-showing-on-google.html">Website not showing on Google</a><a href="/free-seo-tools.html">All free SEO tools</a></div><aside class="author"><b>About the author</b><p><a href="/about.html" rel="author">Muhammad Ilyas</a> is the founder of SEOGlint, a free website checker for SEO, technical issues and AI search readiness.</p></aside><div class="ctaband"><h3>Check your canonical tags <span class="hl">for free</span></h3><p>After a move, confirm the destination declares itself as the preferred page.</p><a href="/canonical-tag-checker.html" class="btn btn-y" style="color:#141414">Open the canonical tag checker</a></div>
+</main>
+<li><label><input type="checkbox"/> The title matches what is really on the page.</label></li>
+<li><label><input type="checkbox"/> The year is current and matches the visible heading, or is left out.</label></li>
+<li><label><input type="checkbox"/> One title tag in the HTML, written in the page language.</label></li>
+<li><label><input type="checkbox"/> Different from every other title on the site (no duplicate title tags).</label></li>
+<script>function make(old,dest,label){
+ function parse(s){
+  if(!/^https?:\/\//i.test(s)||/[\s\\]/.test(s))throw Error('Enter full HTTP or HTTPS URLs without spaces.');
+  const u=new URL(s);
+  if(u.username||u.password)throw Error('Remove embedded credentials.');
+  return u.href;
+ }
+ const a=parse(old.trim()),b=parse(dest.trim());
+ if(a.split('#')[0]===b.split('#')[0])throw Error('Choose a different destination document.');
+ if(!label.trim())throw Error('Enter descriptive link text.');
+ const escape=s=>s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+ const url=escape(b);
+ return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Page moved</title>
+<meta http-equiv="refresh" content="0; url=${url}">
+</head>
+<body>
+<p>This page has moved. <a href="${url}">${escape(label.trim())}</a></p>
+</body>
+</html>`;
+}
+const el=id=>document.getElementById(id),fields=['old','dest','label'],output=el('result'),note=el('notice');
+function reset(){output.hidden=el('copy').hidden=true;output.value=note.textContent=''}
+fields.forEach(x=>el(x).oninput=reset);
+el('build').onclick=()=>{reset();try{output.value=make(...fields.map(x=>el(x).value));output.hidden=el('copy').hidden=false;note.textContent='Review the destination and publish only at the old address.'}catch(e){note.textContent=e.message}};
+el('demo').onclick=()=>{el('old').value='https://example.com/old/';el('dest').value='https://example.com/new/';el('label').value='Open the new sizing guide';el('build').click()};
+el('clear').onclick=()=>{fields.forEach(x=>el(x).value='');reset()};
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(output.value);note.textContent='Copied.'}catch{output.select();note.textContent='Select Copy from your browser menu.'}};
+</script>
+</body>
+</html>
