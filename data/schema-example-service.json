@@ -1,0 +1,12 @@
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Bicycle brake installation",
+  "url": "https://example.com/repairs/",
+  "provider": {
+    "@type": "BikeStore",
+    "@id": "https://example.com/harbor/#shop",
+    "name": "North Pier Cycles Harbor",
+    "url": "https://example.com/harbor/"
+  }
+}

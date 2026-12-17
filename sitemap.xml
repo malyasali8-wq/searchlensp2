@@ -29,6 +29,13 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.seoglint.com/blog/types-of-schema-markup.html</loc>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/types-of-schema-markup.webp</image:loc></image:image>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.seoglint.com/blog/meta-redirect.html</loc>
     <image:image><image:loc>https://www.seoglint.com/blog/img/meta-redirect.webp</image:loc></image:image>
     <lastmod>2026-12-16</lastmod>
