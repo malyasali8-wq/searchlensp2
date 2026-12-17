@@ -193,6 +193,14 @@ footer a{color:var(--ink-soft)}
 <h2>JSON-LD validator: what it can and cannot tell you</h2>
 <p>This works as a JSON-LD validator for syntax and common properties. It tells you if the code parses, if the type is known and if the usual properties are present. It cannot tell you whether Google will show a rich result for your page. That depends on Google's own eligibility rules, which the Rich Results Test checks.</p>
 <p><strong>Valid is not the same as eligible.</strong> Valid markup follows the syntax and vocabulary. Eligibility also needs the properties Google requires for a specific feature, content that visitors can see, and a type that Google still supports. For example, Google stopped showing FAQ rich results in May 2026, so FAQPage markup can be valid and still produce no rich result.</p>
+<h3>What this checker does not do</h3>
+<p>This tool checks JSON-LD syntax and a limited set of type-specific rules. It is not a complete JSON-LD processor and not a replacement for Google's Rich Results Test. Three limits are worth knowing before you act on a message:</p>
+<ul>
+<li><strong>Nested objects and <code>@graph</code>.</strong> A nested node inherits the context of the block it sits in. It does not need its own <code>@context</code>, and a missing one there is not an error.</li>
+<li><strong>A missing property is not always invalid.</strong> Some messages come from JSON syntax, some from the common properties a type usually carries, and some from a Google feature requirement. Read which one a message is before changing your markup.</li>
+<li><strong>Only the code you paste.</strong> It does not fetch your page, so it cannot see whether the published HTML matches, or whether the values are visible to a reader.</li>
+</ul>
+<p>We ran the same ten types through this checker, the Schema.org validator and Google's Rich Results Test, and all three disagreed. The results are in <a href="/blog/schema-markup-validator-vs-rich-results-test.html">schema markup validator vs Rich Results Test</a>.</p>
 <h2>Structured data validator vs Google's Rich Results Test</h2>
 <ul>
 <li><strong>SEOGlint validator:</strong> instant, runs in the browser, works on pasted code before the page is live.</li>

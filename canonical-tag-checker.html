@@ -201,6 +201,14 @@ pre.code.bad{border-left:4px solid #E64A34}pre.code.good{border-left:4px solid #
 <tr><td>Canonical to a redirect or 404</td><td>The preferred URL is not a valid indexable page.</td><td>Point the canonical at a live page that returns 200.</td></tr>
 <tr><td>Canonical chain</td><td>A points to B and B points to C, which weakens the signal.</td><td>Point every duplicate straight at the final URL.</td></tr>
 </tbody></table></div>
+<h2>How to find canonical tags on any page</h2>
+<p>To find canonical tags on a single page, paste its URL into the checker above. To find them yourself, there are three places to look, and a page can declare one in more than one of them.</p>
+<ul>
+<li><strong>In the HTML head.</strong> Open the page source and search for <code>rel="canonical"</code>. This is where almost every CMS puts it.</li>
+<li><strong>In the HTTP response header.</strong> A <code>Link: &lt;url&gt;; rel="canonical"</code> header is sometimes used for PDFs and other non-HTML files. Check the response headers in your browser's Network panel.</li>
+<li><strong>In the rendered page.</strong> If a script writes the tag after load, it will not appear in View Source. Inspect the live DOM instead.</li>
+</ul>
+<p>To find canonical tags across a whole site, crawl it and export the canonical column, then compare each page's declared canonical with its own address. Our <a href="/blog/non-canonical-url-in-sitemap.html">non-canonical URL in sitemap guide</a> has a browser tool that compares up to 500 URLs at once, and <a href="/blog/alternate-page-with-proper-canonical-tag.html">alternate page with proper canonical tag</a> explains how Search Console reports the result.</p>
 <h2>How to check a canonical tag manually</h2>
 <p>Open the page, view the source and search for <code>rel="canonical"</code>. In Google Search Console, the URL Inspection tool shows both the user-declared canonical and the Google-selected canonical, which is the version Google actually chose. If they differ, look at redirects, internal links and your sitemap. Learn more about missing pages in <a href="/blog/website-not-showing-on-google.html">Why Is My Website Not Showing Up on Google?</a></p>
 <p>Keep your sitemap and canonicals consistent. Use the <a href="/sitemap-checker.html">sitemap checker</a> to confirm that you list only canonical URLs, and the <a href="/title-tag-checker.html">title tag checker</a> to review the rest of your on-page tags.</p>

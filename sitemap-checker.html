@@ -21,7 +21,7 @@
 <!-- Google AdSense — paste your publisher ID and uncomment to activate:
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
 -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Sitemap Checker","url":"https://www.seoglint.com/sitemap-checker.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.seoglint.com/"},{"@type":"ListItem","position":2,"name":"Sitemap Checker","item":"https://www.seoglint.com/sitemap-checker.html"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a sitemap checker?","acceptedAnswer":{"@type":"Answer","text":"A sitemap checker reads your sitemap.xml and tests it against the sitemap protocol: valid XML, a urlset or sitemapindex root, absolute URLs, valid dates and the size limits."}},{"@type":"Question","name":"How do I check my sitemap.xml?","acceptedAnswer":{"@type":"Answer","text":"Open your sitemap in a browser, copy the XML, paste it into the box above and press Check. Errors and warnings are listed with the URL they apply to."}},{"@type":"Question","name":"What are the sitemap limits?","acceptedAnswer":{"@type":"Answer","text":"A single sitemap file can hold up to 50,000 URLs and must be no larger than 50 MB uncompressed. Larger sites split into several sitemaps listed in a sitemap index."}},{"@type":"Question","name":"Does a sitemap guarantee my pages get indexed?","acceptedAnswer":{"@type":"Answer","text":"No. A sitemap helps search engines discover URLs, but indexing is decided by quality, duplicates and crawl access. Check coverage in Google Search Console."}},{"@type":"Question","name":"Do changefreq and priority matter?","acceptedAnswer":{"@type":"Answer","text":"Google has said it ignores priority and changefreq. The lastmod date is used when it is accurate. Keeping the other tags valid is harmless."}},{"@type":"Question","name":"Can this tool fetch my sitemap by URL?","acceptedAnswer":{"@type":"Answer","text":"Not at the moment. Browsers block fetching other sites, so paste the XML instead. The check runs locally and nothing is uploaded."}},{"@type":"Question","name":"What should an XML sitemap include?","acceptedAnswer":{"@type":"Answer","text":"Only canonical, indexable URLs that return a 200 status, ideally with an accurate lastmod date. Leave out redirects, noindex pages and duplicates."}},{"@type":"Question","name":"Where do I submit my sitemap?","acceptedAnswer":{"@type":"Answer","text":"Add it in Google Search Console and Bing Webmaster Tools, and reference it in robots.txt with a Sitemap line."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Sitemap Checker", "url": "https://www.seoglint.com/sitemap-checker.html", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.seoglint.com/"}, {"@type": "ListItem", "position": 2, "name": "Sitemap Checker", "item": "https://www.seoglint.com/sitemap-checker.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What is a sitemap checker?", "acceptedAnswer": {"@type": "Answer", "text": "A sitemap checker reads your sitemap.xml and tests it against the sitemap protocol: valid XML, a urlset or sitemapindex root, absolute URLs, valid dates and the size limits."}}, {"@type": "Question", "name": "How do I check my sitemap.xml?", "acceptedAnswer": {"@type": "Answer", "text": "Open your sitemap in a browser, copy the XML, paste it into the box above and press Check. Errors and warnings are listed with the URL they apply to."}}, {"@type": "Question", "name": "What are the sitemap limits?", "acceptedAnswer": {"@type": "Answer", "text": "A single sitemap file can hold up to 50,000 URLs and must be no larger than 50 MB uncompressed. Larger sites split into several sitemaps listed in a sitemap index."}}, {"@type": "Question", "name": "Does a sitemap guarantee my pages get indexed?", "acceptedAnswer": {"@type": "Answer", "text": "No. A sitemap helps search engines discover URLs, but indexing is decided by quality, duplicates and crawl access. Check coverage in Google Search Console."}}, {"@type": "Question", "name": "Do changefreq and priority matter?", "acceptedAnswer": {"@type": "Answer", "text": "Google has said it ignores priority and changefreq. The lastmod date is used when it is accurate. Keeping the other tags valid is harmless."}}, {"@type": "Question", "name": "Can this tool fetch my sitemap by URL?", "acceptedAnswer": {"@type": "Answer", "text": "Not at the moment. Browsers block fetching other sites, so paste the XML instead. The check runs locally and nothing is uploaded."}}, {"@type": "Question", "name": "What should an XML sitemap include?", "acceptedAnswer": {"@type": "Answer", "text": "Only canonical, indexable URLs that return a 200 status, ideally with an accurate lastmod date. Leave out redirects, noindex pages and duplicates."}}, {"@type": "Question", "name": "Where do I submit my sitemap?", "acceptedAnswer": {"@type": "Answer", "text": "Add it in Google Search Console and Bing Webmaster Tools, and reference it in robots.txt with a Sitemap line."}}, {"@type": "Question", "name": "Can I have more than one sitemap?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Split large sites by section and list the files in a sitemap index, or submit each file separately in Search Console. A single file holds up to 50,000 URLs and 50 MB uncompressed."}}, {"@type": "Question", "name": "Should a sitemap include redirected URLs?", "acceptedAnswer": {"@type": "Answer", "text": "No. List the final destination instead. A redirect in a sitemap makes crawlers take an extra step for no benefit, and most audit tools flag it as a warning."}}, {"@type": "Question", "name": "How often should I update my sitemap?", "acceptedAnswer": {"@type": "Answer", "text": "Whenever pages are added, removed or meaningfully changed. Most CMS platforms do this automatically. Avoid rebuilding every lastmod date on every deploy, because a date that is always today carries no information."}}]}]}</script>
 <style>
 :root{
   --bg:#E9F4FF;--surface:#fff;--surface-2:#D9ECFF;--ink:#0D1117;--ink-soft:#465A73;--ink-faint:#7C8DA6;--line:#CBE3FB;
@@ -131,7 +131,9 @@ footer a{color:var(--ink-soft)}
   <div style="display:flex;gap:10px;align-items:center"><button class="tgl" id="theme" title="Theme">◐</button><a href="/" class="btn btn-ghost">Audit a page</a></div>
 </div></nav>
 <div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/free-seo-tools.html">Free SEO Tools</a></li><li aria-current="page">Sitemap Checker</li></ol></nav></div>
-<style>.vblock{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}.vi{padding:8px 12px;border-radius:9px;margin-top:6px;font-size:14px;font-weight:600;word-break:break-word}.vi.pass{background:var(--pass-bg);color:var(--pass)}.vi.warn{background:var(--warn-bg);color:#8a6200}.vi.fail{background:var(--fail-bg);color:var(--fail)}</style>
+<style>.vblock{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}.vi{padding:8px 12px;border-radius:9px;margin-top:6px;font-size:14px;font-weight:600;word-break:break-word}.vi.pass{background:var(--pass-bg);color:var(--pass)}.vi.warn{background:var(--warn-bg);color:#8a6200}.vi.fail{background:var(--fail-bg);color:var(--fail)}
+pre.xmlblk{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;font-size:13px;line-height:1.55;margin:14px 0}
+.tw{overflow-x:auto;margin:16px 0}.tw table{width:100%;border-collapse:collapse;font-size:15px}.tw th,.tw td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}.tw th{font-weight:700}</style>
 <header class="hero"><div class="wrap">
   <div class="eyebrow">🗺️ Sitemap validator</div>
   <h1>Free <span class="hl">Sitemap Checker</span>: validate your sitemap.xml</h1>
@@ -178,6 +180,59 @@ footer a{color:var(--ink-soft)}
 <li><strong>Wrong host or http URLs:</strong> list only URLs that match your preferred https host.</li>
 <li><strong>Bad lastmod:</strong> use the W3C format, like 2026-11-20.</li>
 </ul>
+<h2 id="what-a-sitemap-file-looks-like">What a valid sitemap.xml looks like</h2>
+<p>A sitemap is a plain XML file. Every URL sits in its own <code>&lt;url&gt;</code> element inside one <code>&lt;urlset&gt;</code> root, and the namespace line is required. This is the smallest file that passes every check in the tool above.</p>
+<pre class="xmlblk">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://www.example.com/&lt;/loc&gt;
+    &lt;lastmod&gt;2026-12-17&lt;/lastmod&gt;
+  &lt;/url&gt;
+  &lt;url&gt;
+    &lt;loc&gt;https://www.example.com/guides/sizing/&lt;/loc&gt;
+    &lt;lastmod&gt;2026-11-02&lt;/lastmod&gt;
+  &lt;/url&gt;
+&lt;/urlset&gt;</pre>
+<p>Only <code>&lt;loc&gt;</code> is required. Google reads <code>lastmod</code> when it is consistently accurate, and ignores <code>changefreq</code> and <code>priority</code>, so a short file like this one is usually better than a long file full of optional tags nobody maintains.</p>
+<h3 id="sitemap-index-file">When do you need a sitemap index file?</h3>
+<p>One sitemap file holds up to 50,000 URLs and 50 MB uncompressed. Past either limit, split the file and list the parts in a sitemap index. Many sites split earlier anyway, by section, so a problem in one group is easier to see in Search Console.</p>
+<pre class="xmlblk">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"&gt;
+  &lt;sitemap&gt;
+    &lt;loc&gt;https://www.example.com/sitemap-products.xml&lt;/loc&gt;
+    &lt;lastmod&gt;2026-12-17&lt;/lastmod&gt;
+  &lt;/sitemap&gt;
+  &lt;sitemap&gt;
+    &lt;loc&gt;https://www.example.com/sitemap-blog.xml&lt;/loc&gt;
+    &lt;lastmod&gt;2026-12-14&lt;/lastmod&gt;
+  &lt;/sitemap&gt;
+&lt;/sitemapindex&gt;</pre>
+<p>Submit the index file in Search Console and Google will read the files it lists. An index can only point at sitemaps, never directly at pages, and every file it lists must sit on the same host.</p>
+<h2 id="which-urls-belong-in-a-sitemap">Which URLs belong in a sitemap, and which do not</h2>
+<p>A sitemap is a list of the pages you want in search. Most sitemap warnings in an audit come from one of the rows below, where a listed URL disagrees with another signal on the site.</p>
+<div class="tw"><table><thead><tr><th>URL</th><th>In the sitemap?</th><th>Why</th></tr></thead><tbody>
+<tr><td>A page that returns 200 and canonicals to itself</td><td>Yes</td><td>This is what a sitemap is for.</td></tr>
+<tr><td>A page that canonicals to a different URL</td><td>No</td><td>List the canonical target instead. See <a href="/blog/non-canonical-url-in-sitemap.html">non-canonical URL in sitemap</a>.</td></tr>
+<tr><td>A URL that redirects (301 or 302)</td><td>No</td><td>List the final destination. A redirect in a sitemap sends crawlers the long way around.</td></tr>
+<tr><td>A page with <code>noindex</code></td><td>No</td><td>You would be asking Google to crawl a page and then telling it not to index that page.</td></tr>
+<tr><td>A URL blocked in robots.txt</td><td>No</td><td>Google cannot fetch it, so listing it achieves nothing.</td></tr>
+<tr><td>Sort, filter or tracking variants</td><td>No</td><td>List the clean address once.</td></tr>
+<tr><td>A page with thin or duplicate content</td><td>Your call</td><td>Listing it will not make Google index it. See <a href="/blog/crawled-currently-not-indexed.html">crawled – currently not indexed</a>.</td></tr>
+<tr><td>A brand new page</td><td>Yes</td><td>The sitemap is often how Google discovers it first. See <a href="/blog/discovered-currently-not-indexed.html">discovered – currently not indexed</a>.</td></tr>
+</tbody></table></div>
+<h2 id="how-to-fix-sitemap-errors">How to read the result and fix each error</h2>
+<p>Work through the findings in the order below. The first two stop Google reading the file at all, so nothing else matters until they are clear.</p>
+<div class="tw"><table><thead><tr><th>What the checker reports</th><th>What to change</th></tr></thead><tbody>
+<tr><td>Not valid XML</td><td>Look for an unescaped <code>&amp;</code> in a URL (write <code>&amp;amp;</code>), an unclosed tag, or text before the XML declaration. A single stray character stops the whole file.</td></tr>
+<tr><td>Wrong root element</td><td>The root must be <code>urlset</code> for pages or <code>sitemapindex</code> for a list of sitemaps, with the sitemaps.org namespace on it.</td></tr>
+<tr><td>Relative or malformed URL</td><td>Every <code>&lt;loc&gt;</code> needs the full address with the protocol. Encode spaces and non-ASCII characters.</td></tr>
+<tr><td>Mixed hosts</td><td>Pick one host, with or without <code>www</code>, and list only that one. A file on one host cannot list URLs on another.</td></tr>
+<tr><td>Duplicate URLs</td><td>Remove the repeats. Duplicates usually mean two plugins or two exports were merged.</td></tr>
+<tr><td>Bad lastmod</td><td>Use the W3C format, such as <code>2026-12-17</code> or a full timestamp. A date that updates on every build teaches Google to ignore the field.</td></tr>
+<tr><td>Invalid changefreq or priority</td><td>Fix the value or delete the tag. Google uses neither, so deleting is usually simpler.</td></tr>
+<tr><td>Over the limits</td><td>Split the file at 50,000 URLs or 50 MB and add a sitemap index.</td></tr>
+</tbody></table></div>
+<p>After a fix, resubmit the file in Search Console and check the Sitemaps report for the read date and the discovered URL count. A successful read means Google parsed the file. It does not mean every listed page will be indexed.</p>
 <h2>Sitemap changefreq and priority</h2>
 <p>The <code>changefreq</code> and <code>priority</code> tags are optional, and Google has said it does not use them. Keep them valid if you include them, and focus on an accurate <code>lastmod</code>.</p>
 <p>A sitemap that reads successfully does not guarantee that Google will index every URL. If pages are still missing from search results, follow the steps in <a href="/blog/website-not-showing-on-google.html">Why Is My Website Not Showing Up on Google?</a></p>
@@ -190,7 +245,10 @@ footer a{color:var(--ink-soft)}
   <details><summary>Do changefreq and priority matter?</summary><p>Google has said it ignores priority and changefreq. The lastmod date is used when it is accurate. Keeping the other tags valid is harmless.</p></details>
   <details><summary>Can this tool fetch my sitemap by URL?</summary><p>Not at the moment. Browsers block fetching other sites, so paste the XML instead. The check runs locally and nothing is uploaded.</p></details>
   <details><summary>What should an XML sitemap include?</summary><p>Only canonical, indexable URLs that return a 200 status, ideally with an accurate lastmod date. Leave out redirects, noindex pages and duplicates.</p></details>
-  <details><summary>Where do I submit my sitemap?</summary><p>Add it in Google Search Console and Bing Webmaster Tools, and reference it in robots.txt with a Sitemap line.</p></details>
+  <details><summary>Can I have more than one sitemap?</summary><p>Yes. Split large sites by section and list the files in a sitemap index, or submit each file separately in Search Console. A single file holds up to 50,000 URLs and 50 MB uncompressed.</p></details>
+<details><summary>Should a sitemap include redirected URLs?</summary><p>No. List the final destination instead. A redirect in a sitemap makes crawlers take an extra step for no benefit, and most audit tools flag it as a warning.</p></details>
+<details><summary>How often should I update my sitemap?</summary><p>Whenever pages are added, removed or meaningfully changed. Most CMS platforms do this automatically. Avoid rebuilding every lastmod date on every deploy, because a date that is always today carries no information.</p></details>
+<details><summary>Where do I submit my sitemap?</summary><p>Add it in Google Search Console and Bing Webmaster Tools, and reference it in robots.txt with a Sitemap line.</p></details>
 </div>
 </article>
 <section class="related-links"><h2 class="faqh">Related guides and free tools</h2><ul><li><a href="/blog/non-canonical-url-in-sitemap.html">Non-canonical URL in sitemap: how to fix it</a></li><li><a href="/canonical-tag-checker.html">Canonical tag checker</a></li><li><a href="/canonical-tag.html">Canonical tag SEO guide</a></li><li><a href="/title-tag-checker.html">Title tag checker</a></li><li><a href="/sitemap-generator.html">Sitemap.xml generator</a></li><li><a href="/robots-txt-generator.html">Robots.txt generator and checker</a></li><li><a href="/seo-audit-checklist.html">Website audit checklist</a></li><li><a href="/free-seo-tools.html">All free SEO tools</a></li></ul></section>
