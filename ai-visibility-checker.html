@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI Visibility Checker: Free AI Search Visibility Test</title>
-<meta name="description" content="Free AI visibility checker. Test your AI search visibility: see which AI crawlers (GPTBot, ClaudeBot, PerplexityBot) can access your site.">
+<meta name="description" content="Preview root-path crawler permissions from pasted robots.txt rules. Check search and training agents separately.">
 <link rel="canonical" href="https://www.seoglint.com/ai-visibility-checker.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#5AB8F5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C0F15" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="AI Visibility Checker: Free AI Search Visibility Test">
-<meta property="og:description" content="Free AI visibility checker. Test your AI search visibility: see which AI crawlers (GPTBot, ClaudeBot, PerplexityBot) can access your site.">
+<meta property="og:description" content="Preview root-path crawler permissions from pasted robots.txt rules. Check search and training agents separately.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.seoglint.com/ai-visibility-checker.html">
 <meta property="og:image" content="https://www.seoglint.com/seoglint-og.png">
@@ -21,7 +21,7 @@
 <!-- Google AdSense — paste your publisher ID and uncomment to activate:
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
 -->
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Free AI Visibility Checker","url":"https://www.seoglint.com/ai-visibility-checker.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free AI visibility checker. Paste your robots.txt and instantly see which AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) can access and cite your site. No sign-up."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I know if AI can see my website?","acceptedAnswer":{"@type":"Answer","text":"Paste your robots.txt into this tool. It checks each major AI crawler (GPTBot, ClaudeBot, PerplexityBot, Google-Extended and more) against your rules and tells you which are allowed or blocked."}},{"@type":"Question","name":"Should AI crawlers be allowed?","acceptedAnswer":{"@type":"Answer","text":"For most sites, yes — being crawlable is what lets ChatGPT, Perplexity and Google AI Overviews cite you, which is a growing traffic source. Block them only if you specifically don't want your content used by AI."}},{"@type":"Question","name":"What is Google-Extended?","acceptedAnswer":{"@type":"Answer","text":"A robots.txt token that controls whether Google can use your content for its AI products (Gemini, AI Overviews). Blocking it doesn't affect your normal Google Search ranking."}},{"@type":"Question","name":"Is this AI visibility checker free?","acceptedAnswer":{"@type":"Answer","text":"Yes — it runs entirely in your browser, needs no sign-up, and nothing you paste is uploaded or stored."}},{"@type":"Question","name":"How do I allow GPTBot and ClaudeBot in robots.txt?","acceptedAnswer":{"@type":"Answer","text":"Add a group for each bot with Allow: / (for example User-agent: GPTBot followed by Allow: /), or remove the Disallow rules that block them, then run this checker again."}},{"@type":"Question","name":"Does blocking AI crawlers affect my Google rankings?","acceptedAnswer":{"@type":"Answer","text":"Blocking GPTBot, ClaudeBot or PerplexityBot does not change how Googlebot ranks your pages, but it can stop those AI tools from reading and citing you. Google-Extended does not affect Google Search ranking."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Free AI Visibility Checker","url":"https://www.seoglint.com/ai-visibility-checker.html","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free AI visibility checker. Paste your robots.txt and instantly see which AI crawlers (GPTBot, ClaudeBot, PerplexityBot, Google-Extended) can access and cite your site. No sign-up."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I know if AI can see my website?","acceptedAnswer":{"@type":"Answer","text":"Paste the rules to preview access to /. Confirm the live response for the page you care about. An allowed rule alone cannot establish a citation."}},{"@type":"Question","name":"Should AI crawlers be allowed?","acceptedAnswer":{"@type":"Answer","text":"Decide separately for search, training and user requests. You can allow OAI-SearchBot for ChatGPT search while disallowing GPTBot for training."}},{"@type":"Question","name":"What is Google-Extended?","acceptedAnswer":{"@type":"Answer","text":"Google-Extended controls certain Gemini training and grounding uses. It does not control inclusion or ranking in Google Search."}},{"@type":"Question","name":"Is this AI visibility checker free?","acceptedAnswer":{"@type":"Answer","text":"Yes — it runs entirely in your browser, needs no sign-up, and nothing you paste is uploaded or stored."}},{"@type":"Question","name":"How do I allow GPTBot and ClaudeBot in robots.txt?","acceptedAnswer":{"@type":"Answer","text":"Add a group for each bot with Allow: / (for example User-agent: GPTBot followed by Allow: /), or remove the Disallow rules that block them, then run this checker again."}},{"@type":"Question","name":"Does blocking AI crawlers affect my Google rankings?","acceptedAnswer":{"@type":"Answer","text":"Blocking a third-party training crawler does not block Googlebot. For Google Search, review Googlebot access, indexing and snippet controls."}}]}]}</script>
 <style>
 :root{
   --bg:#E9F4FF;--surface:#fff;--surface-2:#D9ECFF;--ink:#0D1117;--ink-soft:#465A73;--ink-faint:#7C8DA6;--line:#CBE3FB;
@@ -135,7 +135,7 @@ footer a{color:var(--ink-soft)}
 <header class="hero"><div class="wrap">
   <div class="eyebrow">🤖 AI search visibility</div>
   <h1>Free <span class="hl">AI Visibility</span> Checker for AI Search</h1>
-  <p class="lede">Can AI engines actually see your site? Paste your robots.txt and instantly check whether GPTBot, ClaudeBot, PerplexityBot, Google-Extended and more are allowed to crawl and cite you.</p>
+  <p class="lede">Paste your robots.txt to preview which crawler rules apply to the homepage path (/). This tool does not fetch your site, count brand mentions or measure AI citations.</p>
 </div></header>
 <main class="wrap">
 <div class="card">
@@ -154,28 +154,28 @@ Allow: /</textarea>
 <div class="adbox"><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins><span>Advertisement</span></div>
 <article>
 <h2>What is an AI visibility checker?</h2>
-<p>An AI visibility checker tells you whether AI search engines — ChatGPT, Perplexity, Google's AI Overviews, Claude and others — are actually <em>allowed</em> to crawl your website. These engines send their own bots, and if your <code>robots.txt</code> blocks them, your content can never be read, used or cited in AI answers. This tool reads your robots rules and reports, bot by bot, who can see you.</p>
+<p>This checker reads the rules you paste and tests the root path against selected user agents. A page under /blog/ may follow different rules. A server or firewall may also restrict access.</p>
 <h2>Why AI visibility matters</h2>
-<p>Search is shifting from blue links to AI answers. A growing share of queries are answered directly by AI that reads sources and cites a few of them. Being one of those cited sources is a fast-growing traffic channel — but only if the AI crawler can reach your pages in the first place. Many sites accidentally block these bots, or block them by default via a restrictive <code>robots.txt</code>, and quietly disappear from AI results.</p>
+<p>Crawler access is one part of discovery. To measure actual visibility, check search reports, inspect cited URLs and compare referral visits over time.</p>
 <h2>The AI crawlers this tool checks</h2>
 <ul>
 <li><strong>GPTBot, OAI-SearchBot, ChatGPT-User</strong> — OpenAI (training, search, live fetch)</li>
 <li><strong>ClaudeBot</strong> — Anthropic</li>
 <li><strong>PerplexityBot</strong> — Perplexity</li>
-<li><strong>Google-Extended</strong> — controls Google's AI (Gemini / AI Overviews) use, separate from Search</li>
+<li><strong>Google-Extended</strong> controls certain Gemini uses. Googlebot handles Google Search, including AI Overviews.</li>
 <li><strong>CCBot</strong> — Common Crawl, used by many AI datasets</li>
 <li><strong>Bytespider</strong> — ByteDance / TikTok</li>
 </ul>
 <h2>How to fix blocked AI crawlers</h2>
-<p>If the check shows bots are blocked and you <em>want</em> AI visibility (most sites do), update your <code>robots.txt</code> to allow them. Our <a href="/robots-txt-generator.html">robots.txt generator</a> builds the correct rules with one toggle per bot. Then add an <a href="/llms-txt-generator.html">llms.txt file</a> to point AI models at your best content, and write <a href="/optimize-for-ai-overviews.html">answer-first content</a> so you are easy to cite.</p>
+<p>Choose a policy for each purpose. Review <a href="https://developers.openai.com/api/docs/bots">OpenAI’s crawler documentation</a> before changing your <a href="/robots-txt-generator.html">robots.txt rules</a>. Verify important paths individually.</p>
 <h2 class="faqh">Frequently asked questions</h2>
 <div class="faq">
-  <details open><summary>How do I know if AI can see my website?</summary><p>Paste your robots.txt into this tool. It checks each major AI crawler (GPTBot, ClaudeBot, PerplexityBot, Google-Extended and more) against your rules and tells you which are allowed or blocked.</p></details>
-  <details><summary>Should AI crawlers be allowed?</summary><p>For most sites, yes — being crawlable is what lets ChatGPT, Perplexity and Google AI Overviews cite you, which is a growing traffic source. Block them only if you specifically don't want your content used by AI.</p></details>
-  <details><summary>What is Google-Extended?</summary><p>A robots.txt token that controls whether Google can use your content for its AI products (Gemini, AI Overviews). Blocking it doesn't affect your normal Google Search ranking.</p></details>
+  <details open><summary>How do I know if AI can see my website?</summary><p>Paste the rules to preview access to /. Confirm the live response for the page you care about. An allowed rule alone cannot establish a citation.</p></details>
+  <details><summary>Should AI crawlers be allowed?</summary><p>Decide separately for search, training and user requests. You can allow OAI-SearchBot for ChatGPT search while disallowing GPTBot for training.</p></details>
+  <details><summary>What is Google-Extended?</summary><p>Google-Extended controls certain Gemini training and grounding uses. It does not control inclusion or ranking in Google Search.</p></details>
   <details><summary>Is this AI visibility checker free?</summary><p>Yes — it runs entirely in your browser, needs no sign-up, and nothing you paste is uploaded or stored.</p></details>
       <details><summary>How do I allow GPTBot and ClaudeBot in robots.txt?</summary><p>Add a group for each bot with Allow: / (for example User-agent: GPTBot followed by Allow: /), or remove the Disallow rules that block them, then run this checker again.</p></details>
-      <details><summary>Does blocking AI crawlers affect my Google rankings?</summary><p>Blocking GPTBot, ClaudeBot or PerplexityBot does not change how Googlebot ranks your pages, but it can stop those AI tools from reading and citing you. Google-Extended does not affect Google Search ranking.</p></details>
+      <details><summary>Does blocking AI crawlers affect my Google rankings?</summary><p>Blocking a third-party training crawler does not block Googlebot. For Google Search, review Googlebot access, indexing and snippet controls.</p></details>
 </div>
 <p class="ctx" style="margin:18px 0 0">After checking crawler access, continue with a full <a href="/blog/ai-search-optimization-guide.html">AI search optimization audit</a> of your content, technical SEO and structured data.</p>
 </article>
@@ -188,7 +188,7 @@ Allow: /</textarea>
 (function(){var r=document.documentElement,b=document.getElementById('theme');try{var s=localStorage.getItem('sl');if(s)r.setAttribute('data-theme',s)}catch(e){}if(b)b.onclick=function(){var n=(r.getAttribute('data-theme')||'light')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('sl',n)}catch(e){}}})();
 
 const $=(s,r=document)=>r.querySelector(s);
-const BOTS=[['GPTBot','OpenAI — training'],['OAI-SearchBot','OpenAI — ChatGPT search'],['ChatGPT-User','OpenAI — live fetch'],['ClaudeBot','Anthropic'],['PerplexityBot','Perplexity'],['Google-Extended','Google AI / Gemini'],['CCBot','Common Crawl'],['Bytespider','TikTok / ByteDance']];
+const BOTS=[['GPTBot','OpenAI — training'],['OAI-SearchBot','OpenAI — ChatGPT search'],['ChatGPT-User','OpenAI — live fetch'],['ClaudeBot','Anthropic'],['PerplexityBot','Perplexity'],['Google-Extended','Gemini usage control'],['CCBot','Common Crawl'],['Bytespider','TikTok / ByteDance']];
 function rbParse(txt){
   const groups=[];let cur=null,lastUA=false;
   String(txt||'').replace(/^﻿/,'').split(/\r\n|\n|\r/).forEach(line=>{
@@ -225,6 +225,8 @@ function rbAllowed(rules,path){
   return best?best.allow:true;
 }
 $('#run').onclick=()=>{
+  if(!$('#robots').value.trim()){ $('#out').hidden=true; $('#robots').focus(); $('#robots').setCustomValidity('Paste robots.txt rules to run a check.'); $('#robots').reportValidity(); return; }
+  $('#robots').setCustomValidity('');
   const groups=rbParse($('#robots').value);
   let allowCount=0;
   const botsEl=$('#bots');botsEl.innerHTML='';
@@ -235,13 +237,13 @@ $('#run').onclick=()=>{
     botsEl.appendChild(el);
   });
   const v=$('#verdict');const n=BOTS.length;
-  if(allowCount===n){v.className='verdict allow';v.textContent='✓ Fully visible — all '+n+' major AI crawlers can access your site.';}
-  else if(allowCount===0){v.className='verdict block';v.textContent='✕ Invisible to AI — all '+n+' AI crawlers are blocked. You will not appear in AI answers.';}
-  else{v.className='verdict warn';v.textContent='⚠ Partially visible — '+allowCount+' of '+n+' AI crawlers allowed, '+(n-allowCount)+' blocked.';}
+  if(allowCount===n){v.className='verdict allow';v.textContent='Root path allowed for all '+n+' tested agents in the pasted rules.';}
+  else if(allowCount===0){v.className='verdict block';v.textContent='Root path blocked for all '+n+' tested agents in the pasted rules.';}
+  else{v.className='verdict warn';v.textContent='Root path permissions — '+allowCount+' of '+n+' AI crawlers allowed, '+(n-allowCount)+' blocked.';}
   const llms=$('#llms').value.trim();
   $('#llmsnote').innerHTML = (llms.length>10)
-    ? '<div class="check pass"><div class="ic">✓</div><div><b>llms.txt provided</b><p>Good — an llms.txt gives AI models a curated map of your best pages.</p></div></div>'
-    : '<div class="check warn"><div class="ic">!</div><div><b>No llms.txt</b><p>Add an <a href="/llms-txt-generator.html">llms.txt file</a> so AI engines can find and cite your key pages.</p></div></div>';
+    ? '<div class="check pass"><div class="ic">✓</div><div><b>llms.txt provided</b><p>An optional file was supplied. Its contents and adoption have not been verified.</p></div></div>'
+    : '<div class="check warn"><div class="ic">!</div><div><b>Optional llms.txt omitted</b><p>This file is optional. Google Search does not use it for AI results.</p></div></div>';
   $('#out').hidden=false;$('#out').scrollIntoView({behavior:'smooth',block:'nearest'});
 };
 
