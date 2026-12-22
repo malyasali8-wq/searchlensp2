@@ -157,7 +157,7 @@ footer a{color:var(--ink-soft)}
 <ul>
 <li><strong>Set width &amp; height on images</strong> (or use aspect-ratio) to stop layout shift (CLS).</li>
 <li><strong>Add async or defer</strong> to scripts, and move non-critical JS before <code>&lt;/body&gt;</code> (LCP, INP).</li>
-<li><strong>Lazy-load</strong> below-the-fold images with <code>loading="lazy"</code>.</li>
+<li><strong>Lazy-load</strong> below-the-fold images with <code>loading="lazy"</code>. Keep the hero image eager: see how to <a href="/blog/fetchpriority-high-should-be-applied.html">fix an LCP image priority warning</a>.</li>
 <li><strong>Use <code>display=swap</code></strong> on web fonts so text paints immediately.</li>
 <li><strong>Trim CSS</strong> — inline only critical styles, defer the rest.</li>
 <li><strong>Compress and right-size images</strong>; serve modern formats (WebP/AVIF).</li>
@@ -180,7 +180,7 @@ footer a{color:var(--ink-soft)}
 <details><summary>How do I improve Core Web Vitals?</summary><p>Optimize and preload your largest image for LCP, set dimensions on images and reserve space for late content to cut CLS, and reduce heavy JavaScript to improve INP.</p></details>
 </div>
 </article>
-<section class="related-links"><h2 class="faqh">Related guides and free tools</h2><ul><li><a href="/search-experience-optimization.html">What is SXO? Search Experience Optimization guide</a></li><li><a href="/seo-audit-checklist.html">SEO audit checklist: technical and page-speed checks</a></li><li><a href="/">Free SEO audit tool: scan any page in seconds</a></li></ul></section>
+<section class="related-links"><h2 class="faqh">Related guides and free tools</h2><ul><li><a href="/blog/fetchpriority-high-should-be-applied.html">Fix an LCP image priority warning</a></li><li><a href="/search-experience-optimization.html">What is SXO? Search Experience Optimization guide</a></li><li><a href="/seo-audit-checklist.html">SEO audit checklist: technical and page-speed checks</a></li><li><a href="/">Free SEO audit tool: scan any page in seconds</a></li></ul></section>
 
   <div class="ctaband"><h3>Scan your whole page for <span class="hl">SEO &amp; AI search</span></h3><p>SEOGlint audits any page for SEO, technical, GEO/AEO/AIO and SXO in one click.</p><a href="/" class="btn btn-y">Run a free audit</a></div>
 </main>

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en-US" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fetchpriority High Should Be Applied: Fix It (120 Tests)</title>
+<meta name="description" content="“Fetchpriority high should be applied” on your LCP image? See how to fix the HTML, and why high priority alone left a lazy hero waiting in 120 Chromium tests.">
+<link rel="canonical" href="https://www.seoglint.com/blog/fetchpriority-high-should-be-applied.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5AB8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F15" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="SEOGlint">
+<meta property="og:title" content="Fetchpriority High Should Be Applied: Fix It (120 Tests)">
+<meta property="og:description" content="With 300 ms of CSS delay, the same high-priority image painted at 485.6 ms when lazy and 320.7 ms when eager. 120 controlled Chromium page loads.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.seoglint.com/blog/fetchpriority-high-should-be-applied.html">
+<meta property="og:image" content="https://www.seoglint.com/blog/img/fetchpriority-high-should-be-applied.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Median LCP with 300 ms added to CSS: lazy loading 485.6 ms, eager loading 320.7 ms, lazy plus preload 317.9 ms, all at high priority">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-22">
+<meta property="article:modified_time" content="2026-12-22">
+<meta property="article:author" content="Muhammad Ilyas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fetchpriority High Should Be Applied: Fix It (120 Tests)">
+<meta name="twitter:description" content="With 300 ms of CSS delay, the same high-priority image painted at 485.6 ms when lazy and 320.7 ms when eager. 120 controlled Chromium page loads.">
+<meta name="twitter:image" content="https://www.seoglint.com/blog/img/fetchpriority-high-should-be-applied.webp">
+<meta name="twitter:image:alt" content="Median LCP with 300 ms added to CSS: lazy loading 485.6 ms, eager loading 320.7 ms, lazy plus preload 317.9 ms, all at high priority">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "@id": "https://www.seoglint.com/blog/fetchpriority-high-should-be-applied.html#article", "headline": "How to Fix “Fetchpriority High Should Be Applied” for an LCP Image", "description": "“Fetchpriority high should be applied” on your LCP image? See how to fix the HTML, and why high priority alone left a lazy hero waiting in 120 Chromium tests.", "image": ["https://www.seoglint.com/blog/img/fetchpriority-high-should-be-applied.webp"], "url": "https://www.seoglint.com/blog/fetchpriority-high-should-be-applied.html", "mainEntityOfPage": "https://www.seoglint.com/blog/fetchpriority-high-should-be-applied.html", "inLanguage": "en-US", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "wordCount": 2174, "articleSection": "Technical SEO", "citation": ["https://developer.chrome.com/docs/performance/insights/lcp-discovery", "https://web.dev/articles/optimize-lcp", "https://web.dev/articles/fetch-priority"], "author": {"@type": "Person", "name": "Muhammad Ilyas", "url": "https://www.seoglint.com/about.html", "jobTitle": "Founder of SEOGlint", "sameAs": ["https://www.linkedin.com/in/muhammad-ilyas-35a093320/"]}, "publisher": {"@type": "Organization", "@id": "https://www.seoglint.com/#organization", "name": "SEOGlint", "url": "https://www.seoglint.com/", "logo": {"@type": "ImageObject", "url": "https://www.seoglint.com/favicon-512x512.png", "width": 512, "height": 512}}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.seoglint.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.seoglint.com/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Fetchpriority High Should Be Applied", "item": "https://www.seoglint.com/blog/fetchpriority-high-should-be-applied.html"}]}, {"@type": "FAQPage", "@id": "https://www.seoglint.com/blog/fetchpriority-high-should-be-applied.html#faq", "mainEntity": [{"@type": "Question", "name": "Why does the audit still say “fetchpriority high should be applied”?", "acceptedAnswer": {"@type": "Answer", "text": "Check the image Chrome selected on that run. A different mobile hero, a duplicate element or a script adding the attribute after the request starts can explain the mismatch. Inspect the initial document and the selected resource together."}}, {"@type": "Question", "name": "Should I remove lazy loading from every image?", "acceptedAnswer": {"@type": "Answer", "text": "No. Start with images visible at initial load. Deferring offscreen images can save bandwidth for resources needed immediately."}}, {"@type": "Question", "name": "Should I preload every hero image?", "acceptedAnswer": {"@type": "Answer", "text": "Check its request start first. Our eager image already started around six milliseconds into navigation. A preload had little room to improve that."}}, {"@type": "Question", "name": "Can I expect a 165 ms improvement?", "acceptedAnswer": {"@type": "Answer", "text": "That gap belongs to one setup. Without the added CSS delay, the corresponding gap was about 22 ms. Use your own waterfall to decide what to test."}}]}]}</script>
+<style>
+:root{--bg:#E9F4FF;--surface:#fff;--surface-2:#D9ECFF;--ink:#0D1117;--ink-soft:#465A73;--ink-faint:#7C8DA6;--line:#CBE3FB;--blue:#5AB8F5;--blue-deep:#1287DE;--blue-soft:#E4F3FF;--yellow:#FFCB2D;--yellow-deep:#F2B705;--yellow-soft:#FFF3C9;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--r:18px;--shadow:0 12px 40px -12px rgba(18,135,222,.28)}
+:root[data-theme="dark"]{--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.68;-webkit-font-smoothing:antialiased}
+.wrap{max-width:800px;margin:0 auto;padding:0 22px}
+a{color:var(--blue-deep);text-decoration:none}a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--ink);position:relative;flex:none}
+.logo::before{content:"";position:absolute;inset:0;border-radius:50%;margin:8px;border:2.3px solid var(--blue)}
+.logo::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2.3px;background:var(--yellow);transform-origin:left;transform:translateY(-50%) rotate(-35deg);border-radius:2px}
+.btn{font-family:var(--sans);font-weight:700;font-size:14.5px;border-radius:12px;padding:11px 18px;cursor:pointer;border:2px solid transparent;display:inline-flex;align-items:center;gap:8px;transition:transform .12s,box-shadow .2s}
+.btn-y{background:var(--yellow);color:#141414;box-shadow:0 5px 0 var(--yellow-deep)}.btn-y:hover{transform:translateY(-1px);text-decoration:none}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}.btn-ghost:hover{background:var(--surface-2);text-decoration:none}
+.tgl{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-soft);width:38px;height:36px;border-radius:10px;cursor:pointer;font-size:15px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--blue-soft);color:var(--blue-deep);font-weight:700;font-size:13px;padding:6px 13px;border-radius:99px;margin:40px 0 14px}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.1;letter-spacing:-.03em;margin:0 0 12px}
+.meta{color:var(--ink-faint);font-size:14px;margin:0 0 10px}
+.lede{color:var(--ink-soft);font-size:19px;margin:0 0 8px}
+article{margin:26px 0 10px}
+article h2{font-size:clamp(21px,3.4vw,27px);font-weight:800;letter-spacing:-.02em;margin:34px 0 10px}
+article h3{font-size:18px;font-weight:800;margin:24px 0 6px}
+article p{color:var(--ink-soft);margin:0 0 14px}
+article ul,article ol{color:var(--ink-soft);padding-left:22px;margin:0 0 14px}article li{margin:7px 0}
+article code{background:var(--surface-2);padding:2px 6px;border-radius:5px;font-family:var(--mono);font-size:13px}
+article strong{color:var(--ink)}
+.keypoint{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:12px;padding:16px 18px;margin:0 0 20px}
+.keypoint p{margin:0}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15.5px}
+.faq p{padding:0 0 12px;color:var(--ink-soft)}
+.adbox{margin:26px 0;padding:10px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;text-align:center;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.adbox span{color:var(--ink-faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ctaband{background:var(--ink);color:#fff;border-radius:var(--r);padding:34px;text-align:center;margin:40px 0}
+.ctaband h3{font-size:clamp(21px,3.4vw,28px);font-weight:800;margin:0 0 8px}.ctaband h3 .hl{color:var(--yellow)}
+.ctaband p{color:#aebfd4;margin:0 0 20px}
+.related{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:30px 0}
+.related h4{margin:0 0 10px;font-size:15px}
+.related a{display:inline-block;margin:0 10px 8px 0;font-weight:600}
+footer{padding:32px 0;color:var(--ink-faint);font-size:13.5px;text-align:center;border-top:1px solid var(--line);margin-top:20px}
+footer a{color:var(--ink-soft)}
+.crumbs{font-size:13px;color:var(--ink-soft);padding:14px 0 0}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.crumbs li+li::before{content:'›';margin-right:6px;color:var(--ink-faint)}.crumbs a{color:var(--blue-deep);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.byline{font-size:14px;color:var(--ink-soft);margin:-4px 0 18px}.byline a{color:var(--blue-deep);text-decoration:none;font-weight:600}.byline a:hover{text-decoration:underline}
+.logo{background:url(/logo-mark.png) center/cover no-repeat!important}.logo::before,.logo::after{display:none!important}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 18px;margin:0 0 22px}.toc summary{cursor:pointer;font-weight:800;padding:12px 0;font-size:15.5px}.toc ol{margin:0 0 10px;padding-left:20px;columns:1}.toc li{margin:5px 0;font-size:14.5px}@media(min-width:700px){.toc ol{columns:2;column-gap:28px}}
+.tw{overflow-x:auto;margin:0 0 16px;-webkit-overflow-scrolling:touch}article table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface);border:1px solid var(--line)}article th,article td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}article th{background:var(--surface-2);color:var(--ink);font-size:13px}article td:first-child{color:var(--ink);font-weight:600}article tr:last-child td{border-bottom:0}
+.codewrap{margin:0 0 16px;border:1px solid #26303E;border-radius:12px;overflow:hidden;background:#0D1117}.codebar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 14px;background:#151A23;color:#93A4BC;font:600 12px var(--mono)}.copybtn{font:700 12px var(--sans);background:#1D2531;color:#EAF2FB;border:1px solid #2c3a4d;border-radius:8px;padding:5px 12px;cursor:pointer}.copybtn:hover{background:#26303E}.codewrap pre{margin:0;padding:14px 16px;overflow-x:auto;color:#E6EDF3;font:13px/1.6 var(--mono)}.codewrap pre code{background:none;padding:0;color:inherit;font-size:13px}
+.shot,.diagram{margin:0 0 20px}.shot img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}.shot figcaption,.diagram figcaption,.herofig figcaption{font-size:13px;color:var(--ink-faint);margin-top:8px}.herofig{margin:0 0 20px}.herofig img{width:100%;height:auto;border-radius:var(--r);display:block}
+.diagram svg{width:100%;height:auto;display:block}.dg-box{fill:var(--surface);stroke:var(--line);stroke-width:2}.dg-top{font:800 20px var(--sans);fill:var(--ink)}.dg-sub{font:500 13px var(--sans);fill:var(--ink-soft)}.dg-c1{fill:#5AB8F5;fill-opacity:.35;stroke:#1287DE;stroke-width:2}.dg-c2{fill:#FFCB2D;fill-opacity:.38;stroke:#F2B705;stroke-width:2}.dg-c3{fill:#6CC4FF;fill-opacity:.25;stroke:#1287DE;stroke-width:2;stroke-dasharray:5 4}.dg-l{font:800 20px var(--sans);fill:var(--ink)}.dg-s{font:500 12px var(--sans);fill:var(--ink-soft)}
+.chkwrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 20px}ul.chk{list-style:none;padding:0;margin:0}ul.chk li{margin:6px 0}ul.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;color:var(--ink-soft)}ul.chk input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--blue-deep)}ul.chk input:checked+span{text-decoration:line-through;opacity:.65}.chkprog{font-weight:700;color:var(--ink);margin:0 0 10px!important}.chktools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.author{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:0 0 20px}.author p{margin:6px 0 0;color:var(--ink-soft)}
+article h2.faqh{margin-top:34px}.faq details[open] summary{color:var(--blue-deep)}
+@media print{body.pc *{visibility:hidden}body.pc #checklist-wrap,body.pc #checklist-wrap *{visibility:visible}body.pc #checklist-wrap{position:absolute;left:0;top:0;width:100%;border:0}body.pc .chktools{display:none}}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="Muhammad Ilyas">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5149192401268270"
+     crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5149192401268270">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WY46K3N8J3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WY46K3N8J3');
+</script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="809MygusmVxxAMGEOR6kvw" async></script>
+<style>.herofig{margin:0 0 22px}.herofig img{width:100%;height:auto;display:block;border-radius:var(--r)}
+article pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;font-size:13px;line-height:1.6}article code{overflow-wrap:anywhere}
+article details{border:1px solid var(--line);border-radius:var(--r);margin:12px 0;padding:16px;background:var(--surface)}article details summary{cursor:pointer;font-weight:650}
+article .calc{border:1px solid var(--line);border-radius:var(--r);margin:18px 0;padding:18px;background:var(--surface)}
+article .calc small{display:block;font-size:12px;letter-spacing:1px;color:var(--ink-faint);font-weight:700}
+article .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin:14px 0}
+article .fields label{display:block;font-weight:600;font-size:14px}
+article .fields input{display:block;width:100%;min-height:44px;margin-top:6px;padding:10px;font:inherit;font-size:16px;border-radius:8px;border:1px solid var(--line);background:var(--bg,#fff);color:inherit}
+article #track{display:flex;height:26px;border-radius:7px;overflow:hidden;margin:14px 0;background:var(--line)}
+article #track span{display:block;height:100%}
+article #answer{font-weight:600;line-height:1.6}article #state{font-size:14px;color:var(--ink-faint)}
+article .calc .btn{margin:4px 6px 0 0}
+article figure:not(.herofig){background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin:26px 0}
+article figure:not(.herofig) section{position:relative;height:22px;background:var(--bg,#fff);border:1px solid var(--line);border-radius:6px;margin:6px 0 14px}
+article figure:not(.herofig) b{position:absolute;top:3px;height:14px;background:#2f7fd1;border-radius:4px}
+article figure:not(.herofig) i{position:absolute;top:0;width:3px;height:20px;background:#d97706}
+article figure:not(.herofig) figcaption{font-size:13px;color:var(--ink-faint);margin-top:6px;line-height:1.45}
+article caption{text-align:left;font-size:14px;color:var(--ink-faint);padding:0 0 8px}
+@media print{article .calc{display:none}}</style>
+<body>
+<nav><div class="wrap nav">
+  <a class="brand" href="/"><span class="logo"></span>SEOGlint</a>
+  <div style="display:flex;gap:10px;align-items:center">
+    <a href="/blog.html" style="font-weight:600;font-size:14px;color:var(--ink-soft)">Blog</a>
+    <button class="tgl" id="theme" title="Theme">◐</button>
+    <a href="/" class="btn btn-ghost">Audit a page</a>
+  </div>
+</div></nav>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog.html">Blog</a></li><li aria-current="page">Fetchpriority High Should Be Applied</li></ol></nav></div>
+<main class="wrap">
+<span class="eyebrow">Technical SEO · Original research</span>
+<h1>How to Fix “Fetchpriority High Should Be Applied” for an LCP Image</h1>
+<p class="byline">By <a href="/about.html" rel="author">Muhammad Ilyas</a>, Founder of SEOGlint</p>
+<p class="meta">Blog · Published <time datetime="2026-12-22">December 22, 2026</time> · Updated <time datetime="2026-12-22">December 22, 2026</time> · 10 min read</p>
+<figure class="herofig"><img src="/blog/img/fetchpriority-high-should-be-applied-800.webp" srcset="/blog/img/fetchpriority-high-should-be-applied-800.webp 800w, /blog/img/fetchpriority-high-should-be-applied.webp 1200w" sizes="(max-width: 800px) 100vw, 756px" alt="Median LCP with 300 ms added to CSS: lazy loading 485.6 ms, eager loading 320.7 ms, lazy plus preload 317.9 ms, all at high priority" title="Does high priority fix a lazy hero?" width="1200" height="630" fetchpriority="high" loading="eager" decoding="async"></figure><article><p><em>Original research. 120 controlled page loads in headless Chromium on 22 December 2026. All three CSV files are linked below so you can check every number.</em></p><div aria-label="Table of contents" class="toc" role="navigation"><details open=""><summary>In this guide</summary><ol><li><a href="#fix">Which image should get high priority?</a></li><li><a href="#compare">Loading eager vs. fetchpriority high</a></li><li><a href="#platform">How to fix the image in your setup</a></li><li><a href="#verify">How to verify the fix in Chrome DevTools</a></li><li><a href="#diagnose">Which part of LCP is taking the most time?</a></li><li><a href="#results">What 120 Chromium page loads showed</a></li><li><a href="#method">How we ran the experiment</a></li><li><a href="#faq">Frequently asked questions</a></li><li><a href="#further-reading">Further reading</a></li></ol></details></div>
+<div class="keypoint"><p><strong>Quick fix.</strong> Find the image Chrome identifies as the Largest Contentful Paint (LCP) element. Add <code>fetchpriority="high"</code> to that image, remove <code>loading="lazy"</code> and make its URL available in the initial HTML. Reload the page and check when the request starts. If the LCP element is text, skip this image fix.</p></div>
+<p><strong>Does high priority override lazy loading?</strong> In our Chromium tests, it didn’t. With a 300 ms stylesheet delay, the high-priority image started fetching at 311.9 ms when lazy and 6.2 ms when eager. That gap explains why adding a priority hint alone can leave a hero image waiting.</p>
+<h2 id="fix">Which image should get high priority?</h2>
+<p>Open Chrome DevTools, select Performance and record a reload. Select the LCP event and inspect its related element. Check the actual image URL at both mobile and desktop widths. A product photo may be the largest element on desktop while a headline takes its place on a phone.</p>
+<p>In Network, open the main document and search its Response for the image filename. If it appears only in the Elements panel, a script may be inserting it late.</p><p>For a product page where the blue chair is the LCP image, change the opening image tag in the template that sends the first HTML response.</p>
+<h3 id="before">Before</h3><pre><code>&lt;img src="/images/blue-chair.jpg"
+     alt="Blue lounge chair with oak legs"
+     width="960" height="540" loading="lazy"&gt;</code></pre>
+<h3 id="after">After</h3><pre><code>&lt;img src="/images/blue-chair.jpg"
+     alt="Blue lounge chair with oak legs"
+     width="960" height="540"
+     loading="eager" fetchpriority="high"&gt;</code></pre>
+<p>Keep the real image dimensions and any existing responsive attributes. In a carousel, prioritize only the initial visible slide. Check the HTML response again after publishing because an image optimization plugin can add lazy loading back.</p>
+<h2 id="compare">Loading eager vs. fetchpriority high</h2>
+<p><code>loading="eager"</code> lets the browser start fetching an image without waiting for a lazy-loading distance check. It’s also the default when you omit <code>loading</code>. <code>fetchpriority="high"</code> asks the browser to give that fetch more priority relative to other requests. Neither attribute can reveal a URL that JavaScript hasn’t inserted yet.</p>
+<p><a href="https://developer.chrome.com/docs/performance/insights/lcp-discovery" rel="noopener" target="_blank">Chrome’s LCP request discovery guidance</a> covers all three checks. Is the URL discoverable early? Is the image free of lazy loading? Does it have a high priority hint?</p>
+<h2 id="platform">How to fix the image in your setup</h2>
+<p>Choose the case that matches the page’s initial HTML. These examples show implementation options. The experiment below used plain HTML.</p>
+<details><summary>WordPress adds lazy loading back</summary>
+<p>Check the media optimization settings for a per-image exclusion. If your plugin accepts a CSS class, give just the hero a class such as <code>product-hero</code> and exclude that class. Clear the page cache and check the HTML response again.</p>
+<p>For a classic theme where the featured image is the confirmed LCP element, replace its existing output in the single-post template with this <a href="https://developer.wordpress.org/reference/functions/wp_get_attachment_image/" rel="noopener" target="_blank">WordPress attachment image call</a>. Avoid printing the image twice.</p>
+<pre><code>&lt;?php
+$hero_id = get_post_thumbnail_id();
+if ( $hero_id ) {
+    echo wp_get_attachment_image(
+        $hero_id, 'large', false,
+        array(
+            'class'         =&gt; 'product-hero',
+            'loading'       =&gt; 'eager',
+            'fetchpriority' =&gt; 'high',
+        )
+    );
+}
+?&gt;</code></pre><p>Keep the image size appropriate to your layout. A global filter could prioritize every thumbnail on a category page.</p></details>
+<details><summary>The hero is a CSS background or JavaScript reveals it late</summary>
+<p>For a CSS background that the browser discovers late, put this link in the initial document head. Replace the path with the same URL shown in Network.</p>
+<pre><code>&lt;link rel="preload" as="image"
+      href="/images/blue-chair.jpg"
+      fetchpriority="high"&gt;</code></pre>
+<p>For a JavaScript carousel, try rendering the first slide in the initial HTML. If you also preload it, set high priority on both the link and the matching image. Check that the slider does not hide the first slide until initialization.</p></details>
+<details><summary>Mobile loads a different image or downloads two files</summary>
+<p>Compare the URL selected on the phone with your preload. If early discovery is already working, remove the extra preload and retest. Otherwise, use matching candidates and sizes as shown in <a href="https://web.dev/articles/preload-responsive-images" rel="noopener" target="_blank">web.dev’s responsive preload guide</a>.</p>
+<pre><code>&lt;!-- In the head, only when needed --&gt;
+&lt;link rel="preload" as="image"
+  imagesrcset="/chair-480.jpg 480w, /chair-960.jpg 960w"
+  imagesizes="(max-width: 960px) 100vw, 960px"
+  fetchpriority="high"&gt;
+
+&lt;!-- In the page --&gt;
+&lt;img src="/chair-960.jpg"
+  srcset="/chair-480.jpg 480w, /chair-960.jpg 960w"
+  sizes="(max-width: 960px) 100vw, 960px"
+  width="960" height="540" alt="Blue lounge chair"
+  fetchpriority="high"&gt;</code></pre>
+<p>This example assumes a full-width image capped at 960 CSS pixels. Use your actual display width. On a high-density phone a larger candidate can be correct. Look for two separate transfers for the same hero.</p></details>
+<h2 id="verify">How to verify the fix in Chrome DevTools</h2>
+<ol><li>Open Network, disable cache while DevTools is open and reload. Filter by the LCP image’s filename. Enable the Priority column and inspect the request waterfall.</li>
+<li>Compare the image start with the document and stylesheet requests. Look at the Initiator column to see whether the parser, CSS or a script triggered the fetch.</li>
+<li>Repeat with the revised HTML. Keep the viewport, cache settings, network profile and image file constant. Compare several reloads and record the median LCP alongside the fetch start.</li></ol>
+<p><strong>How to judge the result.</strong> Compare five cold reloads before and five after the change. Sort each set by LCP and compare the middle values. Verify the same element remained the LCP candidate. If the warning disappears but paint time stays similar, inspect the breakdown below.</p>
+<h2 id="diagnose">Which part of LCP is taking the most time?</h2>
+<p>In Chrome’s Performance panel, open the <a href="https://developer.chrome.com/docs/performance/insights/lcp-breakdown" rel="noopener" target="_blank">LCP breakdown</a> for one image-based page load. Enter its four durations in milliseconds. Use durations from the same trace, not timestamps from the waterfall.</p>
+<div class="calc" hidden id="tool"><small>IMAGE LCP CALCULATOR &nbsp; · &nbsp; LOCAL ONLY</small>
+<p id="state">Illustrative example · Replace all four values with yours.</p>
+<div class="fields"><label>Time to first byte (ms)<input type="number" min="0" step="any" inputmode="decimal" value="400" required></label><label>Resource load delay (ms)<input type="number" min="0" step="any" inputmode="decimal" value="1100" required></label><label>Resource load duration (ms)<input type="number" min="0" step="any" inputmode="decimal" value="450" required></label><label>Element render delay (ms)<input type="number" min="0" step="any" inputmode="decimal" value="250" required></label></div>
+<div id="track" aria-hidden="true"></div><div aria-live="polite" id="answer"></div><button id="clear" type="button" class="btn">Clear values</button> <button type="button" id="demo" class="btn">Load example</button></div>
+<noscript>Example: 400 ms to first byte + 1,100 ms of load delay + 450 ms of loading + 250 ms of render delay gives 2,200 ms. Start by investigating the 1,100 ms wait.</noscript>
+<p>The longest phase gives you a starting point. A large share alone doesn’t prove a problem. Check the absolute time and compare it with another load.</p>
+<ul><li><strong>Time to first byte.</strong> Look at redirects, document caching and server response time before changing image tags.</li>
+<li><strong>Resource load delay.</strong> Check whether the image URL is in the initial HTML, whether it is lazy-loaded and which requests start first.</li>
+<li><strong>Resource load duration.</strong> Check the transfer size and selected dimensions. A phone may be downloading a desktop file.</li>
+<li><strong>Element render delay.</strong> Inspect blocking CSS, long JavaScript tasks and hidden slides. Even an image already in memory can wait for these.</li></ul>
+<p>Use <a href="/core-web-vitals-checker.html">SEOGlint’s Core Web Vitals checker</a> to inspect HTML for common issues. If the page is not in Google’s index yet, performance work will not show up in Search Console either: see <a href="/blog/crawled-currently-not-indexed.html">crawled – currently not indexed</a>. For real visitor data, look at the field section of <a href="https://pagespeed.web.dev/" rel="noopener" target="_blank">PageSpeed Insights</a> when available. A local trace describes one load.</p><h2 id="results">What 120 Chromium page loads showed</h2>
+<p>With 300 ms added to CSS and high priority in both configurations, median LCP was <strong>485.6 ms for lazy loading</strong> and <strong>320.7 ms for eager loading</strong>. The difference was 164.9 ms. We changed the loading attribute while holding priority constant, so that difference cannot be credited to high priority.</p>
+<p>We also compared the two loads within each randomized block. With priority held high, the eager image painted first in all ten slow-CSS comparisons. Individual gaps ranged from 143.0 to 173.7 ms.</p>
+<p>Largest Contentful Paint (LCP) measures when the largest eligible image or text block in the viewport is painted. Our page had a single visible image. We checked that it was the LCP element in every run.</p>
+<p>With no artificial stylesheet delay, the difference in median LCP between lazy and eager loading at high priority was 21.7 ms. After we added 300 ms to the stylesheet response, that gap grew to 164.9 ms. The image file stayed exactly the same.</p>
+<figure><strong>Image timing with 300 ms added to CSS</strong><p>Blue bars show the image fetch. Orange ticks mark LCP. Each track spans 0–500 ms.</p><div>Eager + high · LCP 320.7 ms</div><section><b style="left:1.24%;width:30.78%"></b><i style="left:64.14%"></i></section><div>Lazy + high · LCP 485.6 ms</div><section><b style="left:62.379999999999995%;width:30.520000000000003%"></b><i style="left:97.12%"></i></section><div>Lazy + high + preload · LCP 317.9 ms</div><section><b style="left:1.04%;width:30.540000000000003%"></b><i style="left:63.58%"></i></section><figcaption>Median timings from navigation start, 10 loads per row. Each endpoint is a separate median. The stylesheet finished at approximately 308–309 ms.</figcaption></figure>
+<p>Why did a 305.7 ms difference in fetch start translate into a smaller paint difference? The eager image started at 6.2 ms and finished around 160 ms, while the page still needed its stylesheet. The lazy image began fetching at 311.9 ms, after the stylesheet finished. The eager case could overlap those two tasks.</p>
+<h3 id="did-high-priority-alone-improve-lcp">Did high priority alone improve LCP?</h3>
+<p>We found no consistent gain on this one-image page. With delayed CSS and eager loading, automatic priority produced a median LCP of 319.1 ms versus 320.7 ms with high priority. The ranges overlapped. A storefront with several competing downloads could behave differently.</p>
+<h3 id="what-changed-with-a-preload">What changed with a preload?</h3><p>In all 20 slow-CSS runs with a lazy image and no preload, the image fetch began after CSS finished. In all 10 slow-CSS runs with a lazy image and a matching high-priority preload, it began before CSS finished. That follow-up explains why a page can contain a lazy hero and still show an early image request.</p>
+<h3 id="all-12-configurations">All 12 configurations</h3><p>Each row summarizes ten separate page loads. CSS delay is the time added by the server. Start and LCP are medians in milliseconds. The last column shows the lowest and highest observed LCP.</p>
+<div class="scroll" role="region" aria-label="Scrollable results table" tabindex="0"><div class="tw"><table><caption>Median fetch start and LCP in milliseconds, 10 runs per configuration</caption><thead><tr><th>CSS delay</th><th>Loading</th><th>Priority</th><th>Preload</th><th>Start</th><th>LCP</th><th>LCP range</th></tr></thead><tbody><tr><td>0</td><td>eager</td><td>auto</td><td>no</td><td>6.1</td><td>169.1</td><td>165.7–172.0</td></tr><tr><td>0</td><td>eager</td><td>high</td><td>no</td><td>6.2</td><td>168.9</td><td>165.3–184.0</td></tr><tr><td>0</td><td>eager</td><td>high</td><td>yes</td><td>5.6</td><td>167.1</td><td>162.9–183.8</td></tr><tr><td>0</td><td>lazy</td><td>auto</td><td>no</td><td>16.7</td><td>188.8</td><td>179.8–209.4</td></tr><tr><td>0</td><td>lazy</td><td>high</td><td>no</td><td>18.6</td><td>190.6</td><td>182.6–201.9</td></tr><tr><td>0</td><td>lazy</td><td>high</td><td>yes</td><td>5.9</td><td>168.4</td><td>164.1–174.1</td></tr><tr><td>300</td><td>eager</td><td>auto</td><td>no</td><td>6.2</td><td>319.1</td><td>317.0–328.6</td></tr><tr><td>300</td><td>eager</td><td>high</td><td>no</td><td>6.2</td><td>320.7</td><td>318.5–336.0</td></tr><tr><td>300</td><td>eager</td><td>high</td><td>yes</td><td>6.1</td><td>318.6</td><td>315.3–321.4</td></tr><tr><td>300</td><td>lazy</td><td>auto</td><td>no</td><td>311.8</td><td>479.4</td><td>469.8–489.0</td></tr><tr><td>300</td><td>lazy</td><td>high</td><td>no</td><td>311.9</td><td>485.6</td><td>470.5–493.9</td></tr><tr><td>300</td><td>lazy</td><td>high</td><td>yes</td><td>5.2</td><td>317.9</td><td>314.2–320.0</td></tr></tbody></table></div></div>
+<p>With slow CSS, eager loading and automatic priority produced a median LCP of 319.1 ms. High priority yielded 320.7 ms. The ranges overlap, and this page had no competing images. These measurements give us little reason to prefer either priority value on this fixture. A busy storefront is a different test.</p>
+<h2 id="method">How we ran the experiment</h2>
+<p>We used headless Chromium 131.0.6778.0 on Linux with a 390 × 844 CSS-pixel viewport and a device scale factor of one. This was a narrow desktop browser viewport. No physical phone, mobile network or CPU throttling was involved.</p>
+<p>A local server served a generated 960 × 540 JPEG of 40,684 bytes with a fixed 150 ms response delay. One external stylesheet had either zero or 300 ms of added delay. Each navigation used a fresh browser context and no-store responses.</p>
+<p>First we randomized eight combinations within each of ten blocks. We then ran a separate 40-load follow-up with a matching preload and high priority on both the link and image. We observed one image resource entry per preload run. The follow-up was run later, so small differences between phases could reflect machine conditions.</p>
+<p>Resource Timing supplied startTime and responseEnd. A PerformanceObserver captured the hero’s largest-contentful-paint entry. We report medians and ranges without claiming statistical significance. This controlled comparison cannot predict a visitor’s LCP, conversion rate or Google ranking. Repeat the test on the browsers your audience uses.</p>
+<p>Our fetch start is measured from navigation start. The LCP subpart called resource load delay begins at the first byte of the document. Those values have different starting points.</p><p>Download CSV files · <a download="summary.csv" href="/blog/lcp-study/summary.csv">12-group summary</a> · <a download="runs.csv" href="/blog/lcp-study/runs.csv">80 original runs</a> · <a download="preload.csv" href="/blog/lcp-study/preload.csv">40 preload runs</a></p><h2 id="faq">Frequently asked questions</h2><h3 id="why-does-the-audit-still-say-fetchpriority-high-should-be-applied">Why does the audit still say “fetchpriority high should be applied”?</h3><p>Check the image Chrome selected on that run. A different mobile hero, a duplicate element or a script adding the attribute after the request starts can explain the mismatch. Inspect the initial document and the selected resource together.</p>
+<h3 id="should-i-remove-lazy-loading-from-every-image">Should I remove lazy loading from every image?</h3><p>No. Start with images visible at initial load. Deferring offscreen images can save bandwidth for resources needed immediately.</p>
+
+<h3 id="should-i-preload-every-hero-image">Should I preload every hero image?</h3><p>Check its request start first. Our eager image already started around six milliseconds into navigation. A preload had little room to improve that.</p>
+<h3 id="can-i-expect-a-165-ms-improvement">Can I expect a 165 ms improvement?</h3><p>That gap belongs to one setup. Without the added CSS delay, the corresponding gap was about 22 ms. Use your own waterfall to decide what to test.</p>
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://web.dev/articles/optimize-lcp" rel="noopener" target="_blank">web.dev on optimizing LCP</a> · <a href="https://developer.mozilla.org/en-US/blog/fix-image-lcp/" rel="noopener" target="_blank">MDN on image loading</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Attributes/fetchpriority" rel="noopener" target="_blank">MDN on fetch priority</a> · <a href="https://www.alphonsolabs.com/fetchpriority-vs-lazy-loading-lcp-images-infinite-scroll-measured/">Related image priority experiment by Alphonso Labs</a>.</p></article><div class="related"><h4>Related guides and free tools</h4><a href="/core-web-vitals-checker.html">Core Web Vitals checker</a><a href="/seo-audit-checklist.html">SEO audit checklist</a><a href="/og-image-size.html">OG image size guide</a><a href="/blog/crawled-currently-not-indexed.html">Crawled – currently not indexed</a><a href="/blog/google-impressions-no-clicks.html">Impressions but no clicks</a><a href="/free-seo-tools.html">All free SEO tools</a></div><aside class="author"><b>About the author</b><p><a href="/about.html" rel="author">Muhammad Ilyas</a> is the founder of SEOGlint, a free website checker for SEO, technical issues and AI search readiness.</p></aside><div class="ctaband"><h3>Check your page for <span class="hl">Core Web Vitals issues</span></h3><p>Inspect the HTML for lazy heroes, missing dimensions and other common LCP problems.</p><a href="/core-web-vitals-checker.html" class="btn btn-y" style="color:#141414">Open the Core Web Vitals checker</a></div>
+</main>
+<li><label><input type="checkbox"/> The title matches what is really on the page.</label></li>
+<li><label><input type="checkbox"/> The year is current and matches the visible heading, or is left out.</label></li>
+<li><label><input type="checkbox"/> One title tag in the HTML, written in the page language.</label></li>
+<li><label><input type="checkbox"/> Different from every other title on the site (no duplicate title tags).</label></li>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),inputs=Array.from(document.querySelectorAll('#tool input')),track=el('track'),answer=el('answer');
+const names=['Time to first byte','Resource load delay','Resource load duration','Element render delay'];
+const tips=['Check the document request and server response.','Check when the hero URL becomes discoverable.','Check the selected image size and transfer time.','Check what blocks painting after the file arrives.'];
+function refresh(example=false){
+ const values=inputs.map(i=>i.valueAsNumber),total=values.reduce((a,b)=>a+b,0);
+ el('state').textContent=example?'Illustrative example · Replace all four values with yours.':'Custom values · No timing data is sent anywhere.';
+ track.replaceChildren();
+ if(inputs.some(i=>!i.validity.valid)||!Number.isFinite(total)||total<=0){answer.textContent='Enter four nonnegative durations with a total above zero.';return}
+ const max=Math.max(...values),leaders=[];
+ values.forEach((v,i)=>{if(v===max)leaders.push(i);if(v===0)return;const part=document.createElement('span');part.style.width=(100*v/total)+'%';if(v===max)part.className='peak';track.append(part)});
+ answer.textContent='LCP ≈ '+total.toLocaleString('en-US',{maximumFractionDigits:2})+' ms. '+leaders.map(i=>names[i]).join(' and ')+(leaders.length>1?' are tied at ':' takes ')+(max*100/total).toFixed(1)+'%'+(leaders.length>1?' each. ':'. ')+leaders.map(i=>tips[i]).join(' ');
+}
+inputs.forEach(i=>i.addEventListener('input',()=>refresh()));
+el('clear').onclick=()=>{inputs.forEach(i=>i.value='');refresh();inputs[0].focus()};
+el('demo').onclick=()=>{inputs.forEach(i=>i.value=i.defaultValue);refresh(true)};
+refresh(true);el('tool').hidden=false;
+})();
+</script>
+</body>
+</html>
