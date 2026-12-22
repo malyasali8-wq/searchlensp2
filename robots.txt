@@ -1,35 +1,143 @@
 # SEOGlint — robots.txt
-# Standard crawlers: full access
+# Policy: nothing is blocked except the internal API endpoint, which returns
+# an error to crawlers and holds no content. Every AI crawler is welcome.
+
+# Standard search crawlers (Googlebot, bingbot and everything else)
 User-agent: *
 Allow: /
 Disallow: /api/
 
-# AI search / citation crawlers — explicitly welcomed (this is an AI-search tool!)
+# ---------------------------------------------------------------------------
+# AI search, assistant and training crawlers — explicitly welcomed.
+# A crawler that matches its own group ignores the "*" group, so each group
+# repeats Disallow: /api/ on its own.
+# ---------------------------------------------------------------------------
+
+# OpenAI — ChatGPT search, user fetches, model training, ad review
 User-agent: OAI-SearchBot
 Allow: /
+Disallow: /api/
 
 User-agent: ChatGPT-User
 Allow: /
+Disallow: /api/
 
 User-agent: GPTBot
 Allow: /
+Disallow: /api/
 
-User-agent: PerplexityBot
+User-agent: OAI-AdsBot
 Allow: /
+Disallow: /api/
 
-User-agent: Perplexity-User
+# Anthropic — Claude search, user fetches, agent browsing, model training
+User-agent: Claude-SearchBot
 Allow: /
+Disallow: /api/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-Agent
+Allow: /
+Disallow: /api/
 
 User-agent: ClaudeBot
 Allow: /
+Disallow: /api/
 
-User-agent: Claude-SearchBot
-Allow: /
-
+# Google — Gemini and Vertex AI grounding.
+# AI Overviews and AI Mode are not controlled here: they follow Googlebot
+# above, plus the Search generative AI control in Search Console.
 User-agent: Google-Extended
 Allow: /
+Disallow: /api/
 
+User-agent: Google-CloudVertexBot
+Allow: /
+Disallow: /api/
+
+# Perplexity — search index and user-requested fetches
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
+User-agent: Perplexity-User
+Allow: /
+Disallow: /api/
+
+# Apple — Spotlight, Siri and Apple Intelligence
+User-agent: Applebot
+Allow: /
+Disallow: /api/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /api/
+
+# Meta — Meta AI search index, agent fetches and model training
+User-agent: meta-webindexer
+Allow: /
+Disallow: /api/
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /api/
+
+User-agent: meta-externalfetcher
+Allow: /
+Disallow: /api/
+
+# Microsoft — Copilot answers come from the Bing index (bingbot, above)
+User-agent: bingbot
+Allow: /
+Disallow: /api/
+
+# Amazon
+User-agent: Amazonbot
+Allow: /
+Disallow: /api/
+
+# Mistral
+User-agent: MistralAI-User
+Allow: /
+Disallow: /api/
+
+# DuckDuckGo assistant
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /api/
+
+# Cohere
+User-agent: cohere-ai
+Allow: /
+Disallow: /api/
+
+User-agent: cohere-training-data-crawler
+Allow: /
+Disallow: /api/
+
+# ByteDance
+User-agent: Bytespider
+Allow: /
+Disallow: /api/
+
+# Allen Institute for AI
+User-agent: AI2Bot
+Allow: /
+Disallow: /api/
+
+# You.com
+User-agent: YouBot
+Allow: /
+Disallow: /api/
+
+# Common Crawl — a dataset many AI models are trained on
 User-agent: CCBot
 Allow: /
+Disallow: /api/
+
+# Brave Search has no separate user agent; it follows the rules above.
 
 Sitemap: https://www.seoglint.com/sitemap.xml
