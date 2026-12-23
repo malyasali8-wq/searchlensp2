@@ -29,6 +29,13 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.seoglint.com/blog/title-tag-vs-h1.html</loc>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/title-tag-vs-h1.webp</image:loc></image:image>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.seoglint.com/blog/fetchpriority-high-should-be-applied.html</loc>
     <image:image><image:loc>https://www.seoglint.com/blog/img/fetchpriority-high-should-be-applied.webp</image:loc></image:image>
     <lastmod>2026-12-22</lastmod>

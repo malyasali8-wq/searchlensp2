@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en-US" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Title Tag vs H1: Should They Match? 8 Tested Examples</title>
+<meta name="description" content="Should your title tag and H1 match? See 8 tested examples, why a brick-fireplace heading passed a window-sizes title, and why Google shows a different title.">
+<link rel="canonical" href="https://www.seoglint.com/blog/title-tag-vs-h1.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5AB8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F15" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="SEOGlint">
+<meta property="og:title" content="Title Tag vs H1: Should They Match? 8 Tested Examples">
+<meta property="og:description" content="Two 46-character titles measured 392 px and 470 px. A heading about brick fireplaces passed under a title about window sizes. Eight Chromium tests.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.seoglint.com/blog/title-tag-vs-h1.html">
+<meta property="og:image" content="https://www.seoglint.com/blog/img/title-tag-vs-h1.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A Google result reading Wooden Window Sizes for Cabins, Pine Co. above the page it opens, whose heading says How to clean a brick fireplace, stamped 5 of 5 passed">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-23">
+<meta property="article:author" content="Muhammad Ilyas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Title Tag vs H1: Should They Match? 8 Tested Examples">
+<meta name="twitter:description" content="Two 46-character titles measured 392 px and 470 px. A heading about brick fireplaces passed under a title about window sizes. Eight Chromium tests.">
+<meta name="twitter:image" content="https://www.seoglint.com/blog/img/title-tag-vs-h1.webp">
+<meta name="twitter:image:alt" content="A Google result reading Wooden Window Sizes for Cabins, Pine Co. above the page it opens, whose heading says How to clean a brick fireplace, stamped 5 of 5 passed">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E9F4FF;--surface:#fff;--surface-2:#D9ECFF;--ink:#0D1117;--ink-soft:#465A73;--ink-faint:#7C8DA6;--line:#CBE3FB;--blue:#5AB8F5;--blue-deep:#1287DE;--blue-soft:#E4F3FF;--yellow:#FFCB2D;--yellow-deep:#F2B705;--yellow-soft:#FFF3C9;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--r:18px;--shadow:0 12px 40px -12px rgba(18,135,222,.28)}
+:root[data-theme="dark"]{--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.68;-webkit-font-smoothing:antialiased}
+.wrap{max-width:800px;margin:0 auto;padding:0 22px}
+a{color:var(--blue-deep);text-decoration:none}a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--ink);position:relative;flex:none}
+.logo::before{content:"";position:absolute;inset:0;border-radius:50%;margin:8px;border:2.3px solid var(--blue)}
+.logo::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2.3px;background:var(--yellow);transform-origin:left;transform:translateY(-50%) rotate(-35deg);border-radius:2px}
+.btn{font-family:var(--sans);font-weight:700;font-size:14.5px;border-radius:12px;padding:11px 18px;cursor:pointer;border:2px solid transparent;display:inline-flex;align-items:center;gap:8px;transition:transform .12s,box-shadow .2s}
+.btn-y{background:var(--yellow);color:#141414;box-shadow:0 5px 0 var(--yellow-deep)}.btn-y:hover{transform:translateY(-1px);text-decoration:none}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}.btn-ghost:hover{background:var(--surface-2);text-decoration:none}
+.tgl{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-soft);width:38px;height:36px;border-radius:10px;cursor:pointer;font-size:15px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--blue-soft);color:var(--blue-deep);font-weight:700;font-size:13px;padding:6px 13px;border-radius:99px;margin:40px 0 14px}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.1;letter-spacing:-.03em;margin:0 0 12px}
+.meta{color:var(--ink-faint);font-size:14px;margin:0 0 10px}
+.lede{color:var(--ink-soft);font-size:19px;margin:0 0 8px}
+article{margin:26px 0 10px}
+article h2{font-size:clamp(21px,3.4vw,27px);font-weight:800;letter-spacing:-.02em;margin:34px 0 10px}
+article h3{font-size:18px;font-weight:800;margin:24px 0 6px}
+article p{color:var(--ink-soft);margin:0 0 14px}
+article ul,article ol{color:var(--ink-soft);padding-left:22px;margin:0 0 14px}article li{margin:7px 0}
+article code{background:var(--surface-2);padding:2px 6px;border-radius:5px;font-family:var(--mono);font-size:13px}
+article strong{color:var(--ink)}
+.keypoint{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:12px;padding:16px 18px;margin:0 0 20px}
+.keypoint p{margin:0}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15.5px}
+.faq p{padding:0 0 12px;color:var(--ink-soft)}
+.adbox{margin:26px 0;padding:10px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;text-align:center;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.adbox span{color:var(--ink-faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ctaband{background:var(--ink);color:#fff;border-radius:var(--r);padding:34px;text-align:center;margin:40px 0}
+.ctaband h3{font-size:clamp(21px,3.4vw,28px);font-weight:800;margin:0 0 8px}.ctaband h3 .hl{color:var(--yellow)}
+.ctaband p{color:#aebfd4;margin:0 0 20px}
+.related{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:30px 0}
+.related h4{margin:0 0 10px;font-size:15px}
+.related a{display:inline-block;margin:0 10px 8px 0;font-weight:600}
+footer{padding:32px 0;color:var(--ink-faint);font-size:13.5px;text-align:center;border-top:1px solid var(--line);margin-top:20px}
+footer a{color:var(--ink-soft)}
+.crumbs{font-size:13px;color:var(--ink-soft);padding:14px 0 0}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.crumbs li+li::before{content:'›';margin-right:6px;color:var(--ink-faint)}.crumbs a{color:var(--blue-deep);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.byline{font-size:14px;color:var(--ink-soft);margin:-4px 0 18px}.byline a{color:var(--blue-deep);text-decoration:none;font-weight:600}.byline a:hover{text-decoration:underline}
+.logo{background:url(/logo-mark.png) center/cover no-repeat!important}.logo::before,.logo::after{display:none!important}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 18px;margin:0 0 22px}.toc summary{cursor:pointer;font-weight:800;padding:12px 0;font-size:15.5px}.toc ol{margin:0 0 10px;padding-left:20px;columns:1}.toc li{margin:5px 0;font-size:14.5px}@media(min-width:700px){.toc ol{columns:2;column-gap:28px}}
+.tw{overflow-x:auto;margin:0 0 16px;-webkit-overflow-scrolling:touch}article table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface);border:1px solid var(--line)}article th,article td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}article th{background:var(--surface-2);color:var(--ink);font-size:13px}article td:first-child{color:var(--ink);font-weight:600}article tr:last-child td{border-bottom:0}
+.codewrap{margin:0 0 16px;border:1px solid #26303E;border-radius:12px;overflow:hidden;background:#0D1117}.codebar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 14px;background:#151A23;color:#93A4BC;font:600 12px var(--mono)}.copybtn{font:700 12px var(--sans);background:#1D2531;color:#EAF2FB;border:1px solid #2c3a4d;border-radius:8px;padding:5px 12px;cursor:pointer}.copybtn:hover{background:#26303E}.codewrap pre{margin:0;padding:14px 16px;overflow-x:auto;color:#E6EDF3;font:13px/1.6 var(--mono)}.codewrap pre code{background:none;padding:0;color:inherit;font-size:13px}
+.shot,.diagram{margin:0 0 20px}.shot img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}.shot figcaption,.diagram figcaption,.herofig figcaption{font-size:13px;color:var(--ink-faint);margin-top:8px}.herofig{margin:0 0 20px}.herofig img{width:100%;height:auto;border-radius:var(--r);display:block}
+.diagram svg{width:100%;height:auto;display:block}.dg-box{fill:var(--surface);stroke:var(--line);stroke-width:2}.dg-top{font:800 20px var(--sans);fill:var(--ink)}.dg-sub{font:500 13px var(--sans);fill:var(--ink-soft)}.dg-c1{fill:#5AB8F5;fill-opacity:.35;stroke:#1287DE;stroke-width:2}.dg-c2{fill:#FFCB2D;fill-opacity:.38;stroke:#F2B705;stroke-width:2}.dg-c3{fill:#6CC4FF;fill-opacity:.25;stroke:#1287DE;stroke-width:2;stroke-dasharray:5 4}.dg-l{font:800 20px var(--sans);fill:var(--ink)}.dg-s{font:500 12px var(--sans);fill:var(--ink-soft)}
+.chkwrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 20px}ul.chk{list-style:none;padding:0;margin:0}ul.chk li{margin:6px 0}ul.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;color:var(--ink-soft)}ul.chk input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--blue-deep)}ul.chk input:checked+span{text-decoration:line-through;opacity:.65}.chkprog{font-weight:700;color:var(--ink);margin:0 0 10px!important}.chktools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.author{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:0 0 20px}.author p{margin:6px 0 0;color:var(--ink-soft)}
+article h2.faqh{margin-top:34px}.faq details[open] summary{color:var(--blue-deep)}
+@media print{body.pc *{visibility:hidden}body.pc #checklist-wrap,body.pc #checklist-wrap *{visibility:visible}body.pc #checklist-wrap{position:absolute;left:0;top:0;width:100%;border:0}body.pc .chktools{display:none}}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="Muhammad Ilyas">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5149192401268270"
+     crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5149192401268270">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WY46K3N8J3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WY46K3N8J3');
+</script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="809MygusmVxxAMGEOR6kvw" async></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Title Tag vs H1: Should They Match? 8 Tested Examples", "description": "Should your title tag and H1 match? See 8 tested examples, why a brick-fireplace heading passed a window-sizes title, and why Google shows a different title.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.seoglint.com/blog/title-tag-vs-h1.html"}, "url": "https://www.seoglint.com/blog/title-tag-vs-h1.html", "image": {"@type": "ImageObject", "url": "https://www.seoglint.com/blog/img/title-tag-vs-h1.webp", "width": 1200, "height": 630}, "author": {"@type": "Person", "name": "Muhammad Ilyas", "url": "https://www.seoglint.com/about.html"}, "publisher": {"@type": "Organization", "name": "SEOGlint", "url": "https://www.seoglint.com/", "logo": {"@type": "ImageObject", "url": "https://www.seoglint.com/logo-mark.png"}}, "datePublished": "2026-12-23", "dateModified": "2026-12-23", "inLanguage": "en-US", "about": [{"@type": "Thing", "name": "Title tag"}, {"@type": "Thing", "name": "HTML heading"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.seoglint.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.seoglint.com/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Title Tag vs H1", "item": "https://www.seoglint.com/blog/title-tag-vs-h1.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is it bad if my title tag and H1 are identical?", "acceptedAnswer": {"@type": "Answer", "text": "No. If both clearly describe this particular page, keep them. A tool may flag the match as an editorial suggestion. The real problem is different: many URLs reusing one generic title."}}, {"@type": "Question", "name": "Can title tag and H1 be different?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, and on product and category pages they usually should be. The title can carry the qualifiers people search with, while the heading stays short because breadcrumbs and filters already supply the context."}}, {"@type": "Question", "name": "Can I use my brand in the title tag but leave it out of the H1?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A brand helps someone identify the publisher in search. On the page itself your logo and navigation already do that job, so use the heading to tell visitors what they can do next."}}, {"@type": "Question", "name": "Does Google use the H1 as the title link?", "acceptedAnswer": {"@type": "Answer", "text": "It can. Heading elements are one of nine sources Google lists, alongside the title element, og:title, prominent on-page text and the anchor text of links pointing to the page. A headline you did not write does not identify which source was used."}}, {"@type": "Question", "name": "Will a title under 60 characters always show in full?", "acceptedAnswer": {"@type": "Answer", "text": "No. Letters take different amounts of space, screen widths vary, and Google may choose different wording. Two 46-character titles in our tests measured 392 px and 470 px. Use a preview to spot the risk, then check a real result."}}, {"@type": "Question", "name": "How long does Google take to update a title?", "acceptedAnswer": {"@type": "Answer", "text": "Google says recrawling and processing can take a few days to a few weeks. Check the last crawl date and the indexed HTML before assuming your edit failed. Asking for the same URL repeatedly does not speed up crawling."}}, {"@type": "Question", "name": "Why does Google add my site name to my title?", "acceptedAnswer": {"@type": "Answer", "text": "The site name is a separate label generated from your home page and references to it across the web, not from the page you are looking at. Set WebSite structured data with name and url on the home page if you want to state a preference, and expect several days to several weeks before it changes."}}, {"@type": "Question", "name": "Is a meta title the same as a title tag?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in everyday SEO use both names mean the HTML title element. The meta description is a separate tag, and it is a suggestion for the text under the headline rather than the headline itself."}}, {"@type": "Question", "name": "Can more than one H1 hurt my rankings?", "acceptedAnswer": {"@type": "Answer", "text": "Google has said multiple H1 elements do not break a page, and HTML permits them. The cost is clarity: with three competing main headings, no single sentence states what the page is for a reader, a screen reader or a tool."}}]}]}</script>
+<style>.herofig{margin:0 0 22px}.herofig img{width:100%;height:auto;display:block;border-radius:var(--r)}
+article details{border:1px solid var(--line);border-radius:var(--r);margin:12px 0;padding:16px;background:var(--surface)}article details summary{cursor:pointer;font-weight:650}
+article .shot{margin:14px 0 0}article .shot img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line);display:block}
+article .shot figcaption{font-size:13px;color:var(--ink-faint);margin-top:8px}
+article code{overflow-wrap:anywhere}
+.dim{font-size:13px;color:var(--ink-faint)}
+article .calc{border:1px solid var(--line);border-radius:var(--r);margin:18px 0;padding:18px;background:var(--surface)}
+article .calc small{display:block;font-size:12px;letter-spacing:1px;color:var(--ink-faint);font-weight:700}
+article .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:14px 0}
+article .fields label{display:block;font-weight:600;font-size:14px}
+article .fields input{display:block;width:100%;min-height:44px;margin-top:6px;padding:10px;font:inherit;font-size:16px;border-radius:8px;border:1px solid var(--line);background:var(--bg,#fff);color:inherit}
+article .statrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0 4px}
+article .stat{background:var(--bg,#fff);border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+article .stat b{display:block;font-size:20px;line-height:1.2}
+article .stat span{font-size:12.5px;color:var(--ink-faint)}
+article .stat.over b{color:#b4451f}
+article .verdictline{font-size:16px;margin:12px 0 6px;font-weight:600}
+article .calc .btn{margin:4px 6px 0 0}
+article .note{font-size:13px;color:var(--ink-faint);line-height:1.55}
+@media print{article .calc{display:none}}</style>
+<body>
+<nav><div class="wrap nav">
+  <a class="brand" href="/"><span class="logo"></span>SEOGlint</a>
+  <div style="display:flex;gap:10px;align-items:center">
+    <a href="/blog.html" style="font-weight:600;font-size:14px;color:var(--ink-soft)">Blog</a>
+    <button class="tgl" id="theme" title="Theme">◐</button>
+    <a href="/" class="btn btn-ghost">Audit a page</a>
+  </div>
+</div></nav>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog.html">Blog</a></li><li aria-current="page">Title Tag vs H1</li></ol></nav></div>
+<main class="wrap">
+<span class="eyebrow">Technical SEO · Original research</span>
+<h1>Title Tag vs H1: Should They Match?</h1>
+<p class="byline">By <a href="/about.html" rel="author">Muhammad Ilyas</a>, Founder of SEOGlint</p>
+<p class="meta">Blog · Published <time datetime="2026-12-23">December 23, 2026</time> · Updated <time datetime="2026-12-23">December 23, 2026</time> · 10 min read</p>
+<figure class="herofig"><img src="/blog/img/title-tag-vs-h1-800.webp" srcset="/blog/img/title-tag-vs-h1-800.webp 800w, /blog/img/title-tag-vs-h1.webp 1200w" sizes="(max-width: 800px) 100vw, 756px" alt="A Google result reading Wooden Window Sizes for Cabins, Pine Co. above the page it opens, whose heading says How to clean a brick fireplace, stamped 5 of 5 passed" title="The search result promised window sizes; the page was about fireplaces" width="1200" height="630" fetchpriority="high" loading="eager" decoding="async"></figure>
+<article>
+<div class="keypoint"><p><strong>Short answer.</strong> A title tag and an H1 can be identical, and they can also differ. Neither is a mistake. What matters is whether the heading keeps the promise the title made. We handed an earlier version of our own checker a page titled <em>Wooden Window Sizes for Cabins | Pine Co.</em> with a heading about cleaning a brick fireplace, and it passed 5 of 5 automatic checks. That gap is the part a person still has to read.</p></div>
+
+<div aria-label="Table of contents" class="toc" role="navigation"><details open=""><summary>In this guide</summary><ol>
+<li><a href="#elements">Which title are you looking at?</a></li>
+<li><a href="#sources">The nine places Google takes a title link from</a></li>
+<li><a href="#compare">Compare your title, H1 and search headline</a></li>
+<li><a href="#match">When to match them, and when to differ</a></li>
+<li><a href="#tests">Eight title tag examples we tested</a></li>
+<li><a href="#pixels">When the character count misleads you</a></li>
+<li><a href="#different">Why is Google showing a different title?</a></li>
+<li><a href="#headings">Missing H1, or more than one</a></li>
+<li><a href="#check">How to run a useful SEO title check</a></li>
+<li><a href="#faq">Frequently asked questions</a></li>
+</ol></details></div>
+
+<p>Whether you search for it as “title tag vs H1” or “H1 vs title tag”, the answer is the same. Your title tag and your H1 can use exactly the same wording, or different wording, as long as both describe the same page. A quick test: read the search title, picture what you expect to find, then read the heading. Would you still think you were in the right place?</p>
+<p>Two separate complaints get mixed up here. One site owner on <a href="https://www.reddit.com/r/SEO/comments/1huqf58" rel="nofollow noopener" target="_blank">Reddit</a> saw an SEO warning because their publishing system reused the page title as the H1. Another <a href="https://www.reddit.com/r/SEO/comments/1r676h3/google_appending_brand_name_to_titles_not_in_html/" rel="nofollow noopener" target="_blank">saw a brand name in Google</a> that was nowhere in the title in their HTML. The first is about two elements you control. The second is about what Google decided to display. They need different fixes.</p>
+
+<h2 id="elements">Which title are you looking at?</h2>
+<p>Before changing anything, be sure which of these four you are comparing. People say “meta title vs H1” when they mean the title element, and “title” when they mean the headline Google printed.</p>
+<div class="tw"><table>
+<thead><tr><th>Element</th><th>Where to find it</th><th>Who controls it</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Title tag</strong><br><span class="dim">also called the meta title</span></td><td>The <code>&lt;title&gt;</code> element in the HTML head. Your browser uses it as the tab label.</td><td>You</td><td>Cabin Window Sizes | Pine Co.</td></tr>
+<tr><td><strong>H1</strong></td><td>The main heading in the page body, visible to readers.</td><td>You</td><td>Cabin window sizes by frame width</td></tr>
+<tr><td><strong>og:title</strong></td><td>A meta tag in the head, used by social platforms and read by Google as one possible source.</td><td>You</td><td>Cabin Window Sizes</td></tr>
+<tr><td><strong>Title link</strong></td><td>The clickable headline in a Google search result.</td><td>Google</td><td>Cabin Window Sizes</td></tr>
+<tr><td><strong>Site name</strong></td><td>The label identifying the website above the result.</td><td>Google, with your input</td><td>Pine Co.</td></tr>
+</tbody></table></div>
+<p>The examples use a fictional brand. The split in the third column is the one that matters: you write the first three, Google chooses the last two.</p>
+
+<h2 id="sources">The nine places Google takes a title link from</h2>
+<p>Google's <a href="https://developers.google.com/search/docs/appearance/title-link" rel="noopener" target="_blank">title link documentation</a> lists nine sources it may use to build the headline on a result. Only three are things most people edit on purpose.</p>
+<div class="tw"><table>
+<thead><tr><th>Source Google lists</th><th>Usually edited on purpose?</th></tr></thead>
+<tbody>
+<tr><td>Content in <code>&lt;title&gt;</code> elements</td><td>Yes</td></tr>
+<tr><td>Main visual title shown on the page</td><td>Yes</td></tr>
+<tr><td>Heading elements, such as <code>&lt;h1&gt;</code></td><td>Yes</td></tr>
+<tr><td>Content in <code>og:title</code> meta tags</td><td>Sometimes, and often forgotten</td></tr>
+<tr><td>Other content that is large and prominent through styling</td><td>Rarely</td></tr>
+<tr><td>Other text contained in the page</td><td>No</td></tr>
+<tr><td>Anchor text on the page</td><td>No</td></tr>
+<tr><td>Text within links that point to the page</td><td>Not by you</td></tr>
+<tr><td><code>WebSite</code> structured data</td><td>Sometimes</td></tr>
+</tbody></table></div>
+<p>Two things follow from that list. A headline you did not write is not proof that your H1 caused it, because eight other candidates exist. And a stale phrase sitting in <code>og:title</code> or in the anchor text of your own navigation is a real candidate, not a long shot. The same page also states plainly that there is no limit on how long a <code>&lt;title&gt;</code> element can be, and that the title link is simply truncated as needed to fit the device.</p>
+
+<h2 id="compare">Compare your title, H1 and search headline</h2>
+<p>Paste the title from your published page and the visible heading below it. If you have the search result in front of you, add the clickable headline as well, and leave the site name above it out of the field.</p>
+<div class="calc" id="tool" hidden>
+<small>TITLE AND H1 COMPARISON</small>
+<div class="fields">
+<label for="tt">HTML title<input id="tt" type="text" maxlength="350" value="Wooden Window Sizes for Cabins | Pine Co."></label>
+<label for="hh">Page H1<input id="hh" type="text" maxlength="350" value="How to clean a brick fireplace"></label>
+<label for="gg">Google headline (optional)<input id="gg" type="text" maxlength="350" placeholder="Paste the headline you see"></label>
+</div>
+<div class="statrow" id="stats"></div>
+<p class="verdictline" id="answer" aria-live="polite"></p>
+<div><button class="btn btn-ghost" id="demo" type="button">Load the fireplace example</button><button class="btn btn-ghost" id="clear" type="button">Clear</button></div>
+<p class="note">Everything runs in your browser and nothing is sent anywhere. Widths use the same 20&nbsp;px Arial estimate as the <a href="/title-tag-checker.html">title tag checker</a>, measured against a 580&nbsp;px desktop practice width. The comparison reads wording only. It cannot judge the subject, and it cannot fetch a search result for you.</p>
+</div>
+<noscript><p class="note">This comparison needs JavaScript. Without it, count the words your title promises and check that the heading mentions them.</p></noscript>
+
+<h2 id="match">When to match them, and when to differ</h2>
+<p>There is no rule that forces either choice. The useful question is what each one has to do for a reader, and those jobs are not always the same.</p>
+<div class="tw"><table>
+<thead><tr><th>Situation</th><th>What usually works</th></tr></thead>
+<tbody>
+<tr><td>A focused guide or article with one subject</td><td>Identical, or nearly identical. There is nothing to gain from inventing a second phrasing.</td></tr>
+<tr><td>You need a brand suffix in search</td><td>Title carries the brand, H1 leaves it out. Your logo already identifies you on the page.</td></tr>
+<tr><td>A product or category page</td><td>Title can carry the qualifiers people search with, such as a size or material. The H1 can stay short, because filters and breadcrumbs supply the rest.</td></tr>
+<tr><td>The page answers a question</td><td>Title can use the question wording. The H1 can state the answer, which reads better once someone has arrived.</td></tr>
+<tr><td>A template fills both fields from one database column</td><td>Identical, and usually fine. Check instead that different URLs are not sharing one generic title.</td></tr>
+<tr><td>The two describe different tasks</td><td>Fix it. This is the only case on this list that is a real problem.</td></tr>
+</tbody></table></div>
+<p>Identical wording is an editorial suggestion at worst. <strong>Duplicate title tags</strong> are a different matter: when many URLs share one generic title, nothing in search tells the pages apart, and that is worth fixing before you worry about any heading.</p>
+
+<h2 id="tests">Eight title tag examples we tested</h2>
+<p>On 23 December 2026 we ran the browser code from a 21 December snapshot of the <a href="/title-tag-checker.html">SEOGlint title tag checker</a> in Chromium. We supplied eight small HTML pages in place of the scanner's network response, used the same URL-mode parser, and left the optional keyword blank. That isolates the checker's rules. We did not test live crawling or Google rankings.</p>
+<p>For tests 1 to 5 the title stayed fixed at <strong>Wooden Window Sizes for Cabins | Pine Co.</strong> — 41 characters, about 395 px. The first three changed only the H1.</p>
+<div class="tw"><table>
+<thead><tr><th>Test</th><th>What we entered</th><th>Checker result</th></tr></thead>
+<tbody>
+<tr><td>1. Same H1</td><td>The complete title, brand included</td><td>1 warning for identical wording</td></tr>
+<tr><td>2. Related H1</td><td>How to measure a cabin window</td><td>5 of 5 passed</td></tr>
+<tr><td>3. Unrelated H1</td><td>How to clean a brick fireplace</td><td>5 of 5 passed</td></tr>
+<tr><td>4. Missing H1</td><td>No H1 in the supplied HTML</td><td>1 warning</td></tr>
+<tr><td>5. Two titles</td><td>A second title element containing “Home”</td><td>1 problem</td></tr>
+<tr><td>6. Narrower title</td><td>Minimalist Lighting Ideas for Small City Flats</td><td>46 characters, 392 px</td></tr>
+<tr><td>7. Wider title</td><td>Wide Wooden Windows for Modern Mountain Cabins</td><td>46 characters, 470 px</td></tr>
+<tr><td>8. Repetition</td><td>Cabin Windows | Cabin Windows | Cabin Windows</td><td>1 repeated-word warning</td></tr>
+</tbody></table></div>
+<p>Test 1 shows that an editorial warning can be harmless. Tests 2 and 3 show the opposite risk, and they are the reason this article exists. The version we tested compared whether the two strings differed. It had no way to tell whether the heading followed through on the title, so a page about fireplaces passed under a title about window sizes.</p>
+<div class="keypoint"><p><strong>What changed after the test.</strong> The checker now reports the H1 comparison as information beside the score rather than as a pass, so a heading can no longer quietly add to a passing total. The screenshots below preserve the earlier behaviour. When you run it today, read the heading next to the title yourself and decide whether they describe the same task.</p></div>
+<details><summary>View test 1 screenshot · Same H1</summary><figure class="shot"><img loading="lazy" decoding="async" width="969" height="1124" alt="SEOGlint checker showing 41 characters, 395 pixels, and one warning for wording identical to the H1" src="/blog/img/title-tag-vs-h1-test-1-same-h1.webp"><figcaption>Test 1 · The H1 repeated the complete title, brand included.</figcaption></figure></details>
+<details><summary>View test 3 screenshot · Unrelated H1</summary><figure class="shot"><img loading="lazy" decoding="async" width="969" height="1124" alt="SEOGlint checker showing 5 of 5 automatic checks passed for a window title with a brick fireplace heading" src="/blog/img/title-tag-vs-h1-test-3-unrelated-h1.webp"><figcaption>Test 3 · The heading was about cleaning a brick fireplace, and nothing failed.</figcaption></figure></details>
+<details><summary>View test 5 screenshot · Two title elements</summary><figure class="shot"><img loading="lazy" decoding="async" width="969" height="1124" alt="SEOGlint checker reporting one problem after finding two title elements in the head" src="/blog/img/title-tag-vs-h1-test-5-two-titles.webp"><figcaption>Test 5 · A second title element containing “Home” was reported as a problem, not a warning.</figcaption></figure></details>
+<details><summary>View test 8 screenshot · Repetition</summary><figure class="shot"><img loading="lazy" decoding="async" width="969" height="1253" alt="SEOGlint checker warning that the word cabin appears three times in the title" src="/blog/img/title-tag-vs-h1-test-8-repetition.webp"><figcaption>Test 8 · Repeating one phrase three times triggered a repeated-word warning.</figcaption></figure></details>
+
+<h3 id="pixels">When the character count misleads you</h3>
+<p>Tests 6 and 7 are the same length and 78 px apart. Narrow letters cost less space than wide ones, so a character count alone cannot tell you whether a title survives.</p>
+<div class="tw"><table>
+<thead><tr><th>Title</th><th>Characters</th><th>Estimated width</th></tr></thead>
+<tbody>
+<tr><td>Minimalist Lighting Ideas for Small City Flats</td><td>46</td><td>392 px</td></tr>
+<tr><td>Wide Wooden Windows for Modern Mountain Cabins</td><td>46</td><td>470 px</td></tr>
+<tr><td>Cabin Window Sizes: Wide Wooden Frames</td><td>38</td><td>393 px</td></tr>
+</tbody></table></div>
+<p>The third row is the useful one. If the word that identifies your reader sits at the end, moving it to the front can save width and protect it from truncation at the same time — here 77 px and eight characters, with the audience word now first. Only make that edit if it still describes the page. Measured with the checker's 20 px Arial setting; Google adjusts its own display to the device, so treat these as a practice width rather than a promise. The <a href="/blog/seo-title-length.html">title length guide</a> has the full measured dataset, including how much each character costs.</p>
+
+<h2 id="different">Why is Google showing a different title?</h2>
+<p>A Google title tag mismatch has four common explanations, and they need different fixes. Work through them in order, because the first two cost nothing to rule out.</p>
+<h3>1. The last few words disappeared</h3>
+<p>Compare the start of both headlines. If the visible wording follows your title until an ellipsis, display space is the plain explanation. Check the same URL on another device. If a reader can already identify the page from what is visible, there may be nothing to fix.</p>
+<h3>2. Google is showing an older version</h3>
+<p>First confirm the published HTML really contains the new title. A CMS field can be saved while a cached page still serves the old one. Then open <a href="https://support.google.com/webmasters/answer/9012289?hl=en" rel="noopener" target="_blank">URL Inspection</a> for the exact result URL and compare the last crawl date with your edit date.</p>
+<p>If Google last crawled before your edit, it may simply not have processed the change yet. If the indexed copy already contains the new wording, search that copy for the old phrase in the main heading, the navigation links and <code>og:title</code>. Finding it gives you a lead, not proof. Our note on <a href="/blog/crawled-currently-not-indexed.html">crawled but not indexed pages</a> covers what the crawl date does and does not tell you.</p>
+<h3>3. Google adds the brand, or shows the wrong site name</h3>
+<p>Look at where the brand appears. If the clickable headline carries a sensible brand suffix, check for duplication before editing anything — a title ending in your brand plus a site name above it reads as the brand twice.</p>
+<p>If the separate website label is wrong, that is a site-level issue and editing product headings will not touch it. Google generates the site name from the home page and references to it, and gives the most weight to <code>WebSite</code> structured data with <code>name</code> and <code>url</code> set on the home page. Only one site name is supported per domain or subdomain, so a subdirectory cannot have its own. Changes can take several days to several weeks to appear. Follow <a href="https://developers.google.com/search/docs/appearance/site-names" rel="noopener" target="_blank">Google's site name guidance</a>, and generate the markup with our <a href="/schema-generator.html">schema generator</a> if you do not have any.</p>
+<h3>4. The result opens a different URL</h3>
+<p>Check the destination before rewriting a word. If the result points at a URL you did not expect, you may be reading the title of another page entirely. Use the <a href="/canonical-tag-checker.html">canonical tag checker</a> to inspect the declared URL, then compare it with Google's selected canonical in URL Inspection. A live test alone cannot tell you which canonical Google picked.</p>
+
+<h2 id="headings">Missing H1, or more than one</h2>
+<p>Two heading problems come up more often than a mismatch, and both are quicker to settle.</p>
+<p><strong>No H1 at all.</strong> Test 4 produced a warning rather than a failure, which is the right weight. A page without a main heading is still indexable, but screen reader users lose the fastest way to confirm what the page is, and Google loses one of its nine title sources. Add one.</p>
+<p><strong>Several H1 elements.</strong> HTML allows more than one, and Google has said repeatedly that multiple H1s do not break a page. The practical cost is different: if your H1 appears three times with three different phrasings, you no longer have one sentence that states what the page is, and neither does a tool reading it. One main heading, then H2s, keeps that clear.</p>
+<p>Two title elements are a different matter. Test 5 reported that as a problem, not a warning, because a browser and a parser can disagree about which one wins. Remove the duplicate — it usually comes from a theme and a plugin both writing one.</p>
+
+<h2 id="check">How to run a useful SEO title check</h2>
+<ol>
+<li><strong>Record the evidence.</strong> Save the query, URL, date, device and country, with a screenshot of the result. Keep the site label separate from the clickable headline.</li>
+<li><strong>Check the published page.</strong> Use URL mode to review the title, the first H1 and any Open Graph difference. If a script writes your heading, compare the rendered page with the raw HTML.</li>
+<li><strong>Read the first screen as a stranger.</strong> A page promising window sizes should show dimensions, or an obvious route to the sizing chart, without scrolling. An installation tutorial answers a different question even when it names the same product.</li>
+<li><strong>Make the smallest useful edit.</strong> Remove the extra title element, correct a misleading heading, or move an essential qualifier earlier. If the only finding is a matching H1, leave it alone.</li>
+<li><strong>Check again after processing.</strong> After a meaningful edit you can <a href="https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl" rel="noopener" target="_blank">request a recrawl</a>. Repeated requests for the same URL do not make it happen sooner. When you compare clicks afterwards, hold the query, country and device steady: our <a href="/blog/google-impressions-no-clicks.html">Search Console case study</a> shows how easily impressions mislead on their own.</li>
+</ol>
+<p><a class="btn btn-y" href="/title-tag-checker.html" style="color:#141414">Check a published title →</a></p>
+
+<h2 id="faq">Frequently asked questions</h2>
+<h3>Is it bad if my title tag and H1 are identical?</h3>
+<p>No. If both clearly describe this particular page, keep them. A tool may flag the match as an editorial suggestion. The real problem is different: many URLs reusing one generic title.</p>
+<h3>Can title tag and H1 be different?</h3>
+<p>Yes, and on product and category pages they usually should be. The title can carry the qualifiers people search with, while the heading stays short because breadcrumbs and filters already supply the context.</p>
+<h3>Can I use my brand in the title tag but leave it out of the H1?</h3>
+<p>Yes. A brand helps someone identify the publisher in search. On the page itself your logo and navigation already do that job, so use the heading to tell visitors what they can do next.</p>
+<h3>Does Google use the H1 as the title link?</h3>
+<p>It can. Heading elements are one of nine sources Google lists, alongside the title element, <code>og:title</code>, prominent on-page text and the anchor text of links pointing to the page. A headline you did not write does not identify which source was used.</p>
+<h3>Will a title under 60 characters always show in full?</h3>
+<p>No. Letters take different amounts of space, screen widths vary, and Google may choose different wording. Two 46-character titles in our tests measured 392 px and 470 px. Use a preview to spot the risk, then check a real result.</p>
+<h3>How long does Google take to update a title?</h3>
+<p>Google says recrawling and processing can take a few days to a few weeks. Check the last crawl date and the indexed HTML before assuming your edit failed. Asking for the same URL repeatedly does not speed up crawling.</p>
+<h3>Why does Google add my site name to my title?</h3>
+<p>The site name is a separate label generated from your home page and references to it across the web, not from the page you are looking at. Set <code>WebSite</code> structured data with <code>name</code> and <code>url</code> on the home page if you want to state a preference, and expect several days to several weeks before it changes.</p>
+<h3>Is a meta title the same as a title tag?</h3>
+<p>Yes, in everyday SEO use both names mean the HTML <code>&lt;title&gt;</code> element. The meta description is a separate tag, and it is a suggestion for the text under the headline rather than the headline itself.</p>
+<h3>Can more than one H1 hurt my rankings?</h3>
+<p>Google has said multiple H1 elements do not break a page, and HTML permits them. The cost is clarity: with three competing main headings, no single sentence states what the page is for a reader, a screen reader or a tool.</p>
+
+<h2 id="further-reading">Further reading</h2>
+<p><a href="https://developers.google.com/search/docs/appearance/title-link" rel="noopener" target="_blank">Google on title links</a> · <a href="https://developers.google.com/search/docs/appearance/site-names" rel="noopener" target="_blank">Google on site names</a> · <a href="https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl" rel="noopener" target="_blank">Google on requesting a recrawl</a> · <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/Heading_Elements" rel="noopener" target="_blank">MDN on heading elements</a>.</p>
+</article>
+<div class="related"><h4>Related guides and free tools</h4><a href="/title-tag-checker.html">Title tag checker</a><a href="/blog/seo-title-length.html">SEO title length guide</a><a href="/seo-title-generator.html">SEO title generator</a><a href="/canonical-tag-checker.html">Canonical tag checker</a><a href="/meta-tag-generator.html">Meta tag generator</a><a href="/blog/google-impressions-no-clicks.html">Impressions but no clicks</a><a href="/free-seo-tools.html">All free SEO tools</a></div>
+<aside class="author"><b>About the author</b><p><a href="/about.html" rel="author">Muhammad Ilyas</a> is the founder of SEOGlint, a free website checker for SEO, technical issues and AI search readiness.</p></aside>
+<div class="ctaband"><h3>Check a title and its <span class="hl">H1</span> on a live page</h3><p>Paste a URL to see the title, its estimated width, the first heading and any Open Graph difference.</p><a href="/title-tag-checker.html" class="btn btn-y" style="color:#141414">Open the title tag checker</a></div>
+</main>
+<footer class="wrap" style="padding:32px 22px;text-align:center;font-size:13px;color:var(--ink-faint);border-top:1px solid var(--line);margin-top:48px"><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-bottom:12px"><a href="/" style="color:var(--ink-soft)">Home</a><a href="/free-seo-tools.html" style="color:var(--ink-soft)">Free SEO Tools</a><a href="/blog.html" style="color:var(--ink-soft)">Blog</a><a href="/about.html" style="color:var(--ink-soft)">About</a><a href="/contact.html" style="color:var(--ink-soft)">Contact</a><a href="/privacy.html" style="color:var(--ink-soft)">Privacy</a><a href="/terms.html" style="color:var(--ink-soft)">Terms</a></div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:12px;font-size:12px" aria-label="SEOGlint on social media and developer platforms"><a href="https://github.com/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">GitHub</a><a href="https://github.com/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">GitHub (official)</a><a href="https://x.com/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">X</a><a href="https://www.linkedin.com/company/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">LinkedIn</a><a href="https://www.facebook.com/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Facebook</a><a href="https://www.instagram.com/seoglintofficial/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Instagram</a><a href="https://www.pinterest.com/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Pinterest</a><a href="https://www.threads.net/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Threads</a><a href="https://bsky.app/profile/seoglintofficial.bsky.social" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Bluesky</a><a href="https://medium.com/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Medium</a><a href="https://substack.com/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Substack</a><a href="https://dev.to/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">DEV</a><a href="https://hackernoon.com/u/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">HackerNoon</a><a href="https://www.indiehackers.com/product/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Indie Hackers</a><a href="https://peerlist.io/seoglint66" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Peerlist</a><a href="https://www.quora.com/profile/Seo-Glint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Quora</a><a href="https://flipboard.com/@SeoGlint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Flipboard</a></div><p style="margin:0">&copy; 2026 SEOGlint &mdash; Free SEO, GEO &amp; AEO Audit Tool.</p></footer>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme');try{var s=localStorage.getItem('sl');if(s)r.setAttribute('data-theme',s)}catch(e){}if(b)b.onclick=function(){var n=(r.getAttribute('data-theme')||'light')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('sl',n)}catch(e){}}})();
+</script>
+<script>
+(()=>{
+const el=id=>document.getElementById(id),tool=el('tool');
+const cv=document.createElement('canvas').getContext('2d');
+const DESKTOP=580;
+const STOP=new Set(['with','that','this','from','your','you','the','and','for','are','how','what','best','free','our','new','can','should','into','more','than','when','their','its','about']);
+function px(s){cv.font='20px Arial, Helvetica, sans-serif';return cv.measureText(s).width}
+function chars(s){return typeof Intl.Segmenter==='function'?Array.from(new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(s),x=>x.segment):Array.from(s)}
+function words(s){return (s.toLowerCase().match(/[a-z0-9\u00c0-\u024f]{4,}/g)||[]).filter(w=>!STOP.has(w))}
+function norm(s){return s.trim().toLowerCase().replace(/\s+/g,' ')}
+function stat(value,label,over){
+ const d=document.createElement('div');d.className='stat'+(over?' over':'');
+ const b=document.createElement('b');b.textContent=value;const s=document.createElement('span');s.textContent=label;
+ d.append(b,s);return d;
+}
+function refresh(){
+ const t=el('tt').value.trim(),h=el('hh').value.trim(),g=el('gg').value.trim();
+ const row=el('stats'),out=el('answer');
+ row.replaceChildren();
+ if(!t&&!h){out.textContent='Enter a title and an H1 to compare them.';return}
+ const tw=Math.round(px(t)),hw=Math.round(px(h));
+ if(t)row.append(stat(chars(t).length+' ch',  'title characters'));
+ if(t)row.append(stat(tw+' px', tw>DESKTOP?'title width, over '+DESKTOP+' px':'title width, under '+DESKTOP+' px', tw>DESKTOP));
+ if(h)row.append(stat(chars(h).length+' ch','H1 characters'));
+ if(h)row.append(stat(hw+' px','H1 width, for reference'));
+ if(!t||!h){out.textContent='Enter both the title and the H1 to compare the wording.';return}
+ const missing=[...new Set(words(t))].filter(w=>!norm(h).includes(w));
+ let msg;
+ if(norm(t)===norm(h)) msg='Identical wording. Keep it if the page delivers what the title promises. A tool may call this out, but it is not a problem on its own.';
+ else if(missing.length===0) msg='Different wording, and every significant word in the title also appears in the heading. Read both once more and move on.';
+ else if(missing.length>=words(t).length) msg='Different wording, and the heading repeats none of the title\u2019s significant words: '+missing.slice(0,6).join(', ')+'. Check that the page really is about what the title promises.';
+ else msg='Different wording. The heading does not mention: '+missing.slice(0,6).join(', ')+'. That is fine if the first screen still answers the title, otherwise say it in the heading.';
+ if(g){
+  const ng=norm(g),nt=norm(t),cut=/(\u2026|\.\.\.)$/.test(ng),stem=ng.replace(/(\u2026|\.\.\.)$/,'').trim();
+  if(ng===nt) msg+=' The search headline matches your title.';
+  else if(ng===norm(h)) msg+=' The search headline matches your H1, not your title. The source is still uncertain \u2014 Google lists nine.';
+  else if(cut&&nt.startsWith(stem)) msg+=' The headline looks shortened rather than rewritten. Compare device widths before editing.';
+  else msg+=' The headline matches neither field. Verify the result URL, the last crawl date and other prominent text such as og:title.';
+ }
+ out.textContent=msg;
+}
+['tt','hh','gg'].forEach(id=>el(id).addEventListener('input',refresh));
+el('demo').onclick=()=>{el('tt').value='Wooden Window Sizes for Cabins | Pine Co.';el('hh').value='How to clean a brick fireplace';el('gg').value='';refresh()};
+el('clear').onclick=()=>{['tt','hh','gg'].forEach(id=>el(id).value='');refresh();el('tt').focus()};
+tool.hidden=false;refresh();
+})();
+</script>
+</body>
+</html>
