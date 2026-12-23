@@ -60,6 +60,11 @@ label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
 input,textarea,select{width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:11px;padding:12px;font-family:var(--sans);font-size:15px;margin-bottom:14px}
 textarea{min-height:70px;resize:vertical}
 select{cursor:pointer}
+    .errbox{background:#fff4f4;border:2px solid #e05252;border-radius:11px;padding:12px 14px;margin-bottom:14px;font-size:14.5px;color:#8c1c1c}
+    [data-theme=dark] .errbox{background:#2a1414;color:#ffb4b4}
+    .errbox ul{margin:6px 0 0;padding-left:18px}
+    .errbox li{margin:3px 0}
+    .hintline{font-size:13px;color:var(--ink-faint);margin:-8px 0 14px}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue-deep)}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
 @media(max-width:560px){.grid2{grid-template-columns:1fr}}
@@ -140,6 +145,8 @@ footer a{color:var(--ink-soft)}
 
     <div id="fields"></div>
 
+    <div class="errbox" id="errs" hidden></div>
+
     <div class="row" style="margin-top:8px">
       <button class="btn btn-y" id="gen" type="button" style="flex:1;min-width:180px;justify-content:center">Generate JSON-LD</button>
     </div>
@@ -215,7 +222,8 @@ footer a{color:var(--ink-soft)}
     <ul>
       <li><strong>A field is missing from the output:</strong> empty fields are skipped, so fill in every field you want to appear.</li>
       <li><strong>Dates:</strong> use the ISO format, for example <code>2026-11-26</code>.</li>
-      <li><strong>Price:</strong> type the number only, such as <code>29.99</code>, and put the currency in its own field.</li>
+      <li><strong>Price:</strong> type the number only, such as <code>29.99</code> &mdash; no currency symbol, comma or text. Pick the currency yourself from the dropdown; the generator never assumes one.</li>
+      <li><strong>Availability:</strong> leave it on <em>Not specified</em> unless you know the stock status. A blank availability is left out of the markup instead of being guessed, because markup that contradicts the page breaks Google's structured data guidelines.</li>
       <li><strong>Images and logos:</strong> use full URLs that start with https and open in a browser.</li>
       <li><strong>Pasting:</strong> copy the whole script tag, including the opening and closing lines.</li>
       <li><strong>"No items detected" in Google's test:</strong> the type may not have a rich result feature, or the code is not on the tested page.</li>
@@ -271,7 +279,11 @@ $('#theme').onclick=()=>{const d=(root.getAttribute('data-theme')||'light')==='l
 try{const t=localStorage.getItem('sl');if(t)root.setAttribute('data-theme',t)}catch(e){}
 
 function esc(s){return String(s).replace(/"/g,'&quot;')}
-// field schemas per type: [id,label,placeholder,type]
+// option lists for the Product offer fields. Nothing is pre-selected on purpose:
+// the tool must never guess a currency or a stock status on your behalf.
+const CURRENCIES=[['','— Select a currency —'],['USD','USD — US Dollar'],['EUR','EUR — Euro'],['GBP','GBP — British Pound'],['PKR','PKR — Pakistani Rupee'],['INR','INR — Indian Rupee'],['AED','AED — UAE Dirham'],['SAR','SAR — Saudi Riyal'],['CAD','CAD — Canadian Dollar'],['AUD','AUD — Australian Dollar'],['JPY','JPY — Japanese Yen'],['CNY','CNY — Chinese Yuan'],['CHF','CHF — Swiss Franc'],['SEK','SEK — Swedish Krona'],['NOK','NOK — Norwegian Krone'],['DKK','DKK — Danish Krone'],['PLN','PLN — Polish Zloty'],['TRY','TRY — Turkish Lira'],['RUB','RUB — Russian Ruble'],['BRL','BRL — Brazilian Real'],['MXN','MXN — Mexican Peso'],['ZAR','ZAR — South African Rand'],['NGN','NGN — Nigerian Naira'],['EGP','EGP — Egyptian Pound'],['BDT','BDT — Bangladeshi Taka'],['LKR','LKR — Sri Lankan Rupee'],['IDR','IDR — Indonesian Rupiah'],['MYR','MYR — Malaysian Ringgit'],['SGD','SGD — Singapore Dollar'],['HKD','HKD — Hong Kong Dollar'],['KRW','KRW — South Korean Won'],['NZD','NZD — New Zealand Dollar'],['__other','Other — enter the ISO code']];
+const AVAILABILITY=[['','— Not specified (left out of the markup) —'],['InStock','InStock'],['OutOfStock','OutOfStock'],['PreOrder','PreOrder'],['BackOrder','BackOrder'],['LimitedAvailability','LimitedAvailability'],['OnlineOnly','OnlineOnly'],['InStoreOnly','InStoreOnly'],['SoldOut','SoldOut'],['Discontinued','Discontinued']];
+// field schemas per type: [id,label,placeholder,type,options]
 const SCHEMAS={
   Organization:[
     ['name','Organization name','Acme Inc.','text'],
@@ -308,9 +320,9 @@ const SCHEMAS={
     ['brand','Brand','Acme','text'],
     ['desc','Description','What the product is','textarea'],
     ['sku','SKU','AW-100','text'],
-    ['price','Price','29.99','text'],
-    ['currency','Currency code','USD','text'],
-    ['availability','Availability','InStock','text'],
+    ['price','Price (number only, e.g. 29.99)','29.99','text'],
+    ['currency','Currency (required when you enter a price)','','select',CURRENCIES],
+    ['availability','Availability (leave blank if you are not sure)','','select',AVAILABILITY],
     ['url','Product URL','https://acme.com/widget','url']
   ],
   FAQPage:[],
@@ -334,10 +346,47 @@ function render(type){
   }
   SCHEMAS[type].forEach(f=>{
     const lbl=document.createElement('label');lbl.textContent=f[1];lbl.htmlFor='f_'+f[0];fields.appendChild(lbl);
+    if(f[3]==='select'){
+      const sel=document.createElement('select');sel.id='f_'+f[0];
+      f[4].forEach(o=>{const op=document.createElement('option');op.value=o[0];op.textContent=o[1];sel.appendChild(op)});
+      fields.appendChild(sel);
+      if(f[0]==='currency'){
+        const other=document.createElement('input');other.type='text';other.id='f_currencyOther';
+        other.placeholder='ISO 4217 code, e.g. CZK';other.hidden=true;other.setAttribute('aria-label','Other currency code');
+        fields.appendChild(other);
+        sel.onchange=()=>{other.hidden=sel.value!=='__other';if(!other.hidden)other.focus()};
+      }
+      return;
+    }
     const el=document.createElement(f[3]==='textarea'?'textarea':'input');
     el.id='f_'+f[0];el.placeholder=f[2];if(f[3]!=='textarea')el.type=f[3];
     fields.appendChild(el);
+    if(f[0]==='price'&&type==='Product'){
+      const h=document.createElement('p');h.className='hintline';
+      h.textContent='Digits only — no currency symbol and no thousands separator. Use a dot for decimals.';
+      fields.appendChild(h);
+    }
   });
+}
+// the currency the user actually picked, with no fallback
+function currencyValue(){
+  const sel=$('#f_currency');if(!sel)return '';
+  return sel.value==='__other'?v('currencyOther').toUpperCase():sel.value;
+}
+// returns a list of problems; an empty list means the form is safe to build from
+function validate(type){
+  const errs=[];
+  if(type!=='Product')return errs;
+  const price=v('price'),cur=currencyValue(),sel=$('#f_currency');
+  if(price&&!/^\d+(\.\d{1,2})?$/.test(price))
+    errs.push('Price must be a plain number such as 29.99 — remove any currency symbol, space, comma or text. You entered: "'+price+'".');
+  if(price&&!cur)
+    errs.push('Choose a currency. Google requires priceCurrency whenever a price is present, and this tool will not guess one for you.');
+  if(sel&&sel.value==='__other'&&cur&&!/^[A-Z]{3}$/.test(cur))
+    errs.push('The currency code must be three letters, such as CZK or THB. You entered: "'+cur+'".');
+  if(!price&&(cur||v('availability')))
+    errs.push('You set a currency or availability but no price. An Offer needs a price, so add one or clear those fields.');
+  return errs;
 }
 function faqItem(q='',a=''){
   const el=document.createElement('div');el.className='rowitem';
@@ -370,7 +419,11 @@ function build(type){
     o.name=v('name');if(v('image'))o.image=v('image');
     if(v('brand'))o.brand={'@type':'Brand',name:v('brand')};
     if(v('desc'))o.description=v('desc');if(v('sku'))o.sku=v('sku');
-    if(v('price')){o.offers={'@type':'Offer',price:v('price'),priceCurrency:v('currency')||'USD',availability:'https://schema.org/'+(v('availability')||'InStock')};if(v('url'))o.offers.url=v('url');}
+    if(v('price')){
+      o.offers={'@type':'Offer',price:v('price'),priceCurrency:currencyValue()};
+      if(v('availability'))o.offers.availability='https://schema.org/'+v('availability');
+      if(v('url'))o.offers.url=v('url');
+    }else if(v('url'))o.url=v('url');
   }else if(type==='WebSite'){
     o.name=v('name');o.url=v('url');
     if(v('search'))o.potentialAction={'@type':'SearchAction',target:v('search'),'query-input':'required name=search_term_string'};
@@ -391,7 +444,13 @@ function wrap(obj){const safe=JSON.stringify(prune(obj)||{},null,2).replace(/<\/
 
 let LAST='';
 $('#gen').onclick=()=>{
-  LAST=wrap(build($('#type').value));
+  const type=$('#type').value,box=$('#errs'),problems=validate(type);
+  if(problems.length){
+    box.innerHTML='<strong>Fix this before generating:</strong><ul>'+problems.map(p=>'<li>'+p.replace(/&/g,'&amp;').replace(/</g,'&lt;')+'</li>').join('')+'</ul>';
+    box.hidden=false;$('#out').hidden=true;box.scrollIntoView({behavior:'smooth',block:'nearest'});return;
+  }
+  box.hidden=true;
+  LAST=wrap(build(type));
   $('#output').textContent=LAST;
   $('#out').hidden=false;
   $('#out').scrollIntoView({behavior:'smooth',block:'nearest'});
