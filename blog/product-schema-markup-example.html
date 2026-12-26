@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en-US" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Product Schema Markup Example and 50 JSON-LD Tests | SEOGlint</title>
+<meta name="description" content="Copy a Product schema example for a $29 mug. See 50 JSON-LD tests, the price and currency errors a validator misses, and how to fix an offer mismatch.">
+<link rel="canonical" href="https://www.seoglint.com/blog/product-schema-markup-example.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5AB8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F15" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="SEOGlint">
+<meta property="og:title" content="Product Schema Markup Example and 50 JSON-LD Tests | SEOGlint">
+<meta property="og:description" content="Deleting the price was caught. Typing "free" into the same field was not. 50 tests of one product, 19 errors, 8 warnings and 23 with no flag at all.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.seoglint.com/blog/product-schema-markup-example.html">
+<meta property="og:image" content="https://www.seoglint.com/blog/img/product-schema-markup-example.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three offer edits on a $29 mug: a removed price flagged as an error, a price of minus two and a price of "free" both passing with no flag">
+<meta property="og:locale" content="en_US">
+<meta property="article:published_time" content="2026-12-26">
+<meta property="article:modified_time" content="2026-12-26">
+<meta property="article:author" content="Muhammad Ilyas">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Product Schema Markup Example and 50 JSON-LD Tests | SEOGlint">
+<meta name="twitter:description" content="Deleting the price was caught. Typing "free" into the same field was not. 50 tests of one product, 19 errors, 8 warnings and 23 with no flag at all.">
+<meta name="twitter:image" content="https://www.seoglint.com/blog/img/product-schema-markup-example.webp">
+<meta name="twitter:image:alt" content="Three offer edits on a $29 mug: a removed price flagged as an error, a price of minus two and a price of "free" both passing with no flag">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#E9F4FF;--surface:#fff;--surface-2:#D9ECFF;--ink:#0D1117;--ink-soft:#465A73;--ink-faint:#7C8DA6;--line:#CBE3FB;--blue:#5AB8F5;--blue-deep:#1287DE;--blue-soft:#E4F3FF;--yellow:#FFCB2D;--yellow-deep:#F2B705;--yellow-soft:#FFF3C9;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--r:18px;--shadow:0 12px 40px -12px rgba(18,135,222,.28)}
+:root[data-theme="dark"]{--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.68;-webkit-font-smoothing:antialiased}
+.wrap{max-width:800px;margin:0 auto;padding:0 22px}
+a{color:var(--blue-deep);text-decoration:none}a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--ink);position:relative;flex:none}
+.logo::before{content:"";position:absolute;inset:0;border-radius:50%;margin:8px;border:2.3px solid var(--blue)}
+.logo::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2.3px;background:var(--yellow);transform-origin:left;transform:translateY(-50%) rotate(-35deg);border-radius:2px}
+.btn{font-family:var(--sans);font-weight:700;font-size:14.5px;border-radius:12px;padding:11px 18px;cursor:pointer;border:2px solid transparent;display:inline-flex;align-items:center;gap:8px;transition:transform .12s,box-shadow .2s}
+.btn-y{background:var(--yellow);color:#141414;box-shadow:0 5px 0 var(--yellow-deep)}.btn-y:hover{transform:translateY(-1px);text-decoration:none}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}.btn-ghost:hover{background:var(--surface-2);text-decoration:none}
+.tgl{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-soft);width:38px;height:36px;border-radius:10px;cursor:pointer;font-size:15px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--blue-soft);color:var(--blue-deep);font-weight:700;font-size:13px;padding:6px 13px;border-radius:99px;margin:40px 0 14px}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.1;letter-spacing:-.03em;margin:0 0 12px}
+.meta{color:var(--ink-faint);font-size:14px;margin:0 0 10px}
+.lede{color:var(--ink-soft);font-size:19px;margin:0 0 8px}
+article{margin:26px 0 10px}
+article h2{font-size:clamp(21px,3.4vw,27px);font-weight:800;letter-spacing:-.02em;margin:34px 0 10px}
+article h3{font-size:18px;font-weight:800;margin:24px 0 6px}
+article p{color:var(--ink-soft);margin:0 0 14px}
+article ul,article ol{color:var(--ink-soft);padding-left:22px;margin:0 0 14px}article li{margin:7px 0}
+article code{background:var(--surface-2);padding:2px 6px;border-radius:5px;font-family:var(--mono);font-size:13px}
+article strong{color:var(--ink)}
+.keypoint{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:12px;padding:16px 18px;margin:0 0 20px}
+.keypoint p{margin:0}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15.5px}
+.faq p{padding:0 0 12px;color:var(--ink-soft)}
+.adbox{margin:26px 0;padding:10px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;text-align:center;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.adbox span{color:var(--ink-faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
+.ctaband{background:var(--ink);color:#fff;border-radius:var(--r);padding:34px;text-align:center;margin:40px 0}
+.ctaband h3{font-size:clamp(21px,3.4vw,28px);font-weight:800;margin:0 0 8px}.ctaband h3 .hl{color:var(--yellow)}
+.ctaband p{color:#aebfd4;margin:0 0 20px}
+.related{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:30px 0}
+.related h4{margin:0 0 10px;font-size:15px}
+.related a{display:inline-block;margin:0 10px 8px 0;font-weight:600}
+footer{padding:32px 0;color:var(--ink-faint);font-size:13.5px;text-align:center;border-top:1px solid var(--line);margin-top:20px}
+footer a{color:var(--ink-soft)}
+.crumbs{font-size:13px;color:var(--ink-soft);padding:14px 0 0}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.crumbs li+li::before{content:'›';margin-right:6px;color:var(--ink-faint)}.crumbs a{color:var(--blue-deep);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.byline{font-size:14px;color:var(--ink-soft);margin:-4px 0 18px}.byline a{color:var(--blue-deep);text-decoration:none;font-weight:600}.byline a:hover{text-decoration:underline}
+.logo{background:url(/logo-mark.png) center/cover no-repeat!important}.logo::before,.logo::after{display:none!important}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 18px;margin:0 0 22px}.toc summary{cursor:pointer;font-weight:800;padding:12px 0;font-size:15.5px}.toc ol{margin:0 0 10px;padding-left:20px;columns:1}.toc li{margin:5px 0;font-size:14.5px}@media(min-width:700px){.toc ol{columns:2;column-gap:28px}}
+.tw{overflow-x:auto;margin:0 0 16px;-webkit-overflow-scrolling:touch}article table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface);border:1px solid var(--line)}article th,article td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}article th{background:var(--surface-2);color:var(--ink);font-size:13px}article td:first-child{color:var(--ink);font-weight:600}article tr:last-child td{border-bottom:0}
+.codewrap{margin:0 0 16px;border:1px solid #26303E;border-radius:12px;overflow:hidden;background:#0D1117}.codebar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 14px;background:#151A23;color:#93A4BC;font:600 12px var(--mono)}.copybtn{font:700 12px var(--sans);background:#1D2531;color:#EAF2FB;border:1px solid #2c3a4d;border-radius:8px;padding:5px 12px;cursor:pointer}.copybtn:hover{background:#26303E}.codewrap pre{margin:0;padding:14px 16px;overflow-x:auto;color:#E6EDF3;font:13px/1.6 var(--mono)}.codewrap pre code{background:none;padding:0;color:inherit;font-size:13px}
+.shot,.diagram{margin:0 0 20px}.shot img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}.shot figcaption,.diagram figcaption,.herofig figcaption{font-size:13px;color:var(--ink-faint);margin-top:8px}.herofig{margin:0 0 20px}.herofig img{width:100%;height:auto;border-radius:var(--r);display:block}
+.diagram svg{width:100%;height:auto;display:block}.dg-box{fill:var(--surface);stroke:var(--line);stroke-width:2}.dg-top{font:800 20px var(--sans);fill:var(--ink)}.dg-sub{font:500 13px var(--sans);fill:var(--ink-soft)}.dg-c1{fill:#5AB8F5;fill-opacity:.35;stroke:#1287DE;stroke-width:2}.dg-c2{fill:#FFCB2D;fill-opacity:.38;stroke:#F2B705;stroke-width:2}.dg-c3{fill:#6CC4FF;fill-opacity:.25;stroke:#1287DE;stroke-width:2;stroke-dasharray:5 4}.dg-l{font:800 20px var(--sans);fill:var(--ink)}.dg-s{font:500 12px var(--sans);fill:var(--ink-soft)}
+.chkwrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 20px}ul.chk{list-style:none;padding:0;margin:0}ul.chk li{margin:6px 0}ul.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;color:var(--ink-soft)}ul.chk input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--blue-deep)}ul.chk input:checked+span{text-decoration:line-through;opacity:.65}.chkprog{font-weight:700;color:var(--ink);margin:0 0 10px!important}.chktools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.author{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:0 0 20px}.author p{margin:6px 0 0;color:var(--ink-soft)}
+article h2.faqh{margin-top:34px}.faq details[open] summary{color:var(--blue-deep)}
+@media print{body.pc *{visibility:hidden}body.pc #checklist-wrap,body.pc #checklist-wrap *{visibility:visible}body.pc #checklist-wrap{position:absolute;left:0;top:0;width:100%;border:0}body.pc .chktools{display:none}}
+</style>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="author" content="Muhammad Ilyas">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5149192401268270"
+     crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5149192401268270">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WY46K3N8J3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WY46K3N8J3');
+</script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="809MygusmVxxAMGEOR6kvw" async></script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Product Schema Markup Example and 50 JSON-LD Tests", "description": "Copy a Product schema example for a $29 mug. See 50 JSON-LD tests, the price and currency errors a validator misses, and how to fix an offer mismatch.", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.seoglint.com/blog/product-schema-markup-example.html"}, "url": "https://www.seoglint.com/blog/product-schema-markup-example.html", "image": {"@type": "ImageObject", "url": "https://www.seoglint.com/blog/img/product-schema-markup-example.webp", "width": 1200, "height": 630}, "author": {"@type": "Person", "name": "Muhammad Ilyas", "url": "https://www.seoglint.com/about.html"}, "publisher": {"@type": "Organization", "name": "SEOGlint", "url": "https://www.seoglint.com/", "logo": {"@type": "ImageObject", "url": "https://www.seoglint.com/logo-mark.png"}}, "datePublished": "2026-12-26", "dateModified": "2026-12-26", "inLanguage": "en-US", "about": [{"@type": "Thing", "name": "Product schema markup"}, {"@type": "Thing", "name": "JSON-LD"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.seoglint.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.seoglint.com/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Product Schema Markup Example", "item": "https://www.seoglint.com/blog/product-schema-markup-example.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can I use Product schema without reviews?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. For a Google product snippet, name and a qualifying offer can satisfy the core property requirement without reviews. Google does warn, though, that the Rich Results Test may report a warning when you supply offers without review or aggregateRating. That warning is not a reason to invent ratings. Keep reviews out until customers have actually left them. Merchant listings have additional requirements."}}, {"@type": "Question", "name": "Can I leave the price out if customers have to request a quote?", "acceptedAnswer": {"@type": "Answer", "text": "Do not invent a price. A genuine review or aggregate rating may support a product snippet alongside the product name. A merchant listing needs a positive active price. If the page sells a service, first check whether Product describes it accurately."}}, {"@type": "Question", "name": "Why does my product pass a validator but show the wrong price?", "acceptedAnswer": {"@type": "Answer", "text": "A validator may read only the markup you submitted. Compare the exact variant, currency and current offer with the rendered page and any Merchant Center feed. Check when Google last crawled the URL before changing the code again."}}, {"@type": "Question", "name": "Does a valid result guarantee that Google will show the price?", "acceptedAnswer": {"@type": "Answer", "text": "No. Passing a test establishes only what that test checked. Google decides whether to display a rich result for a particular search."}}]}]}</script>
+<style>.herofig{margin:0 0 22px}.herofig img{width:100%;height:auto;display:block;border-radius:var(--r)}
+article pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#10283e;color:#e4f4ff;border-radius:var(--r);padding:16px;font:13px/1.6 var(--mono);tab-size:2;margin:0}
+article pre+pre{margin-top:10px}
+article code{overflow-wrap:anywhere}
+article figure{margin:22px 0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+article figcaption{font-size:13px;color:var(--ink-faint);margin-top:12px;line-height:1.55}
+article .compare div+div{border-top:1px solid var(--line);padding-top:14px}
+article .compare b{display:block;font-size:16px;margin-bottom:2px}
+article .compare p{margin:4px 0 14px}
+article .cards{display:flex;flex-wrap:wrap;gap:10px}
+article .cards div{background:var(--bg,#fff);border:1px solid var(--line);border-radius:10px;flex:1 1 160px;padding:12px;min-width:0}
+article .cards small{font-size:11px;letter-spacing:1.4px;font-weight:800;color:var(--ink-faint)}
+article .cards code,article .cards strong{display:block;margin-top:7px;overflow-wrap:anywhere}
+article .cards code{font:12.5px/1.5 var(--mono)}
+article .cards strong{font-size:14px}
+article .legend{display:flex;flex-wrap:wrap;gap:14px;margin:10px 0 16px;font-size:12.5px;font-weight:700}
+article .row{margin:12px 0}
+article .row>b{font-size:14px}
+article .bar{display:flex;gap:3px;margin-top:5px}
+article .bar span{text-align:center;color:#fff;padding:5px 0;font-size:12.5px;font-weight:700;min-width:22px}
+article details{border:1px solid var(--line);border-radius:var(--r);margin:10px 0;padding:14px;background:var(--surface)}
+article details summary{cursor:pointer;font-weight:650}
+article details[open] summary{margin-bottom:10px}
+article #actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:16px 0;font-size:14px}
+article #actions select{min-height:44px;padding:10px;font:inherit;font-size:15px;border-radius:8px;border:1px solid var(--line);background:var(--bg,#fff);color:inherit}
+article #total{font-size:13px;color:var(--ink-faint);width:100%}
+article .copybtn{display:inline-block;margin:0 0 7px;font:600 13px/1 inherit;padding:9px 13px;border-radius:8px;
+border:1px solid var(--line);background:var(--surface);color:inherit;cursor:pointer}
+article .copybtn:hover{background:var(--line)}
+@media print{article #actions,article .copybtn{display:none}article details:not([open]){display:none}article figure,article pre{break-inside:avoid}}</style>
+<body>
+<nav><div class="wrap nav">
+  <a class="brand" href="/"><span class="logo"></span>SEOGlint</a>
+  <div style="display:flex;gap:10px;align-items:center">
+    <a href="/blog.html" style="font-weight:600;font-size:14px;color:var(--ink-soft)">Blog</a>
+    <button class="tgl" id="theme" title="Theme">◐</button>
+    <a href="/" class="btn btn-ghost">Audit a page</a>
+  </div>
+</div></nav>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog.html">Blog</a></li><li aria-current="page">Product Schema Markup Example</li></ol></nav></div>
+<main class="wrap">
+<span class="eyebrow">Technical SEO · Original research</span>
+<h1>Product Schema Markup Example and 50 JSON-LD Tests</h1>
+<p class="byline">By <a href="/about.html" rel="author">Muhammad Ilyas</a>, Founder of SEOGlint</p>
+<p class="meta">Blog · Published <time datetime="2026-12-26">December 26, 2026</time> · 11 min read</p>
+<figure class="herofig"><img src="/blog/img/product-schema-markup-example-800.webp" srcset="/blog/img/product-schema-markup-example-800.webp 800w, /blog/img/product-schema-markup-example.webp 1200w" sizes="(max-width: 800px) 100vw, 756px" alt="Three offer edits on a $29 mug: a removed price flagged as an error, a price of minus two and a price of "free" both passing with no flag" width="1200" height="630" fetchpriority="high" loading="eager" decoding="async"></figure>
+<article>
+<p class="lead">A $29 mug gave us two very different results. When we deleted the price, SEOGlint caught the error. When we typed <code>"free"</code> into the same field, the error disappeared. The mug still cost $29.</p><p>Product schema markup tells search engines what you sell and how you sell it. We tested 50 variations of one fictional product to see which changes our JSON-LD validator would catch. It returned <strong>19 cases with errors, 8 with warnings alone and 23 with no flags</strong> when we counted each variation by its most serious message.</p><nav aria-label="Article sections"><a href="#example">Copy the example</a><a href="#choose">Choose a generator</a><a href="#price">Fix price errors</a><a href="#cases">Explore 50 tests</a><a href="#faq">FAQ</a></nav><h2 id="example">Product schema example for a $29 mug</h2>
+<p>Imagine a product page for a blue Harbor Mug. The customer sees one size, a price of $29 US and an in-stock message. The <code>Product</code> describes the mug. Its <code>Offer</code> describes the deal a shopper can get today. When the store runs a sale, the deal changes. The mug keeps its SKU.</p>
+<pre id="snippet">&lt;script type="application/ld+json"&gt;
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}
+&lt;/script&gt;</pre>
+<h2 id="install">How to add product schema to a product page</h2><ol><li><b>Check for existing markup.</b> Search the rendered HTML for the SKU. Shopify themes and WooCommerce plugins can already supply product structured data. If you see two offers for the same variant, check where each comes from before adding another script.</li><li><b>Match the visible product.</b> Replace the example name, SKU, image, URLs and offer with your own. Keep the currency symbol on the storefront. In the JSON-LD, pair <code>"price": "29.00"</code> with <code>"priceCurrency": "USD"</code>.</li><li><b>Install the block once.</b> For a hand-coded page, place the script in the HTML head or body. For a shared template, populate each field from the current product record. Otherwise every page could inherit the mug’s price.</li><li><b>Test before and after release.</b> Paste the block into the <a href="/schema-markup-validator.html">JSON-LD validator</a>. Then check the published URL in <a href="https://search.google.com/test/rich-results">Google’s Rich Results Test</a> and compare the detected offer with the price a customer sees.</li></ol><h2 id="choose">Which product schema generator fits your store?</h2>
+<p>The best schema markup generator for your store is the one that keeps the offer accurate when a price changes. Try a simple test on a staging page. Put the mug on sale for $24, then switch it back to $29. Who has to update the markup each time?</p>
+<figure class="compare"><div><b>One page, occasional edits</b><p>Use the <a href="/schema-generator.html">SEOGlint schema generator</a>, select Product and enter the offer. You can inspect every field before pasting the code. Someone must update that copy when the price changes.</p></div>
+<div><b>A store with frequent sales</b><p>Start with the theme or plugin that reads your catalog. On the staging page, check that changing the sale price also updates the offer. Check again when the promotion expires.</p></div>
+<div><b>A custom storefront</b><p>Have the product template read the same record as the visible price. Test a different variant and a sold-out SKU before rolling the change out across your catalog.</p></div>
+<figcaption>Choose by how prices are maintained. The 50 tests below cover one validator, not a benchmark of these publishing methods.</figcaption></figure><h2 id="findings">What our JSON-LD validator caught in 50 tests</h2>
+<p>We ran a control and 50 variations through a local copy of SEOGlint’s <a href="/schema-markup-validator.html">schema markup validator</a> using Node.js 24.24.0. Each run started with the original mug. We changed a field, a related group of fields or the JSON syntax and recorded the exact messages. The checker saw only the submitted text. It had no access to a storefront, a feed or a checkout. We re-ran every case on Node.js 22.24.0 before publishing and the results were identical. One detail worth knowing if you reproduce these: the eight syntax messages come from the JavaScript engine’s own JSON parser, so the character position quoted in them shifts with trailing whitespace and can be worded differently by another browser or runtime.</p><figure><b>How the checker responded</b><br><div class="legend"><span style="color:#b4332c">■ ERROR</span><span style="color:#8a5a09">■ WARNING ONLY</span><span style="color:#126360">■ NO FLAG</span></div><div class="row"><b>Product · 12</b><div class="bar"><span style="flex:3;background:#a33130" aria-label="Error 3" title="Error · 3">3</span><span style="flex:4;background:#965400" aria-label="Warning 4" title="Warning · 4">4</span><span style="flex:5;background:#126360" aria-label="No flag 5" title="No flag · 5">5</span></div></div><div class="row"><b>Offer · 23</b><div class="bar"><span style="flex:6;background:#a33130" aria-label="Error 6" title="Error · 6">6</span><span style="flex:2;background:#965400" aria-label="Warning 2" title="Warning · 2">2</span><span style="flex:15;background:#126360" aria-label="No flag 15" title="No flag · 15">15</span></div></div><div class="row"><b>Structure · 7</b><div class="bar"><span style="flex:3;background:#a33130" aria-label="Error 3" title="Error · 3">3</span><span style="flex:2;background:#965400" aria-label="Warning 2" title="Warning · 2">2</span><span style="flex:2;background:#126360" aria-label="No flag 2" title="No flag · 2">2</span></div></div><div class="row"><b>Syntax · 8</b><div class="bar"><span style="flex:7;background:#a33130" aria-label="Error 7" title="Error · 7">7</span><span style="flex:1;background:#126360" aria-label="No flag 1" title="No flag · 1">1</span></div></div><figcaption>Each bar shows the split within one group. Numbers count examples. The unchanged control is excluded.</figcaption></figure>
+<p>The sample mixes deliberate errors, optional omissions and legitimate alternatives. Removing the SKU, for instance, produced no message. Neither did a negative price. That is why dividing the number of flags by 50 would give a misleading accuracy score.</p>
+<h2 id="price">How to fix a missing or incorrect offer price</h2>
+<figure><div class="cards"><div><small>CASE 15</small><code>offers.price removed</code><strong>Error</strong></div><div><small>CASE 19</small><code>offers.price = -2</code><strong>No flag</strong></div><div><small>CASE 23</small><code>offers.price = "free"</code><strong>No flag</strong></div></div><figcaption>Three edits to the same offer. Only the missing field triggered an error.</figcaption></figure>
+<p>For a missing field error on <code>offers.price</code>, start with the exact offer that triggered the message. In <a href="#case15">case 15</a>, the price was absent. In <a href="#case49">case 49</a>, it was present in a different place. The same fix would be wrong for one of them.</p><p>The difference comes down to a small detail in our code. For an Offer, this version checks whether price and currency contain a value. It treats an empty string as missing. A word, a negative number and even the Boolean value <code>true</code> all get past that check.</p>
+<p>Suppose your store exports a formatted price like <code>"$29.00"</code>. Case 20 produced no warning. Fix the export at its source so it writes <code>"price": "29.00"</code> and <code>"priceCurrency": "USD"</code>. If your template strips punctuation from a local display price such as <code>29,00</code>, test the conversion carefully. Removing the comma could turn a $29 mug into a $2,900 mug.</p>
+<h3>The currency the checker accepted and Google will not</h3>
+<figure><div class="cards"><div><small>CASE 26</small><code>priceCurrency = ""</code><strong>Error</strong></div><div><small>CASE 27</small><code>priceCurrency = "US"</code><strong>No flag</strong></div><div><small>CASE 28</small><code>priceCurrency = "US dollars"</code><strong>No flag</strong></div></div><figcaption>Only the empty string was caught. Both of the invalid codes passed.</figcaption></figure>
+<p>Our checker asks whether the field holds something. It does not ask whether that something is a currency. Google is specific: for a merchant listing, <code>priceCurrency</code> must be a three-letter ISO 4217 code. <code>US</code> is two letters and <code>US dollars</code> is a phrase, so both would fail there while passing here. Case 29 shows the other side of the same gap — <code>EUR</code> is a perfectly valid code, and no tool can tell you it is the wrong one for a shop that charges in dollars. Read the currency against the storefront, not against a validator.</p>
+<h3>What if the checker complains about a price that is there?</h3>
+<p>Case 49 took the same price and currency and moved them inside <code>priceSpecification</code>. Here is the replacement Offer object.</p>
+<pre>{
+  "@type": "Offer",
+  "url": "https://example.com/blue-mug",
+  "availability": "https://schema.org/InStock",
+  "priceSpecification": {
+    "@type": "UnitPriceSpecification",
+    "price": "29.00",
+    "priceCurrency": "USD"
+  }
+}</pre>
+<p>Our checker reported two missing fields and warned that it did not recognize <code>UnitPriceSpecification</code>. Yet <a href="https://developers.google.com/search/docs/appearance/structured-data/merchant-listing">Google’s merchant listing documentation</a> explicitly supports this way of giving an active price. The checker looked one level too high. If you see this message, inspect the nested object before changing a working template.</p>
+<figure><div class="cards"><div><small>DIRECT ACTIVE PRICE</small><code>offers.price</code><strong>29.00 USD</strong></div><div><small>NESTED ACTIVE PRICE</small><code>priceSpecification.price</code><strong>39.00 USD</strong></div></div><figcaption>Case 50. When both are present Google uses <code>offers.price</code> and ignores <code>offers.priceSpecification</code> altogether, so the $39 is simply dropped. Our checker warned about the type without noticing the $10 conflict.</figcaption></figure>
+<p>That applies when both values claim to be the active price: the nested one is discarded rather than reconciled. A properly marked original strikethrough price is a different situation. Check what each number represents before deleting the higher one.</p>
+<h2 id="empty-offer">Why an empty offer can look better than a missing one</h2>
+<figure><div class="cards"><div><small>CASE 10</small><code>offers removed</code><strong>Warning</strong></div><div><small>CASE 11</small><code>offers = {}</code><strong>No flag</strong></div><div><small>CASE 12</small><code>offers = []</code><strong>Warning</strong></div></div><figcaption>The empty object in the middle gave the checker no Offer type to inspect.</figcaption></figure>
+<p>Case 11 is the one we would check first in a store template. Imagine the inventory service times out and the template writes <code>"offers": {}</code>. The property exists, so the Product check is satisfied. Inside it, there is no <code>@type</code> to trigger the Offer rules. Nothing asks where the price went.</p>
+<p>Look at a product that is sold out as well as one that is available. A store can know the price of an out-of-stock item. When that price is still visible, preserve the accurate offer and reflect the stock status with <code>https://schema.org/OutOfStock</code>. If the store genuinely has no offer, avoid inserting an empty object to silence a warning.</p>
+<h2 id="snippets-vs-listings">Product snippets vs merchant listings</h2>
+<p>For a <a href="https://developers.google.com/search/docs/appearance/structured-data/product-snippet">product snippet</a>, Google asks for the name and at least one qualifying offer, review or aggregate rating. Our example takes the offer route. An empty rating object like the one in case 39 contributes no rating information, even though our checker raised no flag.</p>
+<p>For a merchant listing, check the purchase page, product name, image and offer together. Google requires a positive active price and its currency. Case 18 used zero and got no message. A zero price can make sense for some product snippets, so decide which experience you need before treating zero as an error.</p>
+<h2 id="investigate">How to investigate a product schema price mismatch</h2>
+<ol><li><b>Pick one variant.</b> Record the URL, SKU, market, currency, time and price visible to an ordinary customer. Avoid comparing a members-only offer with a public one.</li>
+<li><b>Inspect the rendered product.</b> Find that SKU and read its entire Offer. Check for another script left behind by an old plugin. In case 47, two price keys in the same object survived parsing without a warning. JSON keeps the last one, so <code>"price": "29.00", "price": "49.00"</code> publishes $49 while the page shows $29. Remove the duplicate, and check which value survived before you decide the markup was fine.</li>
+<li><b>Compare the sales channel.</b> If you use Merchant Center, look up the same item ID and landing page. Check sale dates, feed refresh time and the default variant. A stale feed and a stale page call for different fixes.</li>
+<li><b>Test the smallest change.</b> Try the code in the <a href="https://validator.schema.org/">Schema.org validator</a> for vocabulary checks, then use <a href="https://search.google.com/test/rich-results">Google’s Rich Results Test</a> for Google-specific feedback. Read product snippets and merchant listings separately.</li>
+<li><b>Check what went live.</b> Test the deployed URL, then inspect the last crawled version in Search Console. If the crawl predates your fix, keep that date in your notes. A new test and an old crawl can tell different stories.</li></ol>
+<p>If the visible price, markup and feed all agree, document a dated example of the search result before editing the template again. A price missing from a search result is a different problem from a shopper being charged the wrong amount.</p>
+<h2 id="cases">Inspect the original inputs and results</h2><p>Case 00 is the unchanged control. Select a row to inspect its input and the exact response. “No flag” means this version of SEOGlint raised no issue. Google and Schema.org were not run against these examples.</p><div id="actions" hidden><label for="status">Show cases</label> <select id="status"><option value="">All results</option><option>Error</option><option>Warning</option><option>No flag</option></select> <button id="download">Download test data (JSON)</button><div id="total" aria-live="polite"></div></div><details id="case00" data-status="No flag" data-group="Control"><summary>00 · Reference product — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case01" data-status="Error" data-group="Product"><summary>01 · name removed — Error</summary><p>Error: @type Product is missing "name"</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case02" data-status="Error" data-group="Product"><summary>02 · name = "" — Error</summary><p>Error: @type Product is missing "name"</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case03" data-status="Error" data-group="Product"><summary>03 · name = null — Error</summary><p>Error: @type Product is missing "name"</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": null,
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case04" data-status="No flag" data-group="Product"><summary>04 · name = "   " — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "   ",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case05" data-status="No flag" data-group="Product"><summary>05 · name = 42 — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": 42,
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case06" data-status="Warning" data-group="Product"><summary>06 · image removed — Warning</summary><p>Warning: @type Product: consider adding "image"</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case07" data-status="No flag" data-group="Product"><summary>07 · image = "not a URL" — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "not a URL",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case08" data-status="Warning" data-group="Product"><summary>08 · description removed — Warning</summary><p>Warning: @type Product: consider adding "description"</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case09" data-status="No flag" data-group="Product"><summary>09 · sku removed — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case10" data-status="Warning" data-group="Product"><summary>10 · offers removed — Warning</summary><p>Warning: @type Product: consider adding "offers"</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE"
+}</pre></details><details id="case11" data-status="No flag" data-group="Product"><summary>11 · offers = {} — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {}
+}</pre></details><details id="case12" data-status="Warning" data-group="Product"><summary>12 · offers = [] — Warning</summary><p>Warning: @type Product: consider adding "offers"</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": []
+}</pre></details><details id="case13" data-status="No flag" data-group="Offer"><summary>13 · offers.@type removed — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case14" data-status="Warning" data-group="Offer"><summary>14 · offers.@type = "Offerr" — Warning</summary><p>Warning: @type Offerr is not in this checker's rule list, so only syntax was checked. Verify it on schema.org</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offerr",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case15" data-status="Error" data-group="Offer"><summary>15 · offers.price removed — Error</summary><p>Error: @type Offer is missing "price"</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case16" data-status="Error" data-group="Offer"><summary>16 · offers.price = "" — Error</summary><p>Error: @type Offer is missing "price"</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case17" data-status="Error" data-group="Offer"><summary>17 · offers.price = null — Error</summary><p>Error: @type Offer is missing "price"</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": null,
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case18" data-status="No flag" data-group="Offer"><summary>18 · offers.price = 0 — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": 0,
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case19" data-status="No flag" data-group="Offer"><summary>19 · offers.price = -2 — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": -2,
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case20" data-status="No flag" data-group="Offer"><summary>20 · offers.price = "$29.00" — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "$29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case21" data-status="No flag" data-group="Offer"><summary>21 · offers.price = "29,00" — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29,00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case22" data-status="No flag" data-group="Offer"><summary>22 · offers.price = "39.00" — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "39.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case23" data-status="No flag" data-group="Offer"><summary>23 · offers.price = "free" — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "free",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case24" data-status="No flag" data-group="Offer"><summary>24 · offers.price = true — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": true,
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case25" data-status="Error" data-group="Offer"><summary>25 · offers.priceCurrency removed — Error</summary><p>Error: @type Offer is missing "priceCurrency"</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case26" data-status="Error" data-group="Offer"><summary>26 · offers.priceCurrency = "" — Error</summary><p>Error: @type Offer is missing "priceCurrency"</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case27" data-status="No flag" data-group="Offer"><summary>27 · offers.priceCurrency = "US" — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "US",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case28" data-status="No flag" data-group="Offer"><summary>28 · offers.priceCurrency = "US dollars" — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "US dollars",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case29" data-status="No flag" data-group="Offer"><summary>29 · offers.priceCurrency = "EUR" — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "EUR",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case30" data-status="No flag" data-group="Offer"><summary>30 · offers.availability removed — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD"
+  }
+}</pre></details><details id="case31" data-status="No flag" data-group="Offer"><summary>31 · offers.availability = "InStokk" — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "InStokk"
+  }
+}</pre></details><details id="case32" data-status="No flag" data-group="Offer"><summary>32 · offers.availability = "https://schema.org/OutOfStock" — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/OutOfStock"
+  }
+}</pre></details><details id="case33" data-status="No flag" data-group="Offer"><summary>33 · offers.url = "bad URL" — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "bad URL",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case34" data-status="Error" data-group="Structure"><summary>34 · @context removed — Error</summary><p>Error: Missing "@context" (use https://schema.org)</p><pre>{
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case35" data-status="Warning" data-group="Structure"><summary>35 · @context = "https://example.com" — Warning</summary><p>Warning: @context does not look like schema.org</p><pre>{
+  "@context": "https://example.com",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case36" data-status="Error" data-group="Structure"><summary>36 · @type removed — Error</summary><p>Error: Missing "@type"</p><pre>{
+  "@context": "https://schema.org",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case37" data-status="Warning" data-group="Structure"><summary>37 · @type = "Prodcut" — Warning</summary><p>Warning: @type Prodcut is not in this checker's rule list, so only syntax was checked. Verify it on schema.org</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Prodcut",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case38" data-status="No flag" data-group="Structure"><summary>38 · brand = {"@type":"Brand"} — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  },
+  "brand": {
+    "@type": "Brand"
+  }
+}</pre></details><details id="case39" data-status="No flag" data-group="Structure"><summary>39 · aggregateRating = {"@type":"AggregateRating"} — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  },
+  "aggregateRating": {
+    "@type": "AggregateRating"
+  }
+}</pre></details><details id="case40" data-status="Error" data-group="Structure"><summary>40 · review = {"@type":"Review"} — Error</summary><p>Error: @type Review is missing "reviewRating" | Error: @type Review is missing "author"</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  },
+  "review": {
+    "@type": "Review"
+  }
+}</pre></details><details id="case41" data-status="Error" data-group="Syntax"><summary>41 · Trailing comma — Error</summary><p>Error: Invalid JSON: Expected double-quoted property name in JSON at position 377 (line 15 column 2)</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+,}</pre></details><details id="case42" data-status="Error" data-group="Syntax"><summary>42 · Missing final brace — Error</summary><p>Error: Invalid JSON: Expected ',' or '}' after property value in JSON at position 376 (line 15 column 1)</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+</pre></details><details id="case43" data-status="Error" data-group="Syntax"><summary>43 · Single quotes — Error</summary><p>Error: Invalid JSON: Expected property name or '}' in JSON at position 4 (line 2 column 3)</p><pre>{
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  'name': 'Harbor Mug',
+  'description': 'A blue ceramic mug, 350 ml.',
+  'image': 'https://example.com/mug.jpg',
+  'sku': 'HM-BLUE',
+  'offers': {
+    '@type': 'Offer',
+    'url': 'https://example.com/blue-mug',
+    'price': '29.00',
+    'priceCurrency': 'USD',
+    'availability': 'https://schema.org/InStock'
+  }
+}</pre></details><details id="case44" data-status="Error" data-group="Syntax"><summary>44 · Unquoted price key — Error</summary><p>Error: Invalid JSON: Expected double-quoted property name in JSON at position 277 (line 11 column 5)</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    price: "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case45" data-status="Error" data-group="Syntax"><summary>45 · Comment in JSON — Error</summary><p>Error: Invalid JSON: Unexpected token '/', "// sample
+"... is not valid JSON</p><pre>// sample
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case46" data-status="Error" data-group="Syntax"><summary>46 · Two objects without array — Error</summary><p>Error: Invalid JSON: Unexpected non-whitespace character after JSON at position 377 (line 15 column 2)</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case47" data-status="No flag" data-group="Syntax"><summary>47 · Duplicate price key — No flag</summary><p>Valid JSON-LD with the common properties present.</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00", "price": "49.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case48" data-status="Error" data-group="Syntax"><summary>48 · Missing comma — Error</summary><p>Error: Invalid JSON: Expected ',' or '}' after property value in JSON at position 40 (line 4 column 3)</p><pre>{
+  "@context": "https://schema.org"
+
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+  }
+}</pre></details><details id="case49" data-status="Error" data-group="Offer"><summary>49 · Price and currency nested only — Error</summary><p>Error: @type Offer is missing "price" | Error: @type Offer is missing "priceCurrency" | Warning: @type UnitPriceSpecification is not in this checker's rule list, so only syntax was checked. Verify it on schema.org</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "availability": "https://schema.org/InStock",
+    "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "29.00",
+      "priceCurrency": "USD"
+    }
+  }
+}</pre></details><details id="case50" data-status="Warning" data-group="Offer"><summary>50 · Two active prices, 29 vs 39 — Warning</summary><p>Warning: @type UnitPriceSpecification is not in this checker's rule list, so only syntax was checked. Verify it on schema.org</p><pre>{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Harbor Mug",
+  "description": "A blue ceramic mug, 350 ml.",
+  "image": "https://example.com/mug.jpg",
+  "sku": "HM-BLUE",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://example.com/blue-mug",
+    "price": "29.00",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock",
+    "priceSpecification": {
+      "@type": "UnitPriceSpecification",
+      "price": "39.00",
+      "priceCurrency": "USD"
+    }
+  }
+}</pre></details>
+<h2 id="faq">Questions store owners ask</h2><h3>Can I use Product schema without reviews?</h3><p>Yes. For a Google product snippet, name and a qualifying offer can satisfy the core property requirement without reviews. Google does warn, though, that the Rich Results Test may report a warning when you supply <code>offers</code> without <code>review</code> or <code>aggregateRating</code>. That warning is not a reason to invent ratings. Keep reviews out until customers have actually left them. Merchant listings have additional requirements.</p><h3>Can I leave the price out if customers have to request a quote?</h3><p>Do not invent a price. A genuine review or aggregate rating may support a product snippet alongside the product name. A merchant listing needs a positive active price. If the page sells a service, first check whether Product describes it accurately.</p><h3>Why does my product pass a validator but show the wrong price?</h3><p>A validator may read only the markup you submitted. Compare the exact variant, currency and current offer with the rendered page and any Merchant Center feed. Check when Google last crawled the URL before changing the code again.</p><h3>Does a valid result guarantee that Google will show the price?</h3><p>No. Passing a test establishes only what that test checked. Google decides whether to display a rich result for a particular search.</p>
+<p>For more examples across page types, see <a href="/blog/types-of-schema-markup.html">how to choose a schema type</a>. If two tools disagree, start with <a href="/blog/schema-markup-validator-vs-rich-results-test.html">what each validator checks</a>.</p>
+</article>
+<div class="related"><h4>Related guides and free tools</h4><a href="/schema-markup-validator.html">Schema markup validator</a><a href="/schema-generator.html">Schema markup generator</a><a href="/blog/types-of-schema-markup.html">15 types of schema markup</a><a href="/blog/schema-markup-validator-vs-rich-results-test.html">Validator vs Rich Results Test</a><a href="/blog/organization-schema-generator-small-business.html">Organization schema guide</a><a href="/what-is-schema-markup.html">What is schema markup?</a><a href="/free-seo-tools.html">All free SEO tools</a></div>
+<aside class="author"><b>About the author</b><p><a href="/about.html" rel="author">Muhammad Ilyas</a> is the founder of SEOGlint, a free website checker for SEO, technical issues and AI search readiness.</p></aside>
+<div class="ctaband"><h3>Check your <span class="hl">Product</span> markup before it ships</h3><p>Paste your JSON-LD and see the missing fields, the unrecognised types and the syntax errors in one pass.</p><a href="/schema-markup-validator.html" class="btn btn-y" style="color:#141414">Open the schema markup validator</a></div>
+<p class="meta" style="margin-top:26px">Local test of the repository version of <code>schema-markup-validator.html</code>, Git blob <code>10dafee89cae4f28205c5c73cb4a3a008ef19327</code>. Synthetic examples, one product, 51 runs including the control. No live search appearances were measured.</p>
+</main>
+<footer class="wrap" style="padding:32px 22px;text-align:center;font-size:13px;color:var(--ink-faint);border-top:1px solid var(--line);margin-top:48px"><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-bottom:12px"><a href="/" style="color:var(--ink-soft)">Home</a><a href="/free-seo-tools.html" style="color:var(--ink-soft)">Free SEO Tools</a><a href="/blog.html" style="color:var(--ink-soft)">Blog</a><a href="/about.html" style="color:var(--ink-soft)">About</a><a href="/contact.html" style="color:var(--ink-soft)">Contact</a><a href="/privacy.html" style="color:var(--ink-soft)">Privacy</a><a href="/terms.html" style="color:var(--ink-soft)">Terms</a></div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:12px;font-size:12px" aria-label="SEOGlint on social media and developer platforms"><a href="https://github.com/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">GitHub</a><a href="https://github.com/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">GitHub (official)</a><a href="https://x.com/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">X</a><a href="https://www.linkedin.com/company/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">LinkedIn</a><a href="https://www.facebook.com/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Facebook</a><a href="https://www.instagram.com/seoglintofficial/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Instagram</a><a href="https://www.pinterest.com/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Pinterest</a><a href="https://www.threads.net/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Threads</a><a href="https://bsky.app/profile/seoglintofficial.bsky.social" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Bluesky</a><a href="https://medium.com/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Medium</a><a href="https://substack.com/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Substack</a><a href="https://dev.to/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">DEV</a><a href="https://hackernoon.com/u/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">HackerNoon</a><a href="https://www.indiehackers.com/product/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Indie Hackers</a><a href="https://peerlist.io/seoglint66" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Peerlist</a><a href="https://www.quora.com/profile/Seo-Glint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Quora</a><a href="https://flipboard.com/@SeoGlint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Flipboard</a></div><p style="margin:0">&copy; 2026 SEOGlint &mdash; Free SEO, GEO &amp; AEO Audit Tool.</p></footer>
+<script>
+(function(){var r=document.documentElement,b=document.getElementById('theme');try{var s=localStorage.getItem('sl');if(s)r.setAttribute('data-theme',s)}catch(e){}if(b)b.onclick=function(){var n=(r.getAttribute('data-theme')||'light')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('sl',n)}catch(e){}}})();
+</script>
+<script>
+(()=>{
+const byId=id=>document.getElementById(id);
+const all=[...document.querySelectorAll('article details')];
+if(!all.length)return;
+const report=all.map((e,id)=>({id,group:e.dataset.group,
+ label:e.querySelector('summary').textContent.split(' \u00b7 ').slice(1).join(' \u00b7 ').split(' \u2014 ')[0],
+ status:e.dataset.status,result:e.querySelector('p').textContent,input:e.querySelector('pre').textContent}));
+const filter=byId('status');
+function show(){
+ let n=0;
+ all.forEach((el,i)=>{el.hidden=!!filter.value&&(i===0||el.dataset.status!==filter.value);if(i&&!el.hidden)n++});
+ byId('total').textContent=n+' of 50 variations'+(filter.value?'':' plus the control');
+}
+filter.onchange=show;show();byId('actions').hidden=false;
+function reveal(){
+ const e=byId(location.hash.slice(1));
+ if(e&&all.includes(e)){filter.value='';show();e.open=true;e.scrollIntoView()}
+}
+addEventListener('hashchange',reveal);reveal();
+byId('download').onclick=()=>{
+ const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download='SEOGlint-Product-Schema-Results.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+for(const pre of document.querySelectorAll('article pre')){
+ const b=document.createElement('button');b.type='button';b.className='copybtn';
+ const label=pre.id==='snippet'?'Copy Product JSON-LD script':'Copy JSON text';
+ b.textContent=label;b.setAttribute('aria-live','polite');
+ b.onclick=async()=>{
+  try{await navigator.clipboard.writeText(pre.textContent);b.textContent='Copied'}
+  catch{const sel=getSelection(),r=document.createRange();r.selectNodeContents(pre);
+   sel.removeAllRanges();sel.addRange(r);b.textContent='Text selected \u2014 use your device\u2019s Copy command.'}
+  setTimeout(()=>b.textContent=label,3500)
+ };
+ pre.before(b)
+}
+})();
+</script>
+</body>
+</html>
