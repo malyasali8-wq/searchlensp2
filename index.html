@@ -141,6 +141,8 @@ nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 60% at 20% 40%,color-mix(in srgb,var(--blue) 12%,transparent),transparent),radial-gradient(ellipse 60% 50% at 80% 30%,color-mix(in srgb,var(--yellow) 8%,transparent),transparent);pointer-events:none;z-index:0}
 .hero>*{position:relative;z-index:1}
 .hero-grid{max-width:680px}
+@media(min-width:1000px){.hero{padding:34px 0 26px}.hero-grid{max-width:1180px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,560px);gap:44px;align-items:start}.hero-grid h1{font-size:clamp(30px,3.3vw,44px)}.hero-grid .lede{font-size:16.5px;margin-bottom:22px}.hero-grid .trust-row{margin-top:18px}.hero-scan{position:sticky;top:90px}.hero-scan .scanlabel{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 10px}}
+.hero-scan{margin-top:30px}.hero-scan .scanlabel{font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-faint);margin:0 0 10px}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--yellow-soft);color:var(--yellow-deep);font-weight:700;font-size:13px;padding:7px 14px;border-radius:99px;margin-bottom:20px;border:1px solid color-mix(in srgb,var(--yellow) 25%,transparent);animation:fadeInScale .6s ease both}
 .eyebrow b{width:7px;height:7px;border-radius:50%;background:var(--yellow-deep);animation:pulse 1.8s ease-in-out infinite}
 @keyframes pulse{0%,100%{opacity:.4;transform:scale(.8)}50%{opacity:1;transform:scale(1.2)}}
@@ -289,13 +291,12 @@ footer a:hover { color: var(--blue-deep); }
 </div></nav>
 
 
-<header class="hero"><div class="wrap hero-grid">
+<header class="hero" id="tool"><div class="wrap hero-grid">
   <div class="rv">
     <div class="eyebrow"><b></b>SEO · GEO · AEO · AIO · SXO in one scan</div>
-    <h1>Free <span class="hl">SEO checker</span> for SEO, GEO, AEO, SXO — Audit Any Page in Seconds</h1>
+    <h1>Free <span class="hl">SEO checker</span>: audit any page for Google and AI search</h1>
     <p class="lede">Is your page ready for Google &amp; AI search? Paste a URL or HTML and SEOGlint scans classic SEO, technical health, and AI-search readiness (GEO · AEO · AIO · SXO) — with a 0–100 score and ready-to-paste fixes.</p>
     <div class="cta-row">
-      <a href="#tool" class="btn btn-y">Scan my page — free</a>
       <a href="#how" class="btn btn-ghost">See how it works</a>
     </div>
     <div class="trust-row rv">
@@ -305,13 +306,9 @@ footer a:hover { color: var(--blue-deep); }
       <div class="trust-badge"><span>🆓</span> 100% free</div>
     </div>
   </div>
-</div></header>
-
-<main>
-<section class="blk" id="tool"><div class="wrap">
-  <h2 class="kh rv">Free SEO, GEO, AEO, SXO Audit Scanner</h2>
-  <p class="ksub rv">No sign-up required. Run free SEO audits on any live website URL or paste HTML code directly.</p>
-  <div class="tool-card rv">
+  <div class="hero-scan rv">
+    <p class="scanlabel">Free SEO, GEO, AEO, SXO audit scanner</p>
+<div class="tool-card rv">
     <div class="tool-head"><div class="dot3"><i></i><i></i><i></i></div><span>SEOGlint Scanner</span></div>
     <div class="pad">
       <div class="tabs" role="tablist">
@@ -340,9 +337,10 @@ footer a:hover { color: var(--blue-deep); }
       <div id="results"></div>
     </div>
   </div>
-</div></section>
+  </div>
+</div></header>
 
-
+<main>
 <section class="blk" id="how"><div class="wrap">
   <h2 class="kh rv">How the SEO Audit Works — 3 Easy Steps</h2>
   <p class="ksub rv">Three simple steps to audit your web page.</p>
