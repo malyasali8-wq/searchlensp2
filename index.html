@@ -90,30 +90,6 @@ a{color:var(--blue-deep);text-decoration:none}
 @keyframes countUp{from{opacity:0;transform:translate3d(0,10px,0)}to{opacity:1;transform:translate3d(0,0,0)}}
 
 /* AdSense Container — hidden until AdSense is activated */
-.ad-slot {
-  display: none; /* uncomment ad slots after AdSense approval */
-  width: 100%;
-  max-width: 970px;
-  margin: 20px auto;
-  padding: 12px;
-  background: var(--surface);
-  border: 1px dashed var(--line);
-  border-radius: 12px;
-  text-align: center;
-  min-height: 90px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-.ad-label {
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--ink-faint);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 6px;
-}
 
 /* nav */
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
@@ -277,7 +253,7 @@ footer a:hover { color: var(--blue-deep); }
 
 /* PDF PRINT STYLES */
 @media print {
-  nav, .hero, .ad-slot, .toolbar, .feats, .steps, .ctaband, footer, .tabs, .adv, .row, .copy, .fixpack, .tool-head { display: none !important; }
+  nav, .hero, .toolbar, .feats, .steps, .ctaband, footer, .tabs, .adv, .row, .copy, .fixpack, .tool-head { display: none !important; }
   #results { display: block !important; margin: 0 !important; padding: 0 !important; }
   body { background: #fff !important; color: #000 !important; }
   .card { break-inside: avoid; border: 1px solid #ccc !important; }
@@ -309,13 +285,6 @@ footer a:hover { color: var(--blue-deep); }
   </div>
 </div></nav>
 
-<!-- TOP ADSENSE BANNER PLACEHOLDER -->
-<div class="wrap rv">
-  <div class="ad-slot">
-    <div class="ad-label">Advertisement Space</div>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="1234567890" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  </div>
-</div>
 
 <header class="hero"><div class="wrap hero-grid">
   <div class="rv">
@@ -370,13 +339,6 @@ footer a:hover { color: var(--blue-deep); }
   </div>
 </div></section>
 
-<!-- MID CONTENT ADSENSE BANNER PLACEHOLDER -->
-<div class="wrap rv">
-  <div class="ad-slot">
-    <div class="ad-label">Advertisement Space</div>
-    <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0987654321" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  </div>
-</div>
 
 <section class="blk" id="checks"><div class="wrap">
   <h2 class="kh rv">What Our Free SEO Audit Tool Checks</h2>

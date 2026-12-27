@@ -19,9 +19,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<!-- Google AdSense — paste your publisher ID and uncomment to activate:
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script>
--->
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Robots.txt for AI Crawlers — Allow or Block GPTBot, ClaudeBot &amp; More (2026) | SEOGlint","description":"A complete guide to controlling AI crawlers in robots.txt: what GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended and CCBot are, and how to allow or block each one.","mainEntityOfPage":"https://www.seoglint.com/robots-txt-for-ai-crawlers.html","datePublished":"2026-10-07","dateModified":"2026-11-02","author":{"@type":"Person","name":"Muhammad Ilyas","url":"https://www.seoglint.com/about.html","sameAs":["https://www.linkedin.com/in/muhammad-ilyas-35a093320/"]},"publisher":{"@type":"Organization","name":"SEOGlint","url":"https://www.seoglint.com/","sameAs":["https://github.com/seoglint","https://github.com/seoglintofficial","https://x.com/seoglint","https://www.linkedin.com/company/seoglint/","https://www.facebook.com/seoglint/","https://www.instagram.com/seoglintofficial/","https://www.pinterest.com/seoglint/","https://www.threads.net/@seoglintofficial","https://bsky.app/profile/seoglintofficial.bsky.social","https://medium.com/@seoglintofficial","https://substack.com/@seoglintofficial","https://dev.to/seoglintofficial","https://hackernoon.com/u/seoglintofficial","https://www.indiehackers.com/product/seoglint","https://peerlist.io/seoglint66","https://www.quora.com/profile/Seo-Glint","https://flipboard.com/@SeoGlint"],"description":"Free SEO, GEO, AEO, AIO and SXO audit tools for webmasters and developers.","logo":{"@type":"ImageObject","url":"https://www.seoglint.com/favicon-512x512.png"}},"image":"https://www.seoglint.com/seoglint-og.png"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I block GPTBot?","acceptedAnswer":{"@type":"Answer","text":"Add this to robots.txt at your site root: 'User-agent: GPTBot' on one line and 'Disallow: /' on the next. Repeat for other AI user-agents you want to block, such as ClaudeBot or PerplexityBot."}},{"@type":"Question","name":"Should I allow or block AI crawlers?","acceptedAnswer":{"@type":"Answer","text":"Most sites allow them, because being crawled is what lets ChatGPT, Perplexity and Google AI Overviews cite you — a growing traffic source. Block them only if you specifically don't want your content used by AI."}},{"@type":"Question","name":"What is Google-Extended?","acceptedAnswer":{"@type":"Answer","text":"Google-Extended is a robots.txt token that controls whether Google can use your content for its AI products (Gemini, AI Overviews). Blocking it does not affect your normal Google Search ranking, so it's the way to opt out of Google's AI while staying in Search."}},{"@type":"Question","name":"Does Disallow remove my page from Google?","acceptedAnswer":{"@type":"Answer","text":"No. Disallow stops crawling but the URL can still be indexed if linked from elsewhere. To deindex a page, allow crawling and add a noindex meta tag instead."}},{"@type":"Question","name":"How do I block GPTBot in robots.txt?","acceptedAnswer":{"@type":"Answer","text":"Add User-agent: GPTBot followed by Disallow: / on the next line to the robots.txt file at the root of your site."}},{"@type":"Question","name":"Does blocking ChatGPT and other AI crawlers hurt my SEO?","acceptedAnswer":{"@type":"Answer","text":"Blocking AI crawlers does not change how Googlebot ranks your pages, but those AI tools will not be able to read and cite your content. Google-Extended does not affect Google Search."}}]}]}</script>
 <style>
 :root{--bg:#E9F4FF;--surface:#fff;--surface-2:#D9ECFF;--ink:#0D1117;--ink-soft:#465A73;--ink-faint:#7C8DA6;--line:#CBE3FB;--blue:#5AB8F5;--blue-deep:#1287DE;--blue-soft:#E4F3FF;--yellow:#FFCB2D;--yellow-deep:#F2B705;--yellow-soft:#FFF3C9;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--r:18px;--shadow:0 12px 40px -12px rgba(18,135,222,.28);box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0)}
@@ -61,8 +58,6 @@ td{color:var(--ink-soft)}
 .faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:10px}
 .faq summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15.5px}
 .faq p{padding:0 0 12px;color:var(--ink-soft)}
-.adbox{display:none;margin:26px 0;padding:10px;background:var(--surface);border:1px dashed var(--line);border-radius:12px;text-align:center;min-height:100px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.adbox span{color:var(--ink-faint);font-size:11px;letter-spacing:.08em;text-transform:uppercase}
 .ctaband{background:var(--ink);color:#fff;border-radius:var(--r);padding:34px;text-align:center;margin:40px 0}
 .ctaband h3{font-size:clamp(21px,3.4vw,28px);font-weight:800;margin:0 0 8px}.ctaband h3 .hl{color:var(--yellow)}
 .ctaband p{color:#aebfd4;margin:0 0 20px}
@@ -157,10 +152,6 @@ footer a{color:var(--ink-soft)}
 </div>
 </article>
 
-<div class="adbox">
-  <ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="ca-pub-XXXXXXXXXXXXXXXX" data-ad-slot="0000000000" data-ad-format="auto" data-full-width-responsive="true"></ins>
-  <span>Advertisement</span>
-</div>
 
 <div class="related">
   <h4>Free tools mentioned in this guide</h4>
