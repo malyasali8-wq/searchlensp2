@@ -209,6 +209,9 @@ footer a{color:var(--ink-soft)}
       <details><summary>How do I create a robots.txt file for WordPress?</summary><p>Start with the default rules in this generator, add Disallow: /wp-admin/ together with Allow: /wp-admin/admin-ajax.php, add your sitemap URL, then upload the file to the root of your site as robots.txt.</p></details>
       <details><summary>How do I test a robots.txt file?</summary><p>Paste your robots.txt into the tester, enter a user-agent such as Googlebot or GPTBot and a path, and the tool shows whether that path is allowed or blocked using the longest-match rule.</p></details>
     <details><summary>How do I use the robots.txt checker?</summary><p>Build or paste your rules, enter a URL path and choose a crawler. The checker tells you whether that path is allowed or blocked and which rule decided it.</p></details>
+<details><summary>How do I block AI crawlers like GPTBot?</summary><p>Add a block for the specific user-agent, for example 'User-agent: GPTBot' followed by 'Disallow: /'. This generator lets you toggle common AI crawlers such as GPTBot, ClaudeBot, PerplexityBot and Google-Extended on or off.</p></details>
+<details><summary>Where do I put robots.txt?</summary><p>At the root of your domain so it is reachable at https://yourdomain.com/robots.txt. It must be at the root; a robots.txt in a subfolder is ignored.</p></details>
+<details><summary>Does robots.txt remove a page from Google?</summary><p>No. Disallow stops crawling, but a blocked URL can still appear in results if it is linked elsewhere. To remove a page from the index, allow crawling and use a noindex meta tag instead.</p></details>
 </div>
   </article>
 

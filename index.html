@@ -91,6 +91,9 @@ a{color:var(--blue-deep);text-decoration:none}
 
 /* AdSense Container — hidden until AdSense is activated */
 
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15.5px}
+.faq p{padding:0 0 12px}
 /* nav */
 nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
@@ -465,6 +468,16 @@ footer a:hover { color: var(--blue-deep); }
   <div class="policy-card">
     <h3>Privacy Policy &amp; Terms</h3>
     <p>SEOGlint respects your privacy. We do not store, log, or sell any website source code or URLs entered into our scanner. All client-side audits are processed dynamically in real time. We use standard third-party services like Google AdSense to display non-intrusive advertisements which may use cookies to serve personalized ads.</p>
+  </div>
+</div></section>
+
+<section class="blk"><div class="wrap rv">
+  <h2 class="kh">Frequently asked questions</h2>
+  <div class="faq">
+<details><summary>How does the SEOGlint SEO audit tool work?</summary><p>Enter a live website URL or paste your HTML source code into the scanner. SEOGlint instantly analyzes on-page SEO, technical schema markup, AI-search readiness (GEO, AEO, AIO) and search experience (SXO) — then returns a 0-100 score with per-check evidence and ready-to-paste fixes.</p></details>
+<details><summary>Is SEOGlint really free?</summary><p>Yes, SEOGlint is 100% free. No sign-up, no credit card, no limits. The audit runs in your browser for HTML scans, and uses a lightweight serverless backend for live URL scanning.</p></details>
+<details><summary>What does SEOGlint check for AI search optimization?</summary><p>SEOGlint checks AI-crawler access (GPTBot, PerplexityBot, ClaudeBot, Google-Extended), llms.txt validation, answer-first content structure, question-style headings, FAQ schema, extractable HTML content, and freshness signals — everything needed for GEO, AEO and AIO.</p></details>
+<details><summary>What is the difference between SEO, GEO and AEO?</summary><p>SEO optimizes for traditional search engine rankings. AEO (Answer Engine Optimization) targets featured snippets and voice answers. GEO (Generative Engine Optimization) optimizes for AI engines like ChatGPT, Perplexity and Google AI Overviews. SEOGlint audits all three in one scan.</p></details>
   </div>
 </div></section>
 
