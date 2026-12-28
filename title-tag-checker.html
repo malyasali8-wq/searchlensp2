@@ -151,7 +151,7 @@ footer a{color:var(--ink-soft)}
 .ex th,.ex td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}.ex th{background:var(--surface-2);font-size:13px}.ex tr:last-child td{border-bottom:0}
 .ex td.bad{color:var(--fail)}.ex td.good{color:var(--pass)}
 @media(max-width:560px){.stats3{grid-template-columns:1fr 1fr 1fr}.s3 b{font-size:20px}}
-[hidden]{display:none!important}.hero{padding:30px 0 10px}.lede{max-width:600px}.card{margin-top:16px}.tab{flex:1;padding:10px 8px;border-radius:12px}.draft{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}.draft strong{font-size:15px}.widthnote{font-weight:700;color:var(--ink-soft);font-size:13px;margin:12px 0 3px}.resultline{font:20px/1.35 Arial,sans-serif;color:#1a0dab;background:white;border-radius:9px;padding:9px 12px}.resultline mark{background:#ffed92;color:#132870}.card,.card *,.ex{min-width:0;overflow-wrap:anywhere}#diff{font-weight:bold;display:block;margin:12px 0}.hint,.muted{color:var(--ink-soft)}.check.info{border-left-color:var(--blue)}.ctaband{background:#112b49}.tab:focus-visible,button:focus-visible{outline:3px solid var(--blue-deep);outline-offset:3px}.card input,.card textarea{font-size:16px}.card textarea{min-height:74px;font-family:var(--sans);line-height:1.45}.card .btn{white-space:normal}.card .row button{flex:1 1 155px}
+[hidden]{display:none!important}.dupstat{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}.dupstat div{flex:1 1 120px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px 12px}.dupstat b{display:block;font-size:22px;line-height:1.2;color:var(--ink)}.dupstat span{font-size:12.5px;color:var(--ink-soft)}.dupg{background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:10px}.dupg h4{margin:0 0 2px;font-size:15.5px;overflow-wrap:anywhere}.dupg p{margin:0 0 8px;font-size:13px;color:var(--ink-soft)}.dupg ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--ink-soft)}.dupg li{margin:3px 0;overflow-wrap:anywhere}.hero{padding:30px 0 10px}.lede{max-width:600px}.card{margin-top:16px}.tab{flex:1;padding:10px 5px;border-radius:12px;font-size:13.5px;hyphens:none}.draft{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}.draft strong{font-size:15px}.widthnote{font-weight:700;color:var(--ink-soft);font-size:13px;margin:12px 0 3px}.resultline{font:20px/1.35 Arial,sans-serif;color:#1a0dab;background:white;border-radius:9px;padding:9px 12px}.resultline mark{background:#ffed92;color:#132870}.card,.card *,.ex{min-width:0;overflow-wrap:anywhere}#diff{font-weight:bold;display:block;margin:12px 0}.hint,.muted{color:var(--ink-soft)}.check.info{border-left-color:var(--blue)}.ctaband{background:#112b49}.tab:focus-visible,button:focus-visible{outline:3px solid var(--blue-deep);outline-offset:3px}.card input,.card textarea{font-size:16px}.card textarea{min-height:74px;font-family:var(--sans);line-height:1.45}.card .btn{white-space:normal}.card .row button{flex:1 1 155px}
 @media(max-width:560px){.wrap{padding:0 15px}.card{padding:15px}.hero{padding:18px 0 4px}.lede{font-size:16px}.tabs{gap:5px}.tab{font-size:13px;line-height:1.35}.s3{padding:8px}.stats3{gap:5px}.ex th,.ex td{font-size:13px;padding:8px}.nav .btn{padding:7px;font-size:12px}.brand{font-size:18px}.nav{gap:5px}.draft{padding:10px}.ctaband{padding:25px 14px}}
 </style>
 <header class="hero"><div class="wrap">
@@ -164,6 +164,14 @@ footer a{color:var(--ink-soft)}
     <button class="tab" role="tab" id="tab-url" aria-selected="true" aria-controls="p-url" type="button">Check a URL</button>
     <button class="tab" role="tab" id="tab-txt" aria-selected="false" aria-controls="p-txt" type="button">Paste a title</button>
     <button class="tab" role="tab" id="tab-pair" aria-selected="false" aria-controls="p-pair" type="button">Compare two titles</button>
+    <button class="tab" role="tab" id="tab-dup" aria-selected="false" aria-controls="p-dup" type="button">Duplicates</button>
+  </div>
+  <div id="p-dup" class="panel" role="tabpanel" aria-labelledby="tab-dup" hidden>
+  <label for="dup">Paste two columns: URL, then title, separated by a tab</label>
+  <textarea id="dup" rows="8" spellcheck="false" autocomplete="off" placeholder="https://example.com/road&#9;Running Shoes&#10;https://example.com/trail&#9;Running shoes"></textarea>
+  <p class="hint">Up to 500 rows per batch. A header row is skipped. Matching ignores letter case and repeated spaces. Keep related pages in one batch, because separate batches are not compared with each other. Nothing leaves this browser.</p>
+  <div class="row"><button class="btn btn-y" type="button" id="dupGo" style="flex:1;min-width:180px;justify-content:center">Find duplicate titles</button><button class="btn btn-ghost" type="button" id="dupSample">Try the 12-row example</button><button class="btn btn-ghost" type="button" id="dupClear">Clear</button></div>
+  <div id="dupRes" aria-live="polite"></div>
   </div>
   <div id="p-pair" class="panel" role="tabpanel" aria-labelledby="tab-pair" hidden>
   <label for="first">Draft A</label><textarea rows="2" id="first" maxlength="300" autocomplete="off" placeholder="Original title"></textarea>
@@ -228,7 +236,7 @@ footer a{color:var(--ink-soft)}
 <p>If your page rarely appears near the top, investigate whether the page actually meets the search need before running another headline test. Our <a href="/blog/google-impressions-no-clicks.html">impressions without clicks study</a> shows how to separate a visibility problem from a headline problem.</p>
 <h2 class="faqh">Frequently asked questions</h2>
 <div class="faq">
-<details><summary>What does an SEO title checker do?</summary><p>It measures the length and estimated width of a page title. This checker also flags missing or multiple title elements in the fetched HTML, repeated words and generic wording. You can paste a draft without publishing it.</p></details>
+<details><summary>What does an SEO title checker do?</summary><p>It measures the length and estimated width of a page title. This checker also flags missing or multiple title elements in the fetched HTML, repeated words and generic wording. You can paste a draft without publishing it. The Duplicates tab takes a whole crawl export and groups the URLs that share a title; <a href="/blog/seo-title-examples.html">the title examples guide</a> walks through one worked export.</p></details>
 <details><summary>How long should a title tag be?</summary><p>Use 50 to 60 characters as a starting point if you need one. Google has no fixed character limit for the title element. Put the detail that distinguishes the page where readers can see it.</p></details>
 <details><summary>How can I check a title without a URL?</summary><p>Select Paste a title for a single draft. Select Compare two titles and enter a phrase to see whether it stays visible in two sample widths. Both modes work in your browser.</p></details>
 <details><summary>Does a title need to match the H1 exactly?</summary><p>No. The title can include a brand and the H1 can describe the task in more detail. They can also be identical if both describe the page accurately.</p></details>
@@ -300,13 +308,14 @@ function example(){
  $('#second').value='Cabin Windows | Size Chart and Fitting Guide by Pine Co.';
  $('#keep').value='Cabin Windows';lab();
 }
+const TABS=['url','txt','pair','dup'];
 let generation=0;
 function setMode(m){
  mode=m;generation++;$('#go').disabled=false;
- for(const k of ['url','txt','pair']){$('#tab-'+k).setAttribute('aria-selected',String(k===m));$('#p-'+k).hidden=k!==m}
- $('#standard').hidden=m==='pair';$('#res').replaceChildren();if(m==='pair')lab();
+ for(const k of TABS){$('#tab-'+k).setAttribute('aria-selected',String(k===m));$('#p-'+k).hidden=k!==m}
+ $('#standard').hidden=(m==='pair'||m==='dup');$('#res').replaceChildren();if(m==='pair')lab();
 }
-for(const k of ['url','txt','pair'])$('#tab-'+k).onclick=()=>{setMode(k);if(k==='txt'&&tidy($('#t').value))runTxt()};
+for(const k of TABS)$('#tab-'+k).onclick=()=>{setMode(k);if(k==='txt'&&tidy($('#t').value))runTxt()};
 for(const id of ['first','second','keep'])$('#'+id).addEventListener('input',lab);
 for(const id of ['first','second','keep'])$('#'+id).addEventListener('change',()=>{
  if(tidy($('#first').value)&&tidy($('#second').value))completed('comparison');
@@ -314,15 +323,17 @@ for(const id of ['first','second','keep'])$('#'+id).addEventListener('change',()
 $('#example').onclick=example;
 $('#replay').onclick=()=>{example();$('#tab-pair').focus();$('#tab-pair').scrollIntoView({block:'center'})};
 $('#clearPair').onclick=()=>{for(const id of ['first','second','keep'])$('#'+id).value='';lab();$('#first').focus()};
-for(const k of ['url','txt','pair'])$('#tab-'+k).addEventListener('keydown',ev=>{
- const names=['url','txt','pair'],i=names.indexOf(k);
- const pos={ArrowRight:(i+1)%3,ArrowLeft:(i+2)%3,Home:0,End:2}[ev.key];
+for(const k of TABS)$('#tab-'+k).addEventListener('keydown',ev=>{
+ const names=TABS,i=names.indexOf(k),n=names.length;
+ const pos={ArrowRight:(i+1)%n,ArrowLeft:(i+n-1)%n,Home:0,End:n-1}[ev.key];
  if(pos===undefined)return;
  ev.preventDefault();const tab=$('#tab-'+names[pos]);tab.click();tab.focus();
 });
 function openComparison(){
  if(location.hash==='#compare'){
  setMode('pair');$('#tab-pair').scrollIntoView({block:'center'});
+ }else if(location.hash==='#duplicates'){
+ setMode('dup');$('#tab-dup').scrollIntoView({block:'center'});
  }
 }
 window.addEventListener('hashchange',openComparison);
@@ -420,6 +431,79 @@ $('#u').addEventListener('keydown',e=>{if(e.key==='Enter')runUrl()});
 $('#t').addEventListener('input',()=>{if($('#t').value.trim())runTxt();else $('#res').innerHTML=''});
 $('#k').addEventListener('input',()=>{if(mode==='txt'&&$('#t').value.trim())runTxt()});
 $('#u').oninput=()=>{generation++;$('#go').disabled=false;$('#res').replaceChildren()};
+
+/* ---- bulk duplicate title finder ---- */
+const DUPSAMPLE=[["URL","Title"],
+["https://example.com/road","Running Shoes"],["https://example.com/trail","Running   shoes"],
+["https://example.com/road","Running Shoes"],["https://example.com/bags","Travel Bags"],
+["https://example.com/bags?utm_source=mail","Travel Bags"],["https://example.com/socks","Socks"],
+["https://example.com/socks?page=2","Socks"],["https://example.com/hats","Hats"],
+["https://example.com/gloves",""],["https://example.com/coats","Winter Coats"],
+["https://example.com/coats","Coats"],["https://example.com/kids","Kids\u2019 Shoes"]]
+.map(r=>r.join("\t")).join("\n");
+
+function dupParse(raw){
+ const lines=raw.split(/\r?\n/).filter(l=>l.trim()!=='');
+ if(lines.length&&/^\s*url\s*$/i.test((lines[0].split('\t')[0]||''))) lines.shift();
+ const over=Math.max(0,lines.length-500);
+ const rows=lines.slice(0,500).map(l=>{const c=l.split('\t');
+   return {url:(c[0]||'').trim(),title:(c[1]===undefined?'':c[1]).trim(),cols:c.length}});
+ return {rows,over,noTab:rows.filter(r=>r.cols<2).length};
+}
+function dupRun(){
+ const box=$('#dupRes'),raw=$('#dup').value;
+ if(!raw.trim()){box.innerHTML='<p class="muted">Paste your export first, or load the example.</p>';return}
+ const {rows,over,noTab}=dupParse(raw);
+ const urls=new Map();           /* url -> {titles:Map(norm->raw)} */
+ for(const r of rows){
+  if(!r.url)continue;
+  if(!urls.has(r.url))urls.set(r.url,new Map());
+  urls.get(r.url).set(tidy(r.title).toLowerCase(),r.title);
+ }
+ const groups=new Map();         /* normalised title -> {urls:Set, raw:string as first written} */
+ const blanks=[],conflict=[];
+ for(const [u,ts] of urls){
+  const real=[...ts.keys()].filter(t=>t!=='');
+  if(ts.has(''))blanks.push(u);
+  if(real.length>1)conflict.push({url:u,titles:real.map(t=>ts.get(t))});
+  for(const t of real){ if(!groups.has(t))groups.set(t,{urls:new Set(),raw:tidy(ts.get(t))}); groups.get(t).urls.add(u) }
+ }
+ const dup=[...groups.values()].filter(g=>g.urls.size>1)
+   .sort((a,b)=>b.urls.size-a.urls.size);
+ const affected=new Set(); dup.forEach(g=>g.urls.forEach(u=>affected.add(u)));
+ const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const path=u=>{try{const p=new URL(u,'https://x.invalid');return p.origin+p.pathname}catch(e){return u.split('?')[0]}};
+
+ let h='<div class="dupstat">'
+  +'<div><b>'+urls.size+'</b><span>distinct URLs</span></div>'
+  +'<div><b>'+dup.length+'</b><span>duplicate groups</span></div>'
+  +'<div><b>'+affected.size+'</b><span>affected URLs</span></div>'
+  +'<div><b>'+blanks.length+'</b><span>blank titles</span></div>'
+  +'<div><b>'+conflict.length+'</b><span>conflicting URLs</span></div></div>';
+ h+='<p class="muted">Read '+rows.length+' row'+(rows.length===1?'':'s')+'.'
+   +(over?' Ignored '+over+' row'+(over===1?'':'s')+' past the 500-row limit.':'')
+   +(noTab?' '+noTab+' row'+(noTab===1?' has':'s have')+' no tab, so the title was read as blank.':'')+'</p>';
+
+ if(!dup.length){h+='<div class="check info"><div>No two URLs share a title in this batch. Near-duplicates that differ only by a separator are not matched here \u2014 read the group list in the guide for that second pass.</div></div>'}
+ dup.forEach((g,i)=>{
+  const list=[...g.urls],same=list.every(u=>path(u)===path(list[0]));
+  h+='<div class="dupg"><h4>'+(i+1)+'. '+esc(g.raw)+'</h4>'
+   +'<p>'+g.urls.size+' URLs share this title. '
+   +(same?'Every address has the same path, so the difference is in the query string. Check which URL is canonical before rewriting anything.'
+         :'These are different pages with the same label. Name the difference a visitor would care about.')
+   +'</p><ul>'+list.map(u=>'<li>'+esc(u)+'</li>').join('')+'</ul></div>';
+ });
+ if(conflict.length){h+='<div class="check"><div><strong>Conflicting titles for one URL.</strong> The export lists more than one title for the same address. Recrawl these before trusting either value.<ul>'
+   +conflict.map(c=>'<li>'+esc(c.url)+' \u2014 '+c.titles.map(x=>'\u201c'+esc(x)+'\u201d').join(' and ')+'</li>').join('')+'</ul></div></div>'}
+ if(blanks.length){h+='<div class="check"><div><strong>Blank titles.</strong> These rows have no title in the second column. Check the page source before assuming the title element is missing.<ul>'
+   +blanks.map(u=>'<li>'+esc(u)+'</li>').join('')+'</ul></div></div>'}
+ box.innerHTML=h;
+ if(typeof completed==='function')completed('duplicates');
+}
+$('#dupGo').onclick=dupRun;
+$('#dupSample').onclick=()=>{$('#dup').value=DUPSAMPLE;dupRun()};
+$('#dupClear').onclick=()=>{$('#dup').value='';$('#dupRes').replaceChildren();$('#dup').focus()};
+
 $('#sample').onclick=()=>{setMode('txt');$('#t').value='Free Title Tag Checker: Length and Preview | SEOGlint';$('#k').value='title tag checker';runTxt()};
 </script>
 </body>
