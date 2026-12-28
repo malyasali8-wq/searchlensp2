@@ -104,6 +104,7 @@ nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color
 .logo::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2.5px;background:var(--yellow);transform-origin:left;transform:translateY(-50%);border-radius:2px;animation:sweep 3s linear infinite}
 @keyframes sweep{to{transform:translateY(-50%) rotate(360deg)}}
 .nav-links{display:flex;align-items:center;gap:22px}
+.nav-more{display:none}
 .nav-links a{color:var(--ink-soft);font-weight:600;font-size:14px;transition:color .2s ease;position:relative}
 .nav-links a::after{content:"";position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--blue);border-radius:2px;transition:width .3s ease}
 .nav-links a:hover{color:var(--ink)}
@@ -128,6 +129,17 @@ nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:40;background:color
 .hamburger.open span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px)}
 @media(max-width:768px){
 .hamburger{display:block}
+/* backdrop-filter on nav makes it the containing block for its own fixed menu,
+   which trapped the panel inside the 64px bar. Keep the bar flat on mobile. */
+nav{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+.nav-more{display:flex;flex-direction:column;width:100%;margin-top:6px;padding-top:10px;border-top:1px solid var(--line)}
+.nav-more a{font-size:16px}
+.nav-links .tgl{align-self:flex-start;margin-top:10px;min-width:44px;min-height:44px}
+/* the bar rule targets every <nav>, so the breadcrumb was sticky at the same z-index
+   and painted over the open menu. Also make every row full width so they align. */
+nav.crumbs{position:static;z-index:auto}
+.nav-links{align-items:stretch}
+.nav-links .btn{align-self:stretch}
 .nav-links{display:none;position:fixed;top:64px;left:0;right:0;bottom:0;background:var(--bg);flex-direction:column;padding:32px 24px;gap:8px;z-index:50;overflow-y:auto}
 .nav-links.open{display:flex}
 .nav-links a{font-size:18px;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -285,6 +297,13 @@ footer a:hover { color: var(--blue-deep); }
     <a href="#tools">Free tools</a>
     <a href="#guides">Guides</a>
     <a href="/blog.html">Blog</a>
+    <div class="nav-more">
+      <a href="/free-seo-tools.html">Free SEO tools</a>
+      <a href="/about.html">About</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy.html">Privacy</a>
+      <a href="/terms.html">Terms</a>
+    </div>
     <button class="tgl" id="theme" title="Theme">◐</button>
     <a href="#tool" class="btn btn-y">Scan my page</a>
   </div>
