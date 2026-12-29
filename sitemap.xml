@@ -29,9 +29,16 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.seoglint.com/blog/mobile-vs-desktop-rankings.html</loc>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/mobile-vs-desktop-rankings.webp</image:loc></image:image>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.seoglint.com/blog/seo-title-examples.html</loc>
     <image:image><image:loc>https://www.seoglint.com/blog/img/seo-title-examples.webp</image:loc></image:image>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -66,7 +73,7 @@
   <url>
     <loc>https://www.seoglint.com/blog/google-impressions-no-clicks.html</loc>
     <image:image><image:loc>https://www.seoglint.com/blog/img/google-impressions-no-clicks.webp</image:loc></image:image>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
