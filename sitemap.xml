@@ -29,6 +29,19 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://www.seoglint.com/filter-url-checker.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://www.seoglint.com/blog/faceted-navigation-seo.html</loc>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/faceted-navigation-seo.webp</image:loc></image:image>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.seoglint.com/blog/mobile-vs-desktop-rankings.html</loc>
     <image:image><image:loc>https://www.seoglint.com/blog/img/mobile-vs-desktop-rankings.webp</image:loc></image:image>
     <lastmod>2026-12-29</lastmod>

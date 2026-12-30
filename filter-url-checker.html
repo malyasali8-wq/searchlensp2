@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Filter URL Checker for Shopify and WooCommerce | SEOGlint</title>
+<meta name="description" content="Free filter URL checker: group Shopify and WooCommerce filter URLs and check live canonical tags, robots.txt, noindex and redirects. Export the results to CSV.">
+<link rel="canonical" href="https://www.seoglint.com/filter-url-checker.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5AB8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F15" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Filter URL Checker for Shopify and WooCommerce">
+<meta property="og:description" content="Free filter URL checker: group Shopify and WooCommerce filter URLs and check live canonical tags, robots.txt, noindex and redirects. Export the results to CSV.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.seoglint.com/filter-url-checker.html">
+<meta property="og:image" content="https://www.seoglint.com/seoglint-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Filter URL Checker for Shopify and WooCommerce">
+<meta name="twitter:description" content="Free filter URL checker: group Shopify and WooCommerce filter URLs and check live canonical tags, robots.txt, noindex and redirects. Export the results to CSV.">
+<meta name="twitter:image" content="https://www.seoglint.com/seoglint-og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9F4FF;--surface:#fff;--surface-2:#D9ECFF;--ink:#0D1117;--ink-soft:#465A73;--ink-faint:#7C8DA6;--line:#CBE3FB;
+  --blue:#5AB8F5;--blue-deep:#1287DE;--blue-soft:#E4F3FF;--yellow:#FFCB2D;--yellow-deep:#F2B705;--yellow-soft:#FFF3C9;
+  --pass:#1E9E63;--pass-bg:#E3F6EC;--warn:#E6A50A;--warn-bg:#FFF4D6;--fail:#E64A34;--fail-bg:#FCE6E1;
+  --sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--r:18px;--r-sm:11px;
+  --shadow:0 12px 40px -12px rgba(18,135,222,.28);box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);
+}
+:root[data-theme="dark"]{--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--pass:#3ECB84;--pass-bg:#10281d;--warn:#FFC21A;--warn-bg:#2a2410;--fail:#FF7059;--fail-bg:#2c1712;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--pass:#3ECB84;--pass-bg:#10281d;--warn:#FFC21A;--warn-bg:#2a2410;--fail:#FF7059;--fail-bg:#2c1712;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+a{color:var(--blue-deep);text-decoration:none}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--ink);position:relative;flex:none}
+.logo::before{content:"";position:absolute;inset:0;border-radius:50%;margin:8px;border:2.3px solid var(--blue)}
+.logo::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2.3px;background:var(--yellow);transform-origin:left;transform:translateY(-50%) rotate(-35deg);border-radius:2px}
+.btn{font-family:var(--sans);font-weight:700;font-size:14.5px;border-radius:12px;padding:11px 18px;cursor:pointer;border:2px solid transparent;transition:transform .12s,box-shadow .2s,filter .2s;display:inline-flex;align-items:center;gap:8px}
+.btn:active{transform:translateY(1px)}
+.btn-y{background:var(--yellow);color:#141414;box-shadow:0 5px 0 var(--yellow-deep)}
+.btn-y:hover{filter:brightness(1.03);transform:translateY(-1px);box-shadow:0 7px 0 var(--yellow-deep)}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}.btn-ghost:hover{background:var(--surface-2)}
+.tgl{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-soft);width:38px;height:36px;border-radius:10px;cursor:pointer;font-size:15px}
+.hero{padding:52px 0 20px;text-align:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--yellow-soft);color:var(--yellow-deep);font-weight:700;font-size:13px;padding:6px 13px;border-radius:99px;margin-bottom:16px}
+h1{font-size:clamp(30px,5.5vw,46px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:0 0 14px}
+h1 .hl{background:var(--yellow);color:#141414;padding:0 .1em;border-radius:6px}
+.lede{color:var(--ink-soft);font-size:18px;max-width:62ch;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:24px;margin:28px 0}
+label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+input,textarea,select{width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:11px;padding:12px;font-family:var(--sans);font-size:15px;margin-bottom:14px}
+textarea{min-height:120px;resize:vertical;font-family:var(--mono);font-size:13px}
+select{cursor:pointer}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue-deep)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.rowitem{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:12px;position:relative}
+.rowitem .rm{position:absolute;top:8px;right:8px;background:none;border:none;color:var(--ink-faint);font-size:18px;cursor:pointer;line-height:1}
+.rowitem .rm:hover{color:var(--fail)}
+.sub{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--blue-deep);margin:14px 0 12px;padding-top:10px;border-top:1px dashed var(--line)}
+.out{margin-top:26px}.out h3{font-size:17px;font-weight:800;margin:0 0 10px}
+pre{background:var(--ink);color:#e6edf3;border-radius:12px;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.55;margin:0;white-space:pre-wrap;word-break:break-word}
+.snip{position:relative}
+.copy{position:absolute;top:10px;right:10px;background:#ffffff22;border:1px solid #ffffff33;color:#fff;border-radius:8px;font-size:12px;font-weight:700;padding:5px 11px;cursor:pointer}
+.copy:hover{background:#ffffff33}
+.bots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.bots{grid-template-columns:1fr}}
+.bot{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px 13px}
+.bot b{font-size:14px}.bot small{display:block;color:var(--ink-faint);font-size:11.5px;font-weight:500}
+.pill{font-weight:800;font-size:12px;padding:5px 11px;border-radius:99px;flex:none}
+.pill.allow{background:var(--pass-bg);color:var(--pass)}.pill.block{background:var(--fail-bg);color:var(--fail)}
+.verdict{border-radius:12px;padding:16px 18px;font-weight:700;margin:0 0 16px;font-size:16px}
+.verdict.allow{background:var(--pass-bg);color:var(--pass)}.verdict.block{background:var(--fail-bg);color:var(--fail)}.verdict.warn{background:var(--warn-bg);color:var(--warn)}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:10px}
+.check.pass{border-left-color:var(--pass)}.check.warn{border-left-color:var(--warn)}.check.fail{border-left-color:var(--fail)}
+.check .ic{font-size:18px;flex:none}
+.check b{font-size:14.5px}.check p{margin:3px 0 0;color:var(--ink-soft);font-size:13.5px}
+.social{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.social .img{aspect-ratio:1200/630;background:linear-gradient(135deg,var(--blue-soft),var(--surface-2));display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:13px;background-size:cover;background-position:center}
+.social .meta{padding:12px 14px}
+.social .meta .host{color:var(--ink-faint);font-size:12px;text-transform:uppercase;margin:0 0 4px}
+.social .meta .st{font-weight:700;font-size:15px;margin:0 0 4px;line-height:1.3}
+.social .meta .sd{color:var(--ink-soft);font-size:13px;margin:0;line-height:1.4}
+article{margin:44px 0}
+article h2{font-size:clamp(22px,3.5vw,30px);font-weight:800;letter-spacing:-.02em;margin:34px 0 12px}
+article h3{font-size:19px;font-weight:800;margin:26px 0 8px}
+article p{color:var(--ink-soft);margin:0 0 14px}
+article ul{color:var(--ink-soft);padding-left:20px}article li{margin:6px 0}
+article code{background:var(--surface-2);padding:2px 6px;border-radius:5px;font-family:var(--mono);font-size:13px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15.5px}
+.faq p{padding:0 0 12px;color:var(--ink-soft)}
+.ctaband{background:var(--ink);color:#fff;border-radius:var(--r);padding:36px;text-align:center;margin:40px 0}
+.ctaband h3{font-size:clamp(22px,3.5vw,30px);font-weight:800;margin:0 0 8px}.ctaband h3 .hl{color:var(--yellow)}
+.ctaband p{color:#aebfd4;margin:0 0 20px}
+footer{padding:32px 0;color:var(--ink-faint);font-size:13.5px;text-align:center;border-top:1px solid var(--line)}
+footer a{color:var(--ink-soft)}
+.muted{color:var(--ink-faint);font-size:13.5px}
+.crumbs{font-size:13px;color:var(--ink-soft);padding:14px 0 0}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.crumbs li+li::before{content:'›';margin-right:6px;color:var(--ink-faint)}.crumbs a{color:var(--blue-deep);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.logo{background:url(/logo-mark.png) center/cover no-repeat!important}.logo::before,.logo::after{display:none!important}</style>
+<style>
+.fcheck label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.fcheck textarea{width:100%;padding:12px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:15px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;resize:vertical}
+.fcheck .hint{font-size:13.5px;color:var(--ink-soft);margin:10px 0 0}
+.fcheck #actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fcheck #state{font-size:14px;color:var(--ink-soft);margin-top:10px;min-height:1.2em}
+.fcheck article{padding:14px;border-radius:12px;border:1px solid var(--line);margin:14px 0;background:var(--blue-soft)}
+.fcheck article p{margin:6px 0;display:grid;grid-template-columns:30% 1fr;gap:8px;overflow-wrap:anywhere;font-size:14.5px}
+.fcheck article p:last-child{font-weight:700}
+.fcheck article strong{color:var(--ink-soft);font-size:12.5px;letter-spacing:.04em;text-transform:uppercase}
+.fcheck output{display:block;white-space:pre-wrap;margin-top:12px;font:14px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink-soft)}
+.fcheck input[type=file]{font:inherit;font-size:14px;max-width:100%}
+.fcheck details{border-top:1px solid var(--line);padding:14px 0;margin:0}
+.fcheck summary{cursor:pointer;font-weight:650}
+@media(max-width:580px){.fcheck article p{display:block}.fcheck article strong{display:block;margin-bottom:2px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Filter URL Checker for Shopify and WooCommerce", "url": "https://www.seoglint.com/filter-url-checker.html", "description": "Free filter URL checker: group Shopify and WooCommerce filter URLs and check live canonical tags, robots.txt, noindex and redirects. Export the results to CSV.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "SEOGlint", "url": "https://www.seoglint.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.seoglint.com/"}, {"@type": "ListItem", "position": 2, "name": "Free SEO Tools", "item": "https://www.seoglint.com/free-seo-tools.html"}, {"@type": "ListItem", "position": 3, "name": "Filter URL Checker", "item": "https://www.seoglint.com/filter-url-checker.html"}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"SEOGlint","url":"https://www.seoglint.com/","logo":"https://www.seoglint.com/seoglint-og.png","email":"hello@seoglint.com","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"hello@seoglint.com"},"sameAs":["https://github.com/seoglint","https://github.com/seoglintofficial","https://x.com/seoglint","https://www.linkedin.com/company/seoglint/","https://www.facebook.com/seoglint/","https://www.instagram.com/seoglintofficial/","https://www.pinterest.com/seoglint/","https://www.threads.net/@seoglintofficial","https://bsky.app/profile/seoglintofficial.bsky.social","https://medium.com/@seoglintofficial","https://substack.com/@seoglintofficial","https://dev.to/seoglintofficial","https://hackernoon.com/u/seoglintofficial","https://www.indiehackers.com/product/seoglint","https://peerlist.io/seoglint66","https://www.quora.com/profile/Seo-Glint","https://flipboard.com/@SeoGlint"],"description":"Free SEO, GEO, AEO, AIO and SXO audit tools for webmasters and developers."},{"@type":"WebSite","name":"SEOGlint","url":"https://www.seoglint.com/"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5149192401268270"
+     crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5149192401268270">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WY46K3N8J3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WY46K3N8J3');
+</script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="809MygusmVxxAMGEOR6kvw" async></script>
+</head>
+<body>
+<nav><div class="wrap nav">
+  <a class="brand" href="/"><span class="logo"></span>SEOGlint</a>
+  <div style="display:flex;gap:10px;align-items:center"><button class="tgl" id="theme" title="Theme">◐</button><a href="/" class="btn btn-ghost">Audit a page</a></div>
+</div></nav>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/free-seo-tools.html">Free SEO Tools</a></li><li aria-current="page">Filter URL Checker</li></ol></nav></div>
+<main class="wrap"><div class="fcheck">
+
+<small>FREE TOOL &nbsp; / &nbsp; ECOMMERCE SEO</small><h1>Filter URL Checker</h1>
+<p>Group Shopify and WooCommerce URLs, spot different canonical targets and see where Googlebot may be blocked. Compare the products yourself to confirm equivalence.</p>
+<section><label for="urls">ONE PUBLIC URL PER LINE</label>
+<textarea id="urls" rows="5" placeholder="https://yourstore.com/shop/?filter_color=black" spellcheck="false"></textarea>
+<div id="actions"><button id="live">Check live URLs</button><button class="secondary" id="group">Group locally</button><button class="secondary" id="sample">Try examples</button><button class="secondary" id="clear">Clear</button></div>
+<p style="font-size:14px">Live checks send up to 5 full URLs to SEOGlint for fetching. Use public, read-only pages only. Omit private links, tokens and cart actions. Local grouping accepts up to 200 URLs or paths and stays in your browser.</p>
+<div id="state" role="status"></div></section>
+<div id="results"></div><button id="csv" hidden>Download CSV</button>
+<h2>Is the page actually indexed?</h2>
+<p>Open <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a>, select your verified property and inspect the exact URL. Compare the indexed report with the live check above. A page can allow indexing and still be absent from Google.</p>
+<details><summary>Read a Google URL Inspection API result</summary>
+<p>Choose the <a href="https://developers.google.com/webmaster-tools/v1/urlInspection.index/inspect">inspection response</a> for one URL. This local snapshot is separate from the live results. Confirm the original inspected URL yourself. Never upload a credentials file.</p>
+<label for="inspection">INSPECTION JSON</label> <input id="inspection" type="file" accept=".json,application/json"><output id="record"></output></details>
+<h2>Read your results</h2>
+<p><strong>Canonical.</strong> Compare the final URL with the preferred URL declared in HTML or a Link header. A parent category can be appropriate for duplicate sort orders. Check the product sets before consolidating distinct filters.</p>
+<p><strong>Googlebot estimate.</strong> The checker compares the final path and query with common Googlebot or wildcard rules in robots.txt. It reports the most specific matching rule it finds. Encoding, unusual syntax and crawler-specific responses can change the result.</p>
+<p><strong>Indexing directives.</strong> Look for noindex or none in robots and Googlebot meta tags and X-Robots-Tag headers. A crawl restriction can prevent Google from seeing these signals.</p>
+<p>Live checks use the server response without rendering JavaScript. Only the final destination is analyzed. Very large pages, IPv6-only sites, timeouts and bot protection can prevent reliable results. A pattern match cannot establish search demand.</p>
+<a class="cta" href="/blog/faceted-navigation-seo.html">Read the faceted navigation SEO guide →</a>
+<footer>Related tools · <a href="/canonical-tag-checker.html">Canonical Tag Checker</a> · <a href="/robots-txt-generator.html">Robots.txt Generator</a> · <a href="/privacy.html">Privacy</a></footer>
+
+</div></main>
+<footer class="wrap" style="padding:32px 22px;text-align:center;font-size:13px;color:var(--ink-faint);border-top:1px solid var(--line);margin-top:48px"><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-bottom:12px"><a href="/" style="color:var(--ink-soft)">Home</a><a href="/free-seo-tools.html" style="color:var(--ink-soft)">Free SEO Tools</a><a href="/free-seo-tools.html" style="color:var(--ink-soft)">Free SEO Tools</a><a href="/blog.html" style="color:var(--ink-soft)">Blog</a><a href="/about.html" style="color:var(--ink-soft)">About</a><a href="/contact.html" style="color:var(--ink-soft)">Contact</a><a href="/privacy.html" style="color:var(--ink-soft)">Privacy</a><a href="/terms.html" style="color:var(--ink-soft)">Terms</a></div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:12px;font-size:12px"><a href="/meta-tag-generator.html" style="color:var(--ink-faint)">Meta Tags</a><a href="/schema-generator.html" style="color:var(--ink-faint)">Schema</a><a href="/robots-txt-generator.html" style="color:var(--ink-faint)">Robots.txt</a><a href="/sitemap-generator.html" style="color:var(--ink-faint)">Sitemap</a><a href="/llms-txt-generator.html" style="color:var(--ink-faint)">llms.txt</a><a href="/ai-visibility-checker.html" style="color:var(--ink-faint)">AI Visibility</a><a href="/open-graph-preview.html" style="color:var(--ink-faint)">OG Preview</a><a href="/core-web-vitals-checker.html" style="color:var(--ink-faint)">Core Web Vitals</a><a href="/faq-schema-generator.html" style="color:var(--ink-faint)">FAQ Schema</a><a href="/schema-markup-validator.html" style="color:var(--ink-faint)">Schema Validator</a><a href="/generative-engine-optimization.html" style="color:var(--ink-faint)">GEO Guide</a></div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:12px;font-size:12px" aria-label="SEOGlint on social media and developer platforms"><a href="https://github.com/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">GitHub</a><a href="https://github.com/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">GitHub (official)</a><a href="https://x.com/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">X</a><a href="https://www.linkedin.com/company/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">LinkedIn</a><a href="https://www.facebook.com/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Facebook</a><a href="https://www.instagram.com/seoglintofficial/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Instagram</a><a href="https://www.pinterest.com/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Pinterest</a><a href="https://www.threads.net/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Threads</a><a href="https://bsky.app/profile/seoglintofficial.bsky.social" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Bluesky</a><a href="https://medium.com/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Medium</a><a href="https://substack.com/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Substack</a><a href="https://dev.to/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">DEV</a><a href="https://hackernoon.com/u/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">HackerNoon</a><a href="https://www.indiehackers.com/product/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Indie Hackers</a><a href="https://peerlist.io/seoglint66" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Peerlist</a><a href="https://www.quora.com/profile/Seo-Glint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Quora</a><a href="https://flipboard.com/@SeoGlint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Flipboard</a></div><p style="margin:0">&copy; 2026 SEOGlint &mdash; Free SEO, GEO &amp; AEO Audit Tool.</p></footer>
+<script>(function(){var r=document.documentElement,b=document.getElementById('theme');try{var s=localStorage.getItem('sl');if(s)r.setAttribute('data-theme',s)}catch(e){}if(b)b.onclick=function(){var n=(r.getAttribute('data-theme')||'light')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('sl',n)}catch(e){}}})();</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),box=$('urls');
+function classify(u){
+ const types=new Set();
+ if(/\/page\/\d+\/?$/.test(u.pathname))types.add('Pagination');
+ for(const key of u.searchParams.keys())types.add(/^filter\.[pv]\./.test(key)?'Shopify filter':/^(filter_|query_type_|min_price$|max_price$)/.test(key)?'WooCommerce filter':/^(sort_by|orderby)$/.test(key)?'Sorting':/^(page|paged|product-page)$/.test(key)?'Pagination':key==='add-to-cart'?'Cart action':'Other parameter');
+ return [...types].join(' + ')||'Path only';
+}
+function robots(d){
+ if([404,410].includes(d.robotsStatus))return 'No file ('+d.robotsStatus+')';
+ if(d.robotsStatus!==200||d.robots==null)return 'Unknown · '+(d.robotsStatus||'unreachable');
+ const groups=[];let agents=[],rules=[];
+ for(const line of d.robots.split(/\r?\n|\r/)){
+   const m=line.split('#')[0].trim().match(/^(user-agent|allow|disallow)\s*:\s*(.*)$/i);
+   if(!m)continue;
+   const type=m[1].toLowerCase(),value=m[2].trim();
+   if(type==='user-agent'){
+     if(rules.length){agents=[];rules=[]}
+     if(!agents.length)groups.push({agents,rules});
+     agents.push(value.toLowerCase().split('/')[0]);
+   }else rules.push({type,value});
+ }
+ const agent=groups.some(g=>g.agents.includes('googlebot'))?'googlebot':'*';
+ const u=new URL(d.url);
+ // The URL object percent-encodes the path, but robots.txt files are often
+ // written with the characters as typed. Compare both sides decoded.
+ const soft=t=>{try{return decodeURIComponent(t)}catch{return t}};
+ const path=soft(u.pathname+u.search);
+ let best=null;
+ for(const g of groups.filter(g=>g.agents.includes(agent)))for(const rule of g.rules){
+   const v=rule.value;
+   if(!v||!v.startsWith('/'))continue;
+   const pattern=soft(v);
+   const exact=pattern.endsWith('$'),parts=(exact?pattern.slice(0,-1):pattern).split('*');
+   let pos=0,ok=true;
+   for(let i=0;i<parts.length;i++){
+     const part=parts[i],at=exact&&i===parts.length-1?path.length-part.length:path.indexOf(part,pos);
+     if(at<pos||(!i&&at!==0)||!path.startsWith(part,at)){ok=false;break}
+     pos=at+part.length;
+   }
+   if(ok&&(!best||v.length>best.value.length||v.length===best.value.length&&rule.type==='allow'))best=rule;
+ }
+ return best?(best.type==='allow'?'Allowed':'Blocked')+' · '+best.value:'Allowed · no matching restriction';
+}
+function inspect(d){
+ const access=robots(d),can=[],directives=[];
+ let scope='all';
+ for(let token of d.xrobots.toLowerCase().split(',')){
+   const m=token.trim().match(/^([\w-]+):\s*(.*)$/);
+   if(m&&!['max-snippet','max-image-preview','max-video-preview','unavailable_after'].includes(m[1])){scope=m[1];token=m[2]}
+   if(['all','*','googlebot'].includes(scope))directives.push(token.trim());
+ }
+ let base=d.url;
+ function add(href,b){
+   try{if(!href.trim())throw Error();const u=new URL(href,b);if(!/^https?:$/.test(u.protocol))throw Error();u.hash='';can.push(u.href)}catch{can.push('Invalid canonical')}
+ }
+ for(const m of d.link.matchAll(/<([^>]+)>([^<]*)/g)){
+   // rel can carry several space-separated types in any order, so read the
+   // whole list rather than looking for canonical in first position.
+   const rel=/;\s*rel\s*=\s*(?:"([^"]*)"|'([^']*)'|([^;,\s]+))/i.exec(m[2]);
+   const types=((rel&&(rel[1]??rel[2]??rel[3]))||'').toLowerCase().trim().split(/\s+/);
+   if(types.includes('canonical'))add(m[1],d.url);
+ }
+ if(d.html){
+   const doc=document.createElement('template');doc.innerHTML=d.html.split(/<\/head\s*>|<body\b/i)[0];
+   const root=doc.content,b=root.querySelector('base[href]');
+   if(b)try{base=new URL(b.getAttribute('href'),base).href}catch{}
+   for(const node of root.querySelectorAll('link[rel]'))if(node.rel.toLowerCase().split(/\s+/).includes('canonical'))add(node.getAttribute('href')||'',base);
+   for(const meta of root.querySelectorAll('meta[name]'))if(/^(robots|googlebot)$/i.test(meta.name))directives.push(...meta.content.toLowerCase().split(/[,\s]+/));
+ }
+ const no=directives.some(x=>x==='noindex'||x==='none');
+ // One page may declare the same canonical in a header and in the HTML. That
+ // is agreement, not a conflict, so only distinct targets count as multiple.
+ const urls=[...new Set(can)];
+ const canonical=urls.length>1?'Multiple · '+urls.join(' | '):urls.length?urls[0]===d.url?'Self · '+d.url:urls[0]:d.html?'Missing':'Unknown';
+ const advice=d.status!==200?'Check HTTP response':access.startsWith('Blocked')?'Crawl blocked. Google may miss directives.':no?'Noindex detected':!d.html||access.startsWith('Unknown')?'Incomplete check':urls.length>1?'Review multiple canonicals':urls.length&&urls[0]!==d.url?'Review canonical target':'No obvious index block';
+ return ['HTTP '+d.status+(d.hops?' after '+d.hops+' redirect(s)':'')+' · '+d.url,canonical,access,no?'noindex / none':d.html?'No noindex detected':'Unknown',advice];
+}
+const labels=['Input','Pattern','Response','Canonical','Googlebot estimate','Robots directives','Next check'];
+let rows=[];
+function render(){
+ $('results').replaceChildren();
+ rows.forEach((row,i)=>{
+  const card=document.createElement('article');
+  row.forEach((v,j)=>{const p=document.createElement('p'),b=document.createElement('strong');b.textContent=j?labels[j]:(i+1)+' · '+labels[j];p.append(b,document.createTextNode(v));card.append(p)});
+  $('results').append(card);
+ });
+ $('csv').hidden=!rows.length;
+}
+async function run(live){
+ const lines=box.value.trim().split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+ if(!lines.length||lines.length>(live?5:200)){ $('state').textContent='Enter 1 to '+(live?5:200)+' URLs.';return }
+ rows=[];for(const b of document.querySelectorAll('#actions button,textarea'))b.disabled=true;
+ try{
+ for(const s of lines){
+   $('state').textContent='Checking '+(rows.length+1)+' of '+lines.length;
+   try{
+     const relative=/^\/(?!\/)/.test(s);
+     if(!relative&&!/^https?:\/\//i.test(s))throw Error();
+     const u=new URL(s,'https://example.org');if(u.username||u.password)throw Error();
+     const row=[s,classify(u)];rows.push(row);
+     if(live){
+      if(relative||row[1].includes('Cart action'))row.push('Skipped · use an absolute, read-only URL');
+      else try{
+        const r=await fetch('/api/filter-audit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url:u.href}),signal:AbortSignal.timeout(15000)});
+        const data=await r.json();row.push(...(r.ok?inspect(data):[data.error||'Unavailable']));
+      }catch{row.push('Check failed · try again later')}
+     }
+   }catch{rows.push(['Invalid URL','Skipped'])}
+   render();
+ }
+ $('state').textContent=rows.length+' rows · '+(live?'Live signals only. Confirm indexing in Search Console.':'Local grouping only. No URLs submitted.');
+ }finally{for(const b of document.querySelectorAll('#actions button,textarea'))b.disabled=false}
+}
+$('live').onclick=()=>run(true);$('group').onclick=()=>run(false);
+function reset(){rows=[];render();$('state').textContent=''}
+box.oninput=reset;
+$('sample').onclick=()=>{box.value=['/collections/shoes?filter.v.option.color=Black','/shop/?orderby=price&filter_color=black','/shop/page/2/','/shop/?add-to-cart=13'].join('\n');run(false)};
+$('clear').onclick=()=>{box.value='';reset();box.focus()};
+$('csv').onclick=()=>{
+ const csv=[labels,...rows].map(row=>labels.map((_,i)=>{let v=row[i]||'';if(/^[\s=+@-]/.test(v))v="'"+v;return '"'+v.replaceAll('"','""')+'"'}).join(',')).join('\r\n');
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv'}));a.download='filter-audit.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+$('inspection').onchange=async e=>{
+ try{
+ const file=e.target.files[0];if(!file||file.size>2000000)throw Error();
+ const json=JSON.parse(await file.text()),data=(json.inspectionResult||json).indexStatusResult;
+ if(!data?.verdict)throw Error();
+ $('record').textContent=['Imported Search Console snapshot',data.verdict,data.coverageState,data.lastCrawlTime,'Google canonical: '+(data.googleCanonical||'unreported')].filter(Boolean).join(' · ');
+ }catch{$('record').textContent='Choose a URL Inspection API response in JSON format, up to 2 MB.'}
+};
+})();
+</script>
+</body></html>

@@ -3,6 +3,9 @@
   "functions": {
     "api/scan.js": {
       "maxDuration": 10
+    },
+    "api/filter-audit.js": {
+      "maxDuration": 10
     }
   }
 }
