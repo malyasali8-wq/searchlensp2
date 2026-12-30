@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://www.seoglint.com/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://www.seoglint.com/blog.html</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -304,7 +304,7 @@
   <!-- Add a <url> block here for each new tool/guide page you build -->
   <url>
     <loc>https://www.seoglint.com/free-seo-tools.html</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -385,4 +385,6 @@
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url><loc>https://www.seoglint.com/filter-url-checker.html</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://www.seoglint.com/blog/faceted-navigation-seo.html</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>
