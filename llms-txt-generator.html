@@ -63,7 +63,7 @@ input:focus,textarea:focus{outline:none;border-color:var(--blue-deep)}
 @media(max-width:560px){.grid2{grid-template-columns:1fr}}
 .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
 .out{margin-top:26px}
-.out h3{font-size:17px;font-weight:800;margin:0 0 10px}
+.out h2{font-size:17px;font-weight:800;margin:0 0 10px}
 pre{background:var(--ink);color:#e6edf3;border-radius:12px;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.55;margin:0;white-space:pre-wrap;word-break:break-word}
 .snip{position:relative}
 .copy{position:absolute;top:10px;right:10px;background:#ffffff22;border:1px solid #ffffff33;color:#fff;border-radius:8px;font-size:12px;font-weight:700;padding:5px 11px;cursor:pointer}
@@ -135,7 +135,7 @@ footer a{color:var(--ink-soft)}
     </div>
 
     <div class="out" id="out" hidden>
-      <h3>Your llms.txt</h3>
+      <h2>Your llms.txt</h2>
       <div class="snip"><button class="copy" id="copy">Copy</button><pre id="output"></pre></div>
       <div class="row" style="margin-top:12px">
         <button class="btn btn-ghost" id="download">Download llms.txt</button>

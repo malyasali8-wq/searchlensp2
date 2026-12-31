@@ -63,7 +63,7 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue-dee
 .rowitem .rm{position:absolute;top:8px;right:8px;background:none;border:none;color:var(--ink-faint);font-size:18px;cursor:pointer;line-height:1}
 .rowitem .rm:hover{color:var(--fail)}
 .sub{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--blue-deep);margin:14px 0 12px;padding-top:10px;border-top:1px dashed var(--line)}
-.out{margin-top:26px}.out h3{font-size:17px;font-weight:800;margin:0 0 10px}
+.out{margin-top:26px}.out h2{font-size:17px;font-weight:800;margin:0 0 10px}
 pre{background:var(--ink);color:#e6edf3;border-radius:12px;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.55;margin:0;white-space:pre-wrap;word-break:break-word}
 .snip{position:relative}
 .copy{position:absolute;top:10px;right:10px;background:#ffffff22;border:1px solid #ffffff33;color:#fff;border-radius:8px;font-size:12px;font-weight:700;padding:5px 11px;cursor:pointer}
@@ -139,7 +139,7 @@ footer a{color:var(--ink-soft)}
   <button class="btn btn-ghost" id="add" type="button">+ Add question</button>
   <div class="row" style="margin-top:16px"><button class="btn btn-y" id="gen" type="button" style="flex:1;min-width:180px;justify-content:center">Generate FAQ schema</button></div>
   <div class="out" id="out" hidden>
-    <h3>Your FAQPage JSON-LD</h3>
+    <h2>Your FAQPage JSON-LD</h2>
     <div class="snip"><button class="copy" id="copy">Copy</button><pre id="output"></pre></div>
     <div class="row" style="margin-top:12px"><button class="btn btn-ghost" id="download">Download .html snippet</button><a class="btn btn-ghost" href="https://search.google.com/test/rich-results" target="_blank" rel="noopener">Test in Google Rich Results ↗</a></div>
     <p class="muted" style="margin-top:10px">Paste the whole &lt;script&gt; block into the &lt;head&gt; of the page that shows these FAQs.</p>
