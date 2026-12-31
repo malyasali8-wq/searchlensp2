@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>How to Fix Soft 404 Errors in Google Search Console</title>
+<meta name="description" content="See why a page can return 200 OK and still look missing. Compare 15 local tests, inspect rendered content and decide when to keep, redirect or retire a URL.">
+<link rel="canonical" href="https://www.seoglint.com/blog/soft-404-errors.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5AB8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F15" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="SEOGlint">
+<meta property="og:title" content="How to Fix Soft 404 Errors in Google Search Console">
+<meta property="og:description" content="See why a page can return 200 OK and still look missing. Compare 15 local tests, inspect rendered content and decide when to keep, redirect or retire a URL.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://www.seoglint.com/blog/soft-404-errors.html">
+<meta property="og:image" content="https://www.seoglint.com/blog/img/soft-404-errors.webp">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Four URLs: a product that loads, two 200 responses that look missing and a correct 404">
+<meta property="article:published_time" content="2026-12-31">
+<meta property="article:modified_time" content="2026-12-31">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="How to Fix Soft 404 Errors in Google Search Console">
+<meta name="twitter:description" content="See why a page can return 200 OK and still look missing. Compare 15 local tests, inspect rendered content and decide when to keep, redirect or retire a URL.">
+<meta name="twitter:image" content="https://www.seoglint.com/blog/img/soft-404-errors.webp">
+<meta name="twitter:image:alt" content="Four URLs: a product that loads, two 200 responses that look missing and a correct 404">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "How to Fix Soft 404 Errors in Google Search Console", "description": "See why a page can return 200 OK and still look missing. Compare 15 local tests, inspect rendered content and decide when to keep, redirect or retire a URL.", "image": "https://www.seoglint.com/blog/img/soft-404-errors.webp", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "author": {"@type": "Person", "name": "Muhammad Ilyas", "url": "https://www.seoglint.com/about.html"}, "publisher": {"@type": "Organization", "name": "SEOGlint", "url": "https://www.seoglint.com/", "logo": {"@type": "ImageObject", "url": "https://www.seoglint.com/logo-mark.png"}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.seoglint.com/blog/soft-404-errors.html"}, "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.seoglint.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.seoglint.com/blog.html"}, {"@type": "ListItem", "position": 3, "name": "Soft 404 errors", "item": "https://www.seoglint.com/blog/soft-404-errors.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why does Google report a soft 404 when the page works for me?", "acceptedAnswer": {"@type": "Answer", "text": "The stored crawl may predate a fix, or Google may have received a different page. Compare the last crawl date, anonymous access and the live rendered content before changing a working URL."}}, {"@type": "Question", "name": "Is there a minimum word count to prevent a soft 404?", "acceptedAnswer": {"@type": "Answer", "text": "Google’s troubleshooting guidance gives no minimum word count. Look for missing main content, error messages and failed resources. Adding filler will not repair a broken product lookup."}}, {"@type": "Question", "name": "Should I redirect every missing URL to the homepage?", "acceptedAnswer": {"@type": "Answer", "text": "No. Redirect to a close replacement when one exists. Otherwise return 404 or 410 and offer useful navigation on the error page."}}, {"@type": "Question", "name": "What if the live test passes but the report still shows an error?", "acceptedAnswer": {"@type": "Answer", "text": "Compare the last crawl with the deployment time. Retest the affected template and start validation when appropriate. A successful live fetch cannot guarantee indexing."}}, {"@type": "Question", "name": "Can a checker confirm a Google soft 404?", "acceptedAnswer": {"@type": "Answer", "text": "Only Search Console can tell you how Google classified your URL. This checker flags mismatches in the evidence you supply. It cannot predict indexing."}}]}]}</script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5149192401268270"
+     crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5149192401268270">
+<meta name="author" content="Muhammad Ilyas">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+:root{--bg:#E9F4FF;--surface:#fff;--surface-2:#D9ECFF;--ink:#0D1117;--ink-soft:#465A73;--ink-faint:#7C8DA6;--line:#CBE3FB;--blue:#5AB8F5;--blue-deep:#1287DE;--blue-soft:#E4F3FF;--yellow:#FFCB2D;--yellow-deep:#F2B705;--yellow-soft:#FFF3C9;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--r:18px;--shadow:0 12px 40px -12px rgba(18,135,222,.28)}
+:root[data-theme="dark"]{--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.68;-webkit-font-smoothing:antialiased}
+.wrap{max-width:800px;margin:0 auto;padding:0 22px}
+a{color:var(--blue-deep);text-decoration:none}a:hover{text-decoration:underline}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px;max-width:1040px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--ink);position:relative;flex:none}
+.logo::before{content:"";position:absolute;inset:0;border-radius:50%;margin:8px;border:2.3px solid var(--blue)}
+.logo::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2.3px;background:var(--yellow);transform-origin:left;transform:translateY(-50%) rotate(-35deg);border-radius:2px}
+.btn{font-family:var(--sans);font-weight:700;font-size:14.5px;border-radius:12px;padding:11px 18px;cursor:pointer;border:2px solid transparent;display:inline-flex;align-items:center;gap:8px;transition:transform .12s,box-shadow .2s}
+.btn-y{background:var(--yellow);color:#141414;box-shadow:0 5px 0 var(--yellow-deep)}.btn-y:hover{transform:translateY(-1px);text-decoration:none}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}.btn-ghost:hover{background:var(--surface-2);text-decoration:none}
+.tgl{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-soft);width:38px;height:36px;border-radius:10px;cursor:pointer;font-size:15px}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--blue-soft);color:var(--blue-deep);font-weight:700;font-size:13px;padding:6px 13px;border-radius:99px;margin:40px 0 14px}
+h1{font-size:clamp(28px,5vw,42px);font-weight:800;line-height:1.1;letter-spacing:-.03em;margin:0 0 12px}
+.meta{color:var(--ink-faint);font-size:14px;margin:0 0 10px}
+.lede{color:var(--ink-soft);font-size:19px;margin:0 0 8px}
+article{margin:26px 0 10px}
+article h2{font-size:clamp(21px,3.4vw,27px);font-weight:800;letter-spacing:-.02em;margin:34px 0 10px}
+article h3{font-size:18px;font-weight:800;margin:24px 0 6px}
+article p{color:var(--ink-soft);margin:0 0 14px}
+article ul,article ol{color:var(--ink-soft);padding-left:22px;margin:0 0 14px}article li{margin:7px 0}
+article code{background:var(--surface-2);padding:2px 6px;border-radius:5px;font-family:var(--mono);font-size:13px}
+article strong{color:var(--ink)}
+.keypoint{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--yellow);border-radius:12px;padding:16px 18px;margin:0 0 20px}
+.keypoint p{margin:0}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15.5px}
+.faq p{padding:0 0 12px;color:var(--ink-soft)}
+.ctaband{background:var(--ink);color:#fff;border-radius:var(--r);padding:34px;text-align:center;margin:40px 0}
+.ctaband h3{font-size:clamp(21px,3.4vw,28px);font-weight:800;margin:0 0 8px}.ctaband h3 .hl{color:var(--yellow)}
+.ctaband p{color:#aebfd4;margin:0 0 20px}
+.related{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:30px 0}
+.related h3{margin:0 0 10px;font-size:15px}
+.related a{display:inline-block;margin:0 10px 8px 0;font-weight:600}
+footer{padding:32px 0;color:var(--ink-faint);font-size:13.5px;text-align:center;border-top:1px solid var(--line);margin-top:20px}
+footer a{color:var(--ink-soft)}
+.crumbs{font-size:13px;color:var(--ink-soft);padding:14px 0 0}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.crumbs li+li::before{content:'›';margin-right:6px;color:var(--ink-faint)}.crumbs a{color:var(--blue-deep);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.byline{font-size:14px;color:var(--ink-soft);margin:-4px 0 18px}.byline a{color:var(--blue-deep);text-decoration:none;font-weight:600}.byline a:hover{text-decoration:underline}
+.logo{background:url(/logo-mark.png) center/cover no-repeat!important}.logo::before,.logo::after{display:none!important}
+.toc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 18px;margin:0 0 22px}.toc summary{cursor:pointer;font-weight:800;padding:12px 0;font-size:15.5px}.toc ol{margin:0 0 10px;padding-left:20px;columns:1}.toc li{margin:5px 0;font-size:14.5px}@media(min-width:700px){.toc ol{columns:2;column-gap:28px}}
+.tw{overflow-x:auto;margin:0 0 16px;-webkit-overflow-scrolling:touch}article table{width:100%;border-collapse:collapse;font-size:14.5px;background:var(--surface);border:1px solid var(--line)}article th,article td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink-soft)}article th{background:var(--surface-2);color:var(--ink);font-size:13px}article td:first-child{color:var(--ink);font-weight:600}article tr:last-child td{border-bottom:0}
+.codewrap{margin:0 0 16px;border:1px solid #26303E;border-radius:12px;overflow:hidden;background:#0D1117}.codebar{display:flex;justify-content:space-between;align-items:center;padding:6px 10px 6px 14px;background:#151A23;color:#93A4BC;font:600 12px var(--mono)}.copybtn{font:700 12px var(--sans);background:#1D2531;color:#EAF2FB;border:1px solid #2c3a4d;border-radius:8px;padding:5px 12px;cursor:pointer}.copybtn:hover{background:#26303E}.codewrap pre{margin:0;padding:14px 16px;overflow-x:auto;color:#E6EDF3;font:13px/1.6 var(--mono)}.codewrap pre code{background:none;padding:0;color:inherit;font-size:13px}
+.shot,.diagram{margin:0 0 20px}.shot img{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block}.shot figcaption,.diagram figcaption,.herofig figcaption{font-size:13px;color:var(--ink-faint);margin-top:8px}.herofig{margin:0 0 20px}.herofig img{width:100%;height:auto;border-radius:var(--r);display:block}
+.diagram svg{width:100%;height:auto;display:block}.dg-box{fill:var(--surface);stroke:var(--line);stroke-width:2}.dg-top{font:800 20px var(--sans);fill:var(--ink)}.dg-sub{font:500 13px var(--sans);fill:var(--ink-soft)}.dg-c1{fill:#5AB8F5;fill-opacity:.35;stroke:#1287DE;stroke-width:2}.dg-c2{fill:#FFCB2D;fill-opacity:.38;stroke:#F2B705;stroke-width:2}.dg-c3{fill:#6CC4FF;fill-opacity:.25;stroke:#1287DE;stroke-width:2;stroke-dasharray:5 4}.dg-l{font:800 20px var(--sans);fill:var(--ink)}.dg-s{font:500 12px var(--sans);fill:var(--ink-soft)}
+.chkwrap{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;margin:0 0 20px}ul.chk{list-style:none;padding:0;margin:0}ul.chk li{margin:6px 0}ul.chk label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;color:var(--ink-soft)}ul.chk input{width:20px;height:20px;margin-top:3px;flex:none;accent-color:var(--blue-deep)}ul.chk input:checked+span{text-decoration:line-through;opacity:.65}.chkprog{font-weight:700;color:var(--ink);margin:0 0 10px!important}.chktools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.author{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px 20px;margin:0 0 20px}.author p{margin:6px 0 0;color:var(--ink-soft)}
+article h2.faqh{margin-top:34px}.faq details[open] summary{color:var(--blue-deep)}
+@media print{body.pc *{visibility:hidden}body.pc #checklist-wrap,body.pc #checklist-wrap *{visibility:visible}body.pc #checklist-wrap{position:absolute;left:0;top:0;width:100%;border:0}body.pc .chktools{display:none}}
+</style>
+<style>
+.s404 aside.answer{border-left:5px solid var(--blue-deep);background:var(--blue-soft);padding:18px 20px;border-radius:0 12px 12px 0;margin:22px 0}
+.s404 pre{background:#0C121C;color:#EAF2FB;padding:14px 16px;border-radius:11px;margin:16px 0;font:14.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+.s404 code{background:var(--blue-soft);color:var(--ink);font:.88em/1.6 var(--mono);padding:2px 5px;border-radius:5px;overflow-wrap:anywhere}
+.s404 .grid{overflow-x:auto;margin:22px 0}
+.s404 table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45;min-width:560px}
+.s404 td,.s404 th{padding:11px 9px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.s404 th{background:var(--blue-soft);font-weight:700}
+.s404 #checker{background:var(--blue-soft);border:1px solid var(--line);padding:clamp(16px,4vw,28px);border-radius:15px;margin:30px 0;scroll-margin-top:20px}
+.s404 #checker small{font-weight:800;letter-spacing:.07em;font-size:12px;color:var(--blue-deep)}
+.s404 #checker h2{margin-top:6px}
+.s404 #checker label{display:block;font-weight:700;font-size:15px}
+.s404 #checker input,.s404 #checker select,.s404 #checker textarea{display:block;width:100%;box-sizing:border-box;margin:6px 0 14px;padding:11px;border:1px solid var(--line);border-radius:9px;font:15px var(--sans);background:var(--surface);color:var(--ink)}
+.s404 #checker button{font:inherit;font-size:15px;font-weight:700;border:0;padding:11px 16px;margin:4px 6px 0 0;border-radius:9px;cursor:pointer;background:var(--blue-deep);color:#fff}
+.s404 #checker button[type=button],.s404 #checker button[type=reset]{background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+.s404 #checker output{display:block;margin-top:14px;padding:14px 16px;background:var(--surface);border-left:4px solid var(--blue-deep);border-radius:0 9px 9px 0;font-weight:600}
+.s404 .hint{font-size:14px;color:var(--ink-soft)}
+@media print{.s404 #checker{display:none}}
+</style>
+
+</head>
+<body>
+<nav><div class="wrap nav">
+  <a class="brand" href="/"><span class="logo"></span>SEOGlint</a>
+  <div style="display:flex;gap:10px;align-items:center">
+    <a href="/free-seo-tools.html" style="font-weight:600;font-size:14px;color:var(--ink-soft)">Free tools</a>
+    <a href="/blog.html" style="font-weight:600;font-size:14px;color:var(--ink-soft)">Blog</a><button class="tgl" id="theme" title="Theme">◐</button>
+    <a href="/" class="btn btn-ghost">Audit a page</a>
+  </div>
+</div></nav>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/blog.html">Blog</a></li><li aria-current="page">Soft 404 errors</li></ol></nav></div>
+<main class="wrap">
+<span class="eyebrow">Technical SEO</span>
+<h1>How to Fix Soft 404 Errors in Google Search Console</h1>
+<p class="byline">By <a href="/about.html" rel="author">Muhammad Ilyas</a>, Founder of SEOGlint</p>
+<p class="meta">Blog · Published <time datetime="2026-12-31">December 31, 2026</time> · 13 min read</p>
+<figure class="herofig"><img src="/blog/img/soft-404-errors.webp" srcset="/blog/img/soft-404-errors-800.webp 800w, /blog/img/soft-404-errors.webp 1200w" sizes="(max-width:820px) 100vw, 780px" width="1200" height="630" fetchpriority="high" decoding="async" alt="Four URLs: a product that loads, two 200 responses that look missing and a correct 404"></figure>
+<article><div class="s404">
+<details class="toc" open><summary>What this guide covers</summary><ol><li><a href="#meaning">What is a soft 404?</a></li><li><a href="#how-do-i-fix-a-soft-404-in-google-search-c">How do I fix a soft 404 in Google Search Console?</a></li><li><a href="#compare">Soft 404 vs 404 — what changes the fix?</a></li><li><a href="#tests">What we observed in 15 local tests</a></li><li><a href="#live">Why does Search Console show a soft 404 when products are visible?</a></li><li><a href="#platform">How do I fix a soft 404 in WordPress or a JavaScript app?</a></li><li><a href="#how-do-you-know-the-fix-worked">How do you know the fix worked?</a></li><li><a href="#faq">Frequently asked questions</a></li></ol></details>
+<p>Three product URLs in our local test returned <code>200 OK</code>. Each sent the same first message to the browser, “Loading…”. One displayed the mug’s name and capacity, one said the product was missing, and one never finished loading. Checking the status alone would give you the same answer for all three.</p>
+<h2 id="meaning">What is a soft 404?</h2><aside class="answer"> Google can classify a URL as a soft 404 when the server reports success but the page looks missing, empty or broken. First check whether the content should exist. If it should, inspect what actually renders. If it has moved, redirect to its replacement. If it is gone without a replacement, return 404 or 410.</aside><p><a class="btn btn-y" style="color:#141414" href="#checker">Check a page</a> &nbsp; <a href="#tests">See all 15 tests</a> · <a href="#live">Live test looks fine?</a></p>
+<p>Google excludes pages it classifies as soft 404s from search results. The business impact depends on which URL disappeared. Losing an obsolete filter with no products may be harmless. Losing your best-selling product page while customers can still order it deserves immediate attention.</p>
+<p>Start with one decision. If a customer followed an old bookmark to this exact address today, what should they find? Write down the answer before changing a redirect, adding text or requesting indexing. You now have a concrete way to judge whether the repair worked.</p>
+<figure class="shot"><img src="/blog/img/soft-404-same-status.webp" width="1200" height="576" loading="lazy" decoding="async" alt="Same status, three outcomes. Tests 7, 8, 9. Full values in the results table."><figcaption>All three pages sent “Loading…” with HTTP 200. Only one delivered product details.</figcaption></figure><h2 id="how-do-i-fix-a-soft-404-in-google-search-c">How do I fix a soft 404 in Google Search Console?</h2>
+<p>In Search Console, open the <a href="https://support.google.com/webmasters/answer/7440203?hl=en">Page indexing report</a>, select the Soft 404 issue and copy one affected URL exactly, including any filters or query parameters. Record the last crawl date. A successful visit today can coexist with an error Google saw before your last release.</p>
+<ol><li><b>Check the first response.</b> Use a GET request without following redirects. Look for the status and, if present, the Location header.</li></ol>
+<pre>curl -sS -D - -o /dev/null 'https://example.com/products/trail-mug'</pre>
+<p>Replace the example address with the affected URL. The command prints response headers and discards the body. If you see a redirect, copy its destination and check that address too. To trace the full journey in one request sequence, use the following command.</p>
+<pre>curl -sS -L -D - -o /dev/null 'https://example.com/products/trail-mug'</pre>
+<p>Read each response in order. A redirect from an old slug to a new slug may be correct. A second redirect to the store homepage changes the diagnosis. Recording only the last status hides the step where the product disappeared.</p>
+<ol start="2"><li><b>Inspect the page in Google Search Console.</b> Compare the stored crawl information, where available, with Test live URL. Open View tested page and check the screenshot, HTML, loaded resources and JavaScript messages where available. Search for the product name or another detail unique to the page.</li>
+<li><b>Use a working URL as a control.</b> Pick another product using the same template. If both show the menu but only one shows a product, check that product’s data request. If both lose their main content, examine the shared script, API and access rules first.</li></ol>
+<p>Google’s <a href="https://developers.google.com/search/docs/crawling-indexing/troubleshoot-crawling-errors">crawling troubleshooting guide</a>, updated December 7, 2026, calls out blocked, slow, oversized or failing resources and prominent error messages. A useful check is to open the URL in a private window with no saved session. A logged-in employee may see a product that an anonymous visitor cannot load.</p>
+<h3>Which URLs should you investigate first?</h3>
+<p>If hundreds of examples appear at once, group them by page type. Separate product details, categories, paginated archives and old campaign links. Check whether the increase began after a migration or template release. A single routing change can affect every address in one group.</p>
+<p>Look at the affected pages in the Performance report (Search results). Compare clicks and impressions before the warning with a similar period afterward. Prioritize important landing pages that previously brought customers, then inspect a few examples from each remaining group. A traffic drop helps you choose where to look. It cannot establish which change caused the decline.</p>
+<h2 id="compare">Soft 404 vs 404 — what changes the fix?</h2>
+<p>A 404 is an HTTP response from the server. A soft 404 is a search engine’s interpretation of the page. You can see a 404 in the Network panel. You need Google Search Console to check whether Google has classified the page as a soft 404.</p>
+<div class="grid"><table><thead><tr><th>What you observe</th><th>Likely explanation</th><th>Next action</th></tr></thead><tbody>
+<tr><td>200 with a missing product message</td><td>The template reports success for an invalid URL.</td><td>Confirm the product is gone. Return 404 or 410 if it has no replacement.</td></tr>
+<tr><td>200 with a loading screen</td><td>A script or data request may have failed.</td><td>Compare a working product and inspect the failed request.</td></tr>
+<tr><td>404 with useful navigation</td><td>The missing URL has a custom error page.</td><td>Leave the status alone if removal was intentional.</td></tr>
+<tr><td>301 to a generic homepage</td><td>The redirect may fail to answer the original request.</td><td>Use a matching replacement or retire the URL.</td></tr>
+</tbody></table></div>
+<p>In tests 3 and 4, visitors saw the same words, “Product not found”. Only test 4 returned HTTP 404. If you own the template, keep the helpful navigation and search box. Change the response status at the server or routing layer. Editing the heading alone leaves the HTTP response unchanged.</p>
+<figure class="shot"><img src="/blog/img/soft-404-same-message.webp" width="1200" height="489" loading="lazy" decoding="async" alt="Same message, different status. Tests 3, 4. Full values in the results table."><figcaption>Identical error copy can hide a different server response.</figcaption></figure><h3>When the product still exists</h3>
+<p>Keep a working product URL at 200. If an item is temporarily sold out, show its name, specifications, availability and useful alternatives. Check that a failed inventory request does not replace the entire product with an empty screen. In a JavaScript app, distinguish a successful lookup with no matching item from a timeout. Treating both as permanent deletion can remove valid pages during an outage.</p>
+<p>For example, someone searching for a discontinued camera may still need its manual, compatible batteries or firmware. If the page reliably provides those resources, it can satisfy a real need long after the last sale. Explain the product’s status clearly and keep support links easy to find. A page consisting entirely of unrelated recommendations gives that visitor little reason to stay.</p>
+<h3>When a product moved or disappeared</h3>
+<p>Use a permanent redirect such as 301 when the same product has a new URL. Update internal links and the sitemap to point directly to the destination. If there is no suitable replacement, use 404 or 410. Tests 12 and 13 both end at 200, yet only one lands on the requested mug. Sending every deleted product to the homepage can still produce a soft 404.</p>
+<figure class="shot"><img src="/blog/img/soft-404-redirects.webp" width="1200" height="489" loading="lazy" decoding="async" alt="Two redirects, one useful match. Tests 12, 13. Full values in the results table."><figcaption>The first redirect preserves the product. The second drops the visitor on the homepage.</figcaption></figure><h3>When a filter has no matches</h3>
+<p>A valid product that is sold out differs from a filter combination with no results. For crawlable faceted URLs that return no matches, <a href="https://developers.google.com/search/docs/crawling-indexing/crawling-managing-faceted-navigation">Google recommends returning 404</a> at the requested URL. Keep the filter controls so visitors can widen their selection.</p>
+<p>Consider a store that sells blue mugs and steel bottles. Its navigation might let shoppers combine the filters “mugs” and “steel” even though no steel mugs exist. Test that exact combination and a valid one. If both return empty results, investigate the inventory service before marking thousands of filter combinations as missing.</p>
+<figure class="shot"><img src="/blog/img/soft-404-sold-out-filter.webp" width="1200" height="576" loading="lazy" decoding="async" alt="Sold out or no results? Tests 2, 10, 11. Full values in the results table."><figcaption>A product with details can stay live. An empty crawlable filter needs a different response.</figcaption></figure><h2 id="tests">What we observed in 15 local tests</h2>
+<p>We served 15 synthetic routes over local HTTP. For each route we captured the initial status without following redirects, then opened it in Chromium with JavaScript enabled and read the visible text inside the main element after navigation. The initial text column shows the fixture’s starting content. A dash indicates an empty field.</p>
+<div class="grid"><table><thead><tr><th>#</th><th>Scenario</th><th>First HTTP</th><th>Initial text</th><th>Final HTTP</th><th>Visible text</th></tr></thead><tbody><tr><td>1</td><td>Product in stock</td><td>200</td><td>Trail mug • 350 ml • In stock</td><td>200</td><td>Trail mug • 350 ml • In stock</td></tr><tr><td>2</td><td>Product out of stock</td><td>200</td><td>Trail mug • 350 ml • Sold out</td><td>200</td><td>Trail mug • 350 ml • Sold out</td></tr><tr><td>3</td><td>Missing product</td><td>200</td><td>Product not found</td><td>200</td><td>Product not found</td></tr><tr><td>4</td><td>Missing product</td><td>404</td><td>Product not found</td><td>404</td><td>Product not found</td></tr><tr><td>5</td><td>Retired guide</td><td>410</td><td>Guide removed</td><td>410</td><td>Guide removed</td></tr><tr><td>6</td><td>Empty template</td><td>200</td><td>—</td><td>200</td><td>—</td></tr><tr><td>7</td><td>Client render</td><td>200</td><td>Loading…</td><td>200</td><td>Trail mug • 350 ml</td></tr><tr><td>8</td><td>Client route missing</td><td>200</td><td>Loading…</td><td>200</td><td>Product not found</td></tr><tr><td>9</td><td>Script failure</td><td>200</td><td>Loading…</td><td>200</td><td>Loading…</td></tr><tr><td>10</td><td>Empty filter</td><td>200</td><td>No matching products</td><td>200</td><td>No matching products</td></tr><tr><td>11</td><td>Empty filter</td><td>404</td><td>No matching products</td><td>404</td><td>No matching products</td></tr><tr><td>12</td><td>Moved product</td><td>301</td><td>—</td><td>200</td><td>Trail mug • 350 ml • In stock</td></tr><tr><td>13</td><td>Deleted product to home</td><td>301</td><td>—</td><td>200</td><td>Outdoor shop</td></tr><tr><td>14</td><td>Homepage</td><td>200</td><td>Outdoor shop</td><td>200</td><td>Outdoor shop</td></tr><tr><td>15</td><td>Temporary outage</td><td>503</td><td>Please try later</td><td>503</td><td>Please try later</td></tr></tbody></table></div>
+<p>Nine routes started at 200. Among them were a healthy homepage, an empty template and a broken script. These are controlled browser observations. We did not submit the fixtures to Google, measure indexing outcomes or estimate a soft 404 rate.</p>
+<h3>Try this comparison on your own site</h3>
+<p>Choose one published product and change a character in its address to create a URL you know does not exist. Open both in separate private tabs. If the two pages have different content but the same successful status, inspect the route that handles unknown products. If the invalid address lands on the homepage, inspect the redirect rule instead.</p>
+<p>Repeat the test with the JavaScript console open. Capture the first error and the name of the request that failed. A screenshot of the final screen is useful, but the request that immediately preceded it often tells the developer where to start.</p>
+<section id="checker">
+<small>FREE TOOL &nbsp; / &nbsp; LOCAL ANALYSIS</small>
+<h2 id="check-a-page-for-soft-404-signals">Check a page for soft 404 signals</h2>
+<p>Enter the final HTTP status from the Network panel and paste the visible main content or the rendered HTML. To test an empty page, leave the text blank. Nothing leaves this browser.</p>
+<form id="audit">
+<label>Final HTTP status <input id="status" type="number" min="100" max="599" required placeholder="200"></label>
+<label>What should this URL show?
+<select id="goal"><option value="live">A working page</option><option value="gone">A permanently removed page</option><option value="moved">A replacement after a redirect</option></select></label>
+<label>Rendered text or HTML<textarea id="bodyText" rows="4" maxlength="1500000" placeholder="Paste the main content here"></textarea></label>
+<label>Expected phrase (optional)<input id="term" placeholder="Trail mug"></label>
+<button type="submit">Check signals</button> <button type="button" id="demo">Try a sample</button> <button type="reset">Clear</button>
+</form><output aria-live="polite" id="result">Ready for a page sample.</output>
+<p class="hint">This checks English text and the status you supply. It cannot fetch a URL or confirm a Google classification. Pasted HTML may include hidden text. Prefer visible text when in doubt.</p>
+</section>
+
+<h2 id="live">Why does Search Console show a soft 404 when products are visible?</h2>
+<p>A screenshot shows one render at one point in time. It cannot establish what happened during an earlier crawl. Site owners regularly report soft 404 warnings on product and category pages that load normally for them, sometimes as a sudden spike after a release. A passing live test does not explain what Google received during the earlier crawl.</p>
+<p>Pick one affected URL and one working URL from the same template. Save the following observations before editing the page.</p>
+<ol><li><b>Time.</b> Record the last crawl and live test in the same time zone. Check whether a deploy, outage or stock change fell between them.</li>
+<li><b>Content.</b> Compare one specific product name, its link and the page heading in the initial HTML and rendered page. Check whether an empty-state banner appears alongside the products.</li>
+<li><b>Delivery.</b> Compare anonymous mobile requests. If logs are available, look for a failed product API call, a cached empty response or a blocked script around the crawl time.</li></ol>
+<p>If everything matches and you cannot reproduce the failure, keep the URL live and collect another observation after the next crawl.</p>
+<h3>A worked example from a hypothetical store</h3>
+<p>Imagine a merchant whose collection page contains twelve products when inspected at noon. Search Console reports a soft 404 from an earlier crawl at 03:10. The merchant considers writing a longer category introduction. Before editing the copy, the developer compares the catalog import schedule with the request logs.</p>
+<p>In this example, the nightly import clears the active inventory table at 03:00 and finishes repopulating it at 03:20. During that interval, the collection template sends a successful response containing an empty grid. By noon, the problem has disappeared. A successful live test is entirely consistent with the earlier failure.</p>
+<p>The developer prepares the next inventory snapshot separately and switches to it only after checking that the import succeeded. The team then requests the collection before, during and after the next import. Each response must contain actual products. If the empty grid returns, the team has a repeatable failure to investigate.</p>
+<p>This scenario illustrates why the timing of a crawl matters. The evidence that would support this explanation is a matching gap in inventory data or a recorded empty response. Without that evidence, treat the import as one possibility among several.</p>
+<h2 id="platform">How do I fix a soft 404 in WordPress or a JavaScript app?</h2>
+<p><b>WordPress.</b> If the warning affects only category archives, compare the first page with a page number beyond the last available post. Check both while logged out. A cache can preserve an old empty archive even after new posts appear.</p><p>Open a deliberately nonexistent slug on your own site and compare it with a real post. If both return 200, check redirect plugins, custom theme routing and any cached error page. On staging, change one setting at a time and repeat both requests. Clear the affected cache entry before retesting.</p>
+<h3>How can caching hide a WordPress fix?</h3>
+<p>Suppose you restore a post and see it immediately while signed in. A visitor still sees the missing page. Compare the same URL in a private window, then inspect the response headers for an age value or cache indicator. Record both responses before clearing anything. Keep the test location consistent throughout.</p>
+<p>Purge the affected address from the page cache and any delivery network you use. Load it twice while signed out. The first request may fetch a fresh copy from the server. The second helps you check what subsequent visitors receive. If the error returns only after the second request, inspect which version the cache stores and how it distinguishes visitors.</p>
+<h3 id="js">How can I tell whether JavaScript caused the error?</h3>
+<p>Open DevTools, select Network, enable Preserve log and reload the affected URL. Start with the document request, then inspect the Fetch/XHR requests that supply the product. Match the product ID to the requested URL. A 200 for the document says nothing about whether the product request succeeded.</p>
+<ul><li><b>The API returns valid data, but the product disappears.</b> Look for a JavaScript error or a client-side route that replaces server-rendered content. Compare View Source with the final Elements panel.</li><li><b>The API confirms the item no longer exists.</b> Check whether the outer page still returns 200 with an error message. Compare tests 3 and 4.</li><li><b>The API times out or returns a server error.</b> Reproduce the failure before changing index directives. A temporary failure does not establish that the product is gone.</li></ul>
+<p><b>JavaScript apps.</b> If your server can identify a missing route, return 404 directly. When a client-side lookup is the only way to establish that an item is missing, <a href="https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics">Google describes two alternatives</a>. Send the browser to a URL that actually returns 404, or add a robots noindex directive to the confirmed error view. Keep transient failures separate from missing items.</p>
+<figure class="shot"><img src="/blog/img/soft-404-missing-or-down.webp" width="1200" height="576" loading="lazy" decoding="async" alt="Missing or temporarily down? Tests 4, 5, 15. Full values in the results table."><figcaption>A temporary service failure should not signal permanent removal.</figcaption></figure><h2 id="how-do-you-know-the-fix-worked">How do you know the fix worked?</h2>
+<p>Repeat the first request and check the final destination. For a restored page, look for the product name and details in the live render. For a retired page, verify the intended error status and remove outdated links. A correctly retired URL can remain excluded from search.</p>
+<p>Run two separate checks in <a href="https://www.seoglint.com/">SEOGlint</a>, first with the original HTML and then with the HTML copied from the live test. Compare the reports manually. Check the title, headings, canonical and robots tags for differences. Use Search Console for Google’s classification.</p>
+<p>Once the affected template is fixed, check several example URLs and use Validate Fix if available. Request indexing for important restored URLs. A passing <a href="https://support.google.com/webmasters/answer/9012289?hl=en">live inspection</a> cannot guarantee indexing. Compare the next crawl date with the deployment time before deciding whether the fix failed.</p>
+<h3>What should you record after the repair?</h3>
+<p>Keep a short change log with the URL, expected outcome, previous status, new status, deployment time and a recognizable phrase from the rendered page. Include a working comparison URL. If another release brings the problem back, you can immediately see which part of the response changed.</p>
+<p>For a permanent redirect, check whether visitors land on the right destination and whether internal links point there directly. For a restored page, watch the next crawl and the page’s impressions. For a removed page, check that users can still navigate away from the error screen. Each outcome has its own definition of success.</p>
+<p>Finally, turn the original failure into a release check. Request a known product, an invented product address and a retired product before the next deployment. Verify both the status and the main content. That small test would have distinguished the three pages that began this investigation.</p>
+<h2 id="faq">Frequently asked questions</h2>
+<h3>Why does Google report a soft 404 when the page works for me?</h3>
+<p>The stored crawl may predate a fix, or Google may have received a different page. Compare the last crawl date, anonymous access and the live rendered content before changing a working URL.</p>
+<h3>Is there a minimum word count to prevent a soft 404?</h3>
+<p>Google’s troubleshooting guidance gives no minimum word count. Look for missing main content, error messages and failed resources. Adding filler will not repair a broken product lookup.</p>
+<h3>Should I redirect every missing URL to the homepage?</h3>
+<p>No. Redirect to a close replacement when one exists. Otherwise return 404 or 410 and offer useful navigation on the error page.</p>
+<h3>What if the live test passes but the report still shows an error?</h3>
+<p>Compare the last crawl with the deployment time. Retest the affected template and start validation when appropriate. A successful live fetch cannot guarantee indexing.</p>
+<h3>Can a checker confirm a Google soft 404?</h3>
+<p>Only Search Console can tell you how Google classified your URL. This checker flags mismatches in the evidence you supply. It cannot predict indexing.</p>
+<div class="ctaband"><h3>Check the page Google <span class="hl">could not use</span></h3><p>Run a free SEOGlint audit to see the title, headings, canonical, robots tags and content of any URL.</p><a href="/" class="btn btn-y" style="color:#141414">Audit a page free</a></div><div class="related"><h3>Related guides and free tools</h3><a href="/blog/crawled-currently-not-indexed.html">Crawled, currently not indexed</a><a href="/blog/discovered-currently-not-indexed.html">Discovered, currently not indexed</a><a href="/blog/faceted-navigation-seo.html">Faceted navigation SEO</a><a href="/filter-url-checker.html">Filter URL Checker</a><a href="/blog/non-canonical-url-in-sitemap.html">Non-canonical URL in sitemap</a><a href="/canonical-tag-checker.html">Canonical tag checker</a><a href="/free-seo-tools.html">All free SEO tools</a></div><aside class="author"><b>About the author</b><p><a href="/about.html" rel="author">Muhammad Ilyas</a> is the founder of SEOGlint, a free website checker for SEO, technical issues and AI search readiness.</p></aside>
+</div></article></main>
+<footer class="wrap" style="padding:32px 22px;text-align:center;font-size:13px;color:var(--ink-faint);border-top:1px solid var(--line);margin-top:48px"><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-bottom:12px"><a href="/" style="color:var(--ink-soft)">Home</a><a href="/free-seo-tools.html" style="color:var(--ink-soft)">Free SEO Tools</a><a href="/blog.html" style="color:var(--ink-soft)">Blog</a><a href="/about.html" style="color:var(--ink-soft)">About</a><a href="/contact.html" style="color:var(--ink-soft)">Contact</a><a href="/privacy.html" style="color:var(--ink-soft)">Privacy</a><a href="/terms.html" style="color:var(--ink-soft)">Terms</a></div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:12px;font-size:12px" aria-label="SEOGlint on social media and developer platforms"><a href="https://github.com/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">GitHub</a><a href="https://github.com/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">GitHub (official)</a><a href="https://x.com/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">X</a><a href="https://www.linkedin.com/company/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">LinkedIn</a><a href="https://www.facebook.com/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Facebook</a><a href="https://www.instagram.com/seoglintofficial/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Instagram</a><a href="https://www.pinterest.com/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Pinterest</a><a href="https://www.threads.net/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Threads</a><a href="https://bsky.app/profile/seoglintofficial.bsky.social" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Bluesky</a><a href="https://medium.com/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Medium</a><a href="https://substack.com/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Substack</a><a href="https://dev.to/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">DEV</a><a href="https://hackernoon.com/u/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">HackerNoon</a><a href="https://www.indiehackers.com/product/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Indie Hackers</a><a href="https://peerlist.io/seoglint66" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Peerlist</a><a href="https://www.quora.com/profile/Seo-Glint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Quora</a><a href="https://flipboard.com/@SeoGlint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Flipboard</a></div><p style="margin:0">&copy; 2026 SEOGlint &mdash; Free SEO, GEO &amp; AEO Audit Tool.</p></footer>
+<script>(function(){var r=document.documentElement,b=document.getElementById('theme');try{var s=localStorage.getItem('sl');if(s)r.setAttribute('data-theme',s)}catch(e){}if(b)b.onclick=function(){var n=(r.getAttribute('data-theme')||'light')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('sl',n)}catch(e){}}})();</script>
+<script>
+(()=>{
+const el=id=>document.getElementById(id), form=el('audit'), result=el('result');
+function inspect(code,text,goal,term){
+ if(code>=500)return 'Server failure. Restore availability before changing indexing rules.';
+ if(code===404||code===410)return goal==='gone'?'Expected removal. Check internal links and the sitemap.':'Missing response. Restore the intended page or check the destination.';
+ if(code>=400)return 'Request failed. Review access, authentication and rate limits.';
+ if(code>=300)return 'Follow the redirect or inspect the final response before testing.';
+ if(code<200)return 'Use the final HTTP status.';
+ if(goal==='gone')return 'Removal mismatch. Serve 404 or 410 if no relevant replacement exists.';
+ if(!text||code===204)return 'Empty response. Check the page template and data request.';
+ if(/^(loading|please wait)[\s.…!]*$/i.test(text))return 'Loading stalled. Check JavaScript and API requests.';
+ if(/^(product not found|no matching products|page not found|404\b|nothing found|this page does not exist|no results found)/i.test(text)&&text.length<240)return 'Possible soft 404. Confirm whether the resource exists before changing the status.';
+ if(term&&!text.toLowerCase().includes(term.toLowerCase()))return 'Expected phrase missing. Compare the rendered page with a working URL.';
+ if(goal==='moved')return 'Check redirect relevance. Confirm the destination answers the original request.';
+ return 'No obvious mismatch in this sample. Compare with the rendered page in URL Inspection.';
+}
+form.onsubmit=e=>{e.preventDefault();let text=el('bodyText').value.trim();
+if(/^https?:\/\/\S+$/i.test(text)){result.textContent='Paste rendered content instead of a URL.';return}
+if(/<[a-z!][^>]*>/i.test(text)){
+const temp=document.createElement('template');temp.innerHTML=text;
+temp.content.querySelectorAll('style,script,noscript,nav,footer,header,svg,iframe,template,[hidden],[aria-hidden=true],title').forEach(n=>n.remove());
+const main=temp.content.querySelector('main,[role=main]')||temp.content;
+main.querySelectorAll('p,br,section,div,h1,h2,li').forEach(n=>n.before(' '));text=main.textContent}
+result.textContent=inspect(+el('status').value,text.replace(/\s+/g,' ').trim(),el('goal').value,el('term').value.trim())};
+el('demo').onclick=()=>{form.reset();el('status').value=200;el('bodyText').value='Product not found';form.requestSubmit()};
+form.onreset=()=>result.textContent='Ready for a page sample.';
+})();
+</script>
+</body>
+</html>
