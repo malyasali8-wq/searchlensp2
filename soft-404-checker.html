@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soft 404 Checker: Test Any URL for Soft 404 Errors | SEOGlint</title>
+<meta name="description" content="Free soft 404 checker. Enter a URL to check soft 404 errors: the real HTTP status, every redirect, “not found” text, thin content and missing-page handling.">
+<link rel="canonical" href="https://www.seoglint.com/soft-404-checker.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5AB8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F15" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Soft 404 Checker: Test Any URL for Soft 404 Errors">
+<meta property="og:description" content="Free soft 404 checker. Enter a URL to check soft 404 errors: the real HTTP status, every redirect, “not found” text, thin content and missing-page handling.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.seoglint.com/soft-404-checker.html">
+<meta property="og:image" content="https://www.seoglint.com/seoglint-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Soft 404 Checker: Test Any URL for Soft 404 Errors">
+<meta name="twitter:description" content="Free soft 404 checker. Enter a URL to check soft 404 errors: the real HTTP status, every redirect, “not found” text, thin content and missing-page handling.">
+<meta name="twitter:image" content="https://www.seoglint.com/seoglint-og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9F4FF;--surface:#fff;--surface-2:#D9ECFF;--ink:#0D1117;--ink-soft:#465A73;--ink-faint:#7C8DA6;--line:#CBE3FB;
+  --blue:#5AB8F5;--blue-deep:#1287DE;--blue-soft:#E4F3FF;--yellow:#FFCB2D;--yellow-deep:#F2B705;--yellow-soft:#FFF3C9;
+  --pass:#1E9E63;--pass-bg:#E3F6EC;--warn:#E6A50A;--warn-bg:#FFF4D6;--fail:#E64A34;--fail-bg:#FCE6E1;
+  --sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--r:18px;--r-sm:11px;
+  --shadow:0 12px 40px -12px rgba(18,135,222,.28);box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);
+}
+:root[data-theme="dark"]{--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--pass:#3ECB84;--pass-bg:#10281d;--warn:#FFC21A;--warn-bg:#2a2410;--fail:#FF7059;--fail-bg:#2c1712;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--pass:#3ECB84;--pass-bg:#10281d;--warn:#FFC21A;--warn-bg:#2a2410;--fail:#FF7059;--fail-bg:#2c1712;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+a{color:var(--blue-deep);text-decoration:none}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--ink);position:relative;flex:none}
+.logo::before{content:"";position:absolute;inset:0;border-radius:50%;margin:8px;border:2.3px solid var(--blue)}
+.logo::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2.3px;background:var(--yellow);transform-origin:left;transform:translateY(-50%) rotate(-35deg);border-radius:2px}
+.btn{font-family:var(--sans);font-weight:700;font-size:14.5px;border-radius:12px;padding:11px 18px;cursor:pointer;border:2px solid transparent;transition:transform .12s,box-shadow .2s,filter .2s;display:inline-flex;align-items:center;gap:8px}
+.btn:active{transform:translateY(1px)}
+.btn-y{background:var(--yellow);color:#141414;box-shadow:0 5px 0 var(--yellow-deep)}
+.btn-y:hover{filter:brightness(1.03);transform:translateY(-1px);box-shadow:0 7px 0 var(--yellow-deep)}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}.btn-ghost:hover{background:var(--surface-2)}
+.tgl{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-soft);width:38px;height:36px;border-radius:10px;cursor:pointer;font-size:15px}
+.hero{padding:52px 0 20px;text-align:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--yellow-soft);color:var(--yellow-deep);font-weight:700;font-size:13px;padding:6px 13px;border-radius:99px;margin-bottom:16px}
+h1{font-size:clamp(30px,5.5vw,46px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:0 0 14px}
+h1 .hl{background:var(--yellow);color:#141414;padding:0 .1em;border-radius:6px}
+.lede{color:var(--ink-soft);font-size:18px;max-width:62ch;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:24px;margin:28px 0}
+label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+input,textarea,select{width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:11px;padding:12px;font-family:var(--sans);font-size:15px;margin-bottom:14px}
+textarea{min-height:120px;resize:vertical;font-family:var(--mono);font-size:13px}
+select{cursor:pointer}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue-deep)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.rowitem{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:12px;position:relative}
+.rowitem .rm{position:absolute;top:8px;right:8px;background:none;border:none;color:var(--ink-faint);font-size:18px;cursor:pointer;line-height:1}
+.rowitem .rm:hover{color:var(--fail)}
+.sub{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--blue-deep);margin:14px 0 12px;padding-top:10px;border-top:1px dashed var(--line)}
+.out{margin-top:26px}.out h3{font-size:17px;font-weight:800;margin:0 0 10px}
+pre{background:var(--ink);color:#e6edf3;border-radius:12px;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.55;margin:0;white-space:pre-wrap;word-break:break-word}
+.snip{position:relative}
+.copy{position:absolute;top:10px;right:10px;background:#ffffff22;border:1px solid #ffffff33;color:#fff;border-radius:8px;font-size:12px;font-weight:700;padding:5px 11px;cursor:pointer}
+.copy:hover{background:#ffffff33}
+.bots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.bots{grid-template-columns:1fr}}
+.bot{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px 13px}
+.bot b{font-size:14px}.bot small{display:block;color:var(--ink-faint);font-size:11.5px;font-weight:500}
+.pill{font-weight:800;font-size:12px;padding:5px 11px;border-radius:99px;flex:none}
+.pill.allow{background:var(--pass-bg);color:var(--pass)}.pill.block{background:var(--fail-bg);color:var(--fail)}
+.verdict{border-radius:12px;padding:16px 18px;font-weight:700;margin:0 0 16px;font-size:16px}
+.verdict.allow{background:var(--pass-bg);color:var(--pass)}.verdict.block{background:var(--fail-bg);color:var(--fail)}.verdict.warn{background:var(--warn-bg);color:var(--warn)}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:10px}
+.check.pass{border-left-color:var(--pass)}.check.warn{border-left-color:var(--warn)}.check.fail{border-left-color:var(--fail)}
+.check .ic{font-size:18px;flex:none}
+.check b{font-size:14.5px}.check p{margin:3px 0 0;color:var(--ink-soft);font-size:13.5px}
+.social{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.social .img{aspect-ratio:1200/630;background:linear-gradient(135deg,var(--blue-soft),var(--surface-2));display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:13px;background-size:cover;background-position:center}
+.social .meta{padding:12px 14px}
+.social .meta .host{color:var(--ink-faint);font-size:12px;text-transform:uppercase;margin:0 0 4px}
+.social .meta .st{font-weight:700;font-size:15px;margin:0 0 4px;line-height:1.3}
+.social .meta .sd{color:var(--ink-soft);font-size:13px;margin:0;line-height:1.4}
+article{margin:44px 0}
+article h2{font-size:clamp(22px,3.5vw,30px);font-weight:800;letter-spacing:-.02em;margin:34px 0 12px}
+article h3{font-size:19px;font-weight:800;margin:26px 0 8px}
+article p{color:var(--ink-soft);margin:0 0 14px}
+article ul{color:var(--ink-soft);padding-left:20px}article li{margin:6px 0}
+article code{background:var(--surface-2);padding:2px 6px;border-radius:5px;font-family:var(--mono);font-size:13px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15.5px}
+.faq p{padding:0 0 12px;color:var(--ink-soft)}
+.ctaband{background:var(--ink);color:#fff;border-radius:var(--r);padding:36px;text-align:center;margin:40px 0}
+.ctaband h3{font-size:clamp(22px,3.5vw,30px);font-weight:800;margin:0 0 8px}.ctaband h3 .hl{color:var(--yellow)}
+.ctaband p{color:#aebfd4;margin:0 0 20px}
+footer{padding:32px 0;color:var(--ink-faint);font-size:13.5px;text-align:center;border-top:1px solid var(--line)}
+footer a{color:var(--ink-soft)}
+.muted{color:var(--ink-faint);font-size:13.5px}
+.crumbs{font-size:13px;color:var(--ink-soft);padding:14px 0 0}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.crumbs li+li::before{content:'›';margin-right:6px;color:var(--ink-faint)}.crumbs a{color:var(--blue-deep);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.logo{background:url(/logo-mark.png) center/cover no-repeat!important}.logo::before,.logo::after{display:none!important}</style>
+<style>
+.related{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:30px 0}
+.related h3{margin:0 0 10px;font-size:15px}
+.related a{display:inline-block;margin:0 10px 8px 0;font-weight:600}
+.s4c{line-height:1.7}
+.s4c code{background:var(--blue-soft);color:var(--ink);font:.88em/1.6 var(--mono);padding:2px 5px;border-radius:5px}
+.s4c .box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,4vw,26px);margin:22px 0 34px;box-shadow:var(--shadow)}
+.s4c label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.s4c .row{display:flex;gap:10px;flex-wrap:wrap}
+.s4c input{flex:1 1 280px;min-width:0;padding:13px 14px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15.5px var(--mono)}
+.s4c .row .btn{flex:0 0 auto}.s4c .btn:disabled{opacity:.6;cursor:wait}
+.s4c .hint{font-size:13.5px;color:var(--ink-soft);margin:10px 0 0;line-height:1.55}
+.s4c #state{font-size:14.5px;color:var(--ink-soft);margin-top:12px;min-height:1.2em}
+.s4c .verdict{border-left:5px solid var(--warn);background:var(--warn-bg);border-radius:0 12px 12px 0;padding:14px 18px;margin:16px 0 0;color:#141414}
+.s4c .verdict.ok{border-color:var(--pass);background:var(--pass-bg)}.s4c .verdict.fail{border-color:var(--fail);background:var(--fail-bg)}
+.s4c .verdict strong{font-size:18px}.s4c .verdict.small strong{font-size:15px}
+.s4c .verdict p,.s4c .verdict ul{font-weight:500;margin:6px 0 0;font-size:15px;line-height:1.55}
+.s4c .mono{font:13px/1.5 var(--mono);overflow-wrap:anywhere;color:#465A73}
+.s4c .facts{display:grid;grid-template-columns:190px 1fr;gap:10px 16px;margin:18px 0 0;font-size:14.5px;line-height:1.5}
+.s4c .facts dt{font-weight:700;color:var(--ink-soft)}.s4c .facts dd{margin:0;overflow-wrap:anywhere}
+.s4c .chain{margin:0;padding:0;list-style:none;font:13.5px/1.6 var(--mono)}
+.s4c .code{font-weight:700;padding:1px 6px;border-radius:5px;background:var(--blue-soft)}
+.s4c .code.c2{color:var(--pass)}.s4c .code.c3{color:var(--blue-deep)}.s4c .code.c4,.s4c .code.c5{color:var(--fail)}
+.s4c .sample{color:var(--ink-soft);font-size:14px}
+.s4c .grid{overflow-x:auto;margin:20px 0}
+.s4c table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.45;min-width:560px}
+.s4c td,.s4c th{padding:11px 9px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.s4c th{background:var(--blue-soft);font-weight:700}
+@media(max-width:600px){.s4c .facts{grid-template-columns:1fr;gap:2px}.s4c .facts dd{margin-bottom:10px}.s4c .row .btn{width:100%;justify-content:center}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Soft 404 Checker", "url": "https://www.seoglint.com/soft-404-checker.html", "description": "Free soft 404 checker. Enter a URL to check soft 404 errors: the real HTTP status, every redirect, “not found” text, thin content and missing-page handling.", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "SEOGlint", "url": "https://www.seoglint.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.seoglint.com/"}, {"@type": "ListItem", "position": 2, "name": "Free SEO Tools", "item": "https://www.seoglint.com/free-seo-tools.html"}, {"@type": "ListItem", "position": 3, "name": "Soft 404 Checker", "item": "https://www.seoglint.com/soft-404-checker.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this soft 404 checker free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There is no sign-up and no limit beyond one URL per check."}}, {"@type": "Question", "name": "What is the difference between a 404 and a soft 404?", "acceptedAnswer": {"@type": "Answer", "text": "A 404 is a status code the server sends. A soft 404 is Google’s judgement that a page answering 200 OK is really missing or empty. A real 404 is the correct response for a removed page."}}, {"@type": "Question", "name": "Why does the tool request a second URL?", "acceptedAnswer": {"@type": "Answer", "text": "It asks for a random address on the same site to see how missing pages are handled. A correct site answers 404 or 410. A site that answers 200 can turn every broken link into a soft 404."}}, {"@type": "Question", "name": "Can a soft 404 page still rank?", "acceptedAnswer": {"@type": "Answer", "text": "No. Google does not show pages it classifies as soft 404s in search results. Fix the response, then use Validate Fix or Request indexing in Search Console."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"SEOGlint","url":"https://www.seoglint.com/","logo":"https://www.seoglint.com/seoglint-og.png","email":"hello@seoglint.com","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"hello@seoglint.com"},"sameAs":["https://github.com/seoglint","https://github.com/seoglintofficial","https://x.com/seoglint","https://www.linkedin.com/company/seoglint/","https://www.facebook.com/seoglint/","https://www.instagram.com/seoglintofficial/","https://www.pinterest.com/seoglint/","https://www.threads.net/@seoglintofficial","https://bsky.app/profile/seoglintofficial.bsky.social","https://medium.com/@seoglintofficial","https://substack.com/@seoglintofficial","https://dev.to/seoglintofficial","https://hackernoon.com/u/seoglintofficial","https://www.indiehackers.com/product/seoglint","https://peerlist.io/seoglint66","https://www.quora.com/profile/Seo-Glint","https://flipboard.com/@SeoGlint"],"description":"Free SEO, GEO, AEO, AIO and SXO audit tools for webmasters and developers."},{"@type":"WebSite","name":"SEOGlint","url":"https://www.seoglint.com/"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5149192401268270"
+     crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5149192401268270">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WY46K3N8J3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WY46K3N8J3');
+</script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="809MygusmVxxAMGEOR6kvw" async></script>
+</head>
+<body>
+<nav><div class="wrap nav">
+  <a class="brand" href="/"><span class="logo"></span>SEOGlint</a>
+  <div style="display:flex;gap:10px;align-items:center"><a href="/free-seo-tools.html" style="font-weight:600;font-size:14px;color:var(--ink-soft)">Free tools</a><a href="/blog.html" style="font-weight:600;font-size:14px;color:var(--ink-soft)">Blog</a><button class="tgl" id="theme" title="Theme">◐</button><a href="/" class="btn btn-ghost">Audit a page</a></div>
+</div></nav>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/free-seo-tools.html">Free SEO Tools</a></li><li aria-current="page">Soft 404 Checker</li></ol></nav></div>
+<main class="wrap"><div class="s4c">
+<span class="eyebrow">Free tool · Technical SEO</span>
+<h1>Soft 404 Checker</h1>
+<p class="lede">Check any URL for soft 404 errors. See the real HTTP status, every redirect, “not found” wording, thin content and how the same site answers an address that does not exist.</p>
+
+<section class="box" aria-label="Soft 404 checker">
+<label for="u">Page URL</label>
+<div class="row"><input id="u" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://yourstore.com/products/trail-mug"><button id="go" class="btn btn-y" style="color:#141414">Check URL</button></div>
+<p class="hint">One public page at a time. SEOGlint fetches the URL and one made-up address on the same site, follows up to 4 redirects and reads the HTML. JavaScript is not run.</p>
+<div id="state" role="status" aria-live="polite"></div>
+<div id="out"></div>
+</section>
+
+<h2 id="how">How the soft 404 checker works</h2>
+<p>Google calls a page a soft 404 when the server answers <code>200 OK</code> but the page looks missing, empty or broken. A status code alone cannot show that, so this soft 404 checker compares the response with what the page actually says.</p>
+<ul>
+<li><b>Status and redirects.</b> Every hop is recorded, so you can see whether an old product URL lands on its replacement or on the homepage.</li>
+<li><b>Missing-page wording.</b> The title, the H1 and the start of the main content are checked for phrases such as “page not found”, “no longer available” and “no results found”.</li>
+<li><b>Empty or loading pages.</b> A page with only a few words, or one that says “Loading…” in its HTML, may show Google nothing useful.</li>
+<li><b>A control URL.</b> The tool also requests an address on the same site that cannot exist. If that answers <code>200</code>, every mistyped or deleted URL on the site can become a soft 404.</li>
+<li><b>Indexing signals.</b> Meta robots, the <code>X-Robots-Tag</code> header and the canonical tag are shown alongside, because they change what the result means.</li>
+</ul>
+
+<h2 id="read">How to read the soft 404 check results</h2>
+<div class="grid"><table>
+<thead><tr><th>Result</th><th>What it usually means</th><th>What to do</th></tr></thead>
+<tbody>
+<tr><td>200 with “not found” wording</td><td>The template reports success for a page that is missing.</td><td>If the item is gone, return 404 or 410. If it should exist, fix the data lookup.</td></tr>
+<tr><td>200 with very little text</td><td>An empty template or a failed data request.</td><td>Compare with a working page that uses the same template.</td></tr>
+<tr><td>200 that says “Loading…”</td><td>The content depends on JavaScript.</td><td>Check URL Inspection in Search Console to see the rendered page.</td></tr>
+<tr><td>Redirect to the homepage</td><td>A removed page sent to an unrelated destination.</td><td>Redirect to a close replacement, or return 404 or 410.</td></tr>
+<tr><td>404 or 410</td><td>A real “not found” response.</td><td>Correct for removed pages. Update internal links and the sitemap.</td></tr>
+<tr><td>Control URL returns 200</td><td>The site never sends a 404 for unknown addresses.</td><td>Fix the route or the server rule that handles unknown URLs.</td></tr>
+</tbody></table></div>
+
+<h2 id="fix">How to fix soft 404 errors</h2>
+<p>Start by deciding what the URL should show today. A product that still exists should stay at <code>200</code> with its real content, even when it is sold out. A product that moved should redirect with a 301 to its new address. A page that is gone with no replacement should return 404 or 410 while keeping helpful navigation on the error page.</p>
+<p>For filter pages with no results, Google recommends returning a 404 at the requested URL. For JavaScript apps that only discover a missing item in the browser, Google suggests either sending the browser to a URL that returns 404 or adding a <code>noindex</code> tag to the error view. The full walkthrough, with 15 local test cases, is in our guide to <a href="/blog/soft-404-errors.html">fixing soft 404 errors in Google Search Console</a>.</p>
+
+<h2 id="limits">What this soft 404 test cannot tell you</h2>
+<p>Only Google Search Console shows whether Google has actually classified a URL as a soft 404. This tool flags the evidence that commonly leads to that label. It reads the HTML your server sends and does not run JavaScript, so a page that builds its content in the browser can look empty here and still work for visitors. Google’s earlier crawl may also have seen a different version of the page than the one you check now.</p>
+
+<h2 id="faq">Soft 404 checker FAQs</h2>
+<h3>Is this soft 404 checker free?</h3>
+<p>Yes. There is no sign-up and no limit beyond one URL per check.</p>
+<h3>What is the difference between a 404 and a soft 404?</h3>
+<p>A 404 is a status code the server sends. A soft 404 is Google’s judgement that a page answering <code>200 OK</code> is really missing or empty. A real 404 is the correct response for a removed page.</p>
+<h3>Why does the tool request a second URL?</h3>
+<p>It asks for a random address on the same site to see how missing pages are handled. A correct site answers 404 or 410. A site that answers 200 can turn every broken link into a soft 404.</p>
+<h3>Can a soft 404 page still rank?</h3>
+<p>No. Google does not show pages it classifies as soft 404s in search results. Fix the response, then use Validate Fix or Request indexing in Search Console.</p>
+
+<div class="ctaband"><h3>Check the whole page, <span class="hl">not just the status</span></h3><p>Run a free SEOGlint audit for titles, headings, canonical, robots tags, schema and AI search readiness.</p><a href="/" class="btn btn-y" style="color:#141414">Audit a page free</a></div>
+<div class="related"><h3>Related guides and free tools</h3><a href="/blog/soft-404-errors.html">How to fix soft 404 errors</a><a href="/canonical-tag-checker.html">Canonical tag checker</a><a href="/filter-url-checker.html">Filter URL Checker</a><a href="/blog/crawled-currently-not-indexed.html">Crawled, currently not indexed</a><a href="/blog/discovered-currently-not-indexed.html">Discovered, currently not indexed</a><a href="/free-seo-tools.html">All free SEO tools</a></div>
+</div></main>
+<footer class="wrap" style="padding:32px 22px;text-align:center;font-size:13px;color:var(--ink-faint);border-top:1px solid var(--line);margin-top:48px"><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-bottom:12px"><a href="/" style="color:var(--ink-soft)">Home</a><a href="/free-seo-tools.html" style="color:var(--ink-soft)">Free SEO Tools</a><a href="/free-seo-tools.html" style="color:var(--ink-soft)">Free SEO Tools</a><a href="/blog.html" style="color:var(--ink-soft)">Blog</a><a href="/about.html" style="color:var(--ink-soft)">About</a><a href="/contact.html" style="color:var(--ink-soft)">Contact</a><a href="/privacy.html" style="color:var(--ink-soft)">Privacy</a><a href="/terms.html" style="color:var(--ink-soft)">Terms</a></div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:12px;font-size:12px"><a href="/meta-tag-generator.html" style="color:var(--ink-faint)">Meta Tags</a><a href="/schema-generator.html" style="color:var(--ink-faint)">Schema</a><a href="/robots-txt-generator.html" style="color:var(--ink-faint)">Robots.txt</a><a href="/sitemap-generator.html" style="color:var(--ink-faint)">Sitemap</a><a href="/llms-txt-generator.html" style="color:var(--ink-faint)">llms.txt</a><a href="/ai-visibility-checker.html" style="color:var(--ink-faint)">AI Visibility</a><a href="/open-graph-preview.html" style="color:var(--ink-faint)">OG Preview</a><a href="/core-web-vitals-checker.html" style="color:var(--ink-faint)">Core Web Vitals</a><a href="/faq-schema-generator.html" style="color:var(--ink-faint)">FAQ Schema</a><a href="/schema-markup-validator.html" style="color:var(--ink-faint)">Schema Validator</a><a href="/generative-engine-optimization.html" style="color:var(--ink-faint)">GEO Guide</a></div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:12px;font-size:12px" aria-label="SEOGlint on social media and developer platforms"><a href="https://github.com/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">GitHub</a><a href="https://github.com/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">GitHub (official)</a><a href="https://x.com/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">X</a><a href="https://www.linkedin.com/company/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">LinkedIn</a><a href="https://www.facebook.com/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Facebook</a><a href="https://www.instagram.com/seoglintofficial/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Instagram</a><a href="https://www.pinterest.com/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Pinterest</a><a href="https://www.threads.net/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Threads</a><a href="https://bsky.app/profile/seoglintofficial.bsky.social" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Bluesky</a><a href="https://medium.com/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Medium</a><a href="https://substack.com/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Substack</a><a href="https://dev.to/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">DEV</a><a href="https://hackernoon.com/u/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">HackerNoon</a><a href="https://www.indiehackers.com/product/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Indie Hackers</a><a href="https://peerlist.io/seoglint66" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Peerlist</a><a href="https://www.quora.com/profile/Seo-Glint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Quora</a><a href="https://flipboard.com/@SeoGlint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Flipboard</a></div><p style="margin:0">&copy; 2026 SEOGlint &mdash; Free SEO, GEO &amp; AEO Audit Tool.</p></footer>
+<script>(function(){var r=document.documentElement,b=document.getElementById('theme');try{var s=localStorage.getItem('sl');if(s)r.setAttribute('data-theme',s)}catch(e){}if(b)b.onclick=function(){var n=(r.getAttribute('data-theme')||'light')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('sl',n)}catch(e){}}})();</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),out=$('out'),state=$('state'),input=$('u'),go=$('go');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const path=u=>{try{const x=new URL(u);return x.pathname+x.search}catch{return u}};
+function verdict(d){
+  const issues=[],notes=[];
+  const redirected=d.chain.length>1, toHome=redirected&&path(d.finalUrl)==='/'&&path(d.url)!=='/';
+  const st=d.status;
+  if(st>=500)return{level:'fail',head:'Server error ('+st+')',text:'The server failed. Google treats repeated server errors differently from a soft 404. Restore the page before changing indexing rules.',issues,notes};
+  if(st===404||st===410){
+    notes.push(redirected?'A redirect leads to a real '+st+'.':'The server sends a real '+st+' status.');
+    return{level:'ok',head:'Real '+st+', not a soft 404',text:'This is the correct response for a removed page. Make sure internal links and the sitemap no longer point here.',issues,notes};
+  }
+  if(st>=400)return{level:'warn',head:'Request blocked ('+st+')',text:'The page refused the request. Check access rules, authentication and rate limits for crawlers.',issues,notes};
+  if(st!==200)return{level:'warn',head:'Unexpected status ('+st+')',text:'Check the final response in your browser’s Network panel.',issues,notes};
+  if(toHome)issues.push('An inner URL redirects to the homepage. Google often treats that as a soft 404.');
+  if(d.missingIn.length){const n=d.missingIn.map(x=>({title:'title',h1:'H1',text:'page text'}[x]));issues.push('The '+(n.length>1?n.slice(0,-1).join(', ')+' and '+n[n.length-1]:n[0])+' contain'+(n.length>1?'':'s')+' missing-page wording.')}
+  if(d.loading)issues.push('The HTML only says it is loading. The content depends on JavaScript.');
+  if(!d.skipped&&d.words<50&&!d.loading)issues.push('The main content has only '+d.words+' word'+(d.words===1?'':'s')+'.');
+  if(d.skipped)notes.push('The response is not HTML, so its content was not checked.');
+  if(/noindex/i.test(d.robots))notes.push('This page carries noindex ('+d.robots+'). Google will not index it whatever the status.');
+  if(d.truncated)notes.push('The page is over 1.8 MB, so only the first part was read.');
+  const strong=toHome||d.missingIn.length;
+  if(strong)return{level:'fail',head:'Likely soft 404',text:'The server says 200 OK, but the page looks missing. If the content is gone, return 404 or 410. If it should exist, fix the template or data request.',issues,notes};
+  if(issues.length)return{level:'warn',head:'Possible soft 404',text:'The page answers 200 but shows little or no real content in its HTML. Compare it with URL Inspection in Search Console.',issues,notes};
+  return{level:'ok',head:'No soft 404 signals found',text:'The page returns 200 with real content. If Search Console still reports a soft 404, compare the last crawl date with your latest release.',issues,notes};
+}
+function control(c){
+  if(!c)return['warn','The made-up control URL could not be fetched, so missing-page handling was not tested.'];
+  const home=c.chain.length>1&&path(c.finalUrl)==='/';
+  if(c.status===404||c.status===410)return['ok','Missing pages on this site return '+c.status+'. That is correct.'];
+  if(c.status===200&&home)return['fail','Unknown URLs on this site redirect to the homepage. Every deleted or mistyped link can become a soft 404.'];
+  if(c.status===200)return['fail','Unknown URLs on this site return 200 OK'+(c.missingIn.length?' with a “not found” message':'')+'. Every deleted or mistyped link can become a soft 404.'];
+  return['warn','A made-up URL on this site returned '+c.status+'.'];
+}
+function render(d){
+  const v=verdict(d),c=control(d.control);
+  const chain=d.chain.map((h,i)=>'<li><span class="code c'+String(h.status)[0]+'">'+h.status+'</span> '+esc(h.url)+'</li>').join('');
+  out.innerHTML='<div class="verdict '+v.level+'"><strong>'+esc(v.head)+'</strong><p>'+esc(v.text)+'</p>'+
+   (v.issues.length?'<ul>'+v.issues.map(i=>'<li>'+esc(i)+'</li>').join('')+'</ul>':'')+'</div>'+
+   '<div class="verdict '+c[0]+' small"><strong>Missing-page handling</strong><p>'+esc(c[1])+'</p>'+(d.control?'<p class="mono">'+esc(d.control.url)+' → '+d.control.chain.map(h=>h.status).join(' → ')+'</p>':'')+'</div>'+
+   '<dl class="facts"><dt>Final status</dt><dd>'+d.status+'</dd><dt>Redirects</dt><dd><ol class="chain">'+chain+'</ol></dd>'+
+   '<dt>Title</dt><dd>'+(esc(d.title)||'<em>None</em>')+'</dd><dt>H1</dt><dd>'+(esc(d.h1)||'<em>None</em>')+'</dd>'+
+   '<dt>Words in main content</dt><dd>'+d.words+'</dd><dt>Robots</dt><dd>'+(esc(d.robots)||'No robots directives')+'</dd>'+
+   '<dt>Canonical</dt><dd>'+(esc(d.canonical)||'<em>None</em>')+'</dd>'+
+   '<dt>Start of the content</dt><dd class="sample">'+(esc(d.sample)||'<em>Empty</em>')+'</dd></dl>'+
+   (v.notes.length?'<p class="hint">'+v.notes.map(esc).join(' ')+'</p>':'')+
+   '<p class="hint">Only Google Search Console can confirm how Google classified this URL.</p>';
+}
+async function run(){
+  let url=input.value.trim();
+  if(!url){state.textContent='Enter a URL to check.';input.focus();return}
+  go.disabled=true;out.innerHTML='';state.textContent='Checking the page and a control URL…';
+  try{
+    const r=await fetch('/api/soft-404-check?url='+encodeURIComponent(url));
+    const d=await r.json();
+    if(!d.success){state.textContent=d.message||'The page could not be checked.';return}
+    state.textContent='';render(d);
+    try{history.replaceState(null,'','?url='+encodeURIComponent(url))}catch(e){}
+  }catch(e){state.textContent='The check failed. Try again in a moment.'}
+  finally{go.disabled=false}
+}
+go.onclick=run;input.onkeydown=e=>{if(e.key==='Enter')run()};
+const q=new URLSearchParams(location.search).get('url');if(q){input.value=q;run()}
+})();
+</script>
+</body>
+</html>
