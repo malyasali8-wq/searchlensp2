@@ -48,6 +48,13 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://www.seoglint.com/blog/crawl-depth.html</loc>
+    <image:image><image:loc>https://www.seoglint.com/blog/img/crawl-depth.webp</image:loc></image:image>
+    <lastmod>2027-01-01</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://www.seoglint.com/blog/soft-404-errors.html</loc>
     <image:image><image:loc>https://www.seoglint.com/blog/img/soft-404-errors.webp</image:loc></image:image>
     <lastmod>2026-12-31</lastmod>
