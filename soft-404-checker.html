@@ -239,7 +239,9 @@ function verdict(d){
   if(d.skipped)notes.push('The response is not HTML, so its content was not checked.');
   if(/noindex/i.test(d.robots))notes.push('This page carries noindex ('+d.robots+'). Google will not index it whatever the status.');
   if(d.truncated)notes.push('The page is over 1.8 MB, so only the first part was read.');
-  const strong=toHome||d.missingIn.length;
+  const substantial=!d.skipped&&d.words>=300;
+  if(d.missingIn.length&&substantial){issues.length=0;if(toHome)issues.push('An inner URL redirects to the homepage. Google often treats that as a soft 404.');notes.unshift('The page mentions “not found” or “404” but has '+d.words+' words of real content, so the wording alone is not treated as a soft 404 signal.')}
+  const strong=toHome||(d.missingIn.length&&!substantial);
   if(strong)return{level:'fail',head:'Likely soft 404',text:'The server says 200 OK, but the page looks missing. If the content is gone, return 404 or 410. If it should exist, fix the template or data request.',issues,notes};
   if(issues.length)return{level:'warn',head:'Possible soft 404',text:'The page answers 200 but shows little or no real content in its HTML. Compare it with URL Inspection in Search Console.',issues,notes};
   return{level:'ok',head:'No soft 404 signals found',text:'The page returns 200 with real content. If Search Console still reports a soft 404, compare the last crawl date with your latest release.',issues,notes};
