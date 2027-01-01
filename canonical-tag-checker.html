@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Canonical Tag Checker: Free Canonical URL Checker</title>
-<meta name="description" content="Free canonical tag checker: check the canonical URL of any page, find missing, multiple or self-referencing rel canonical tags and fix duplicate content.">
+<meta name="description" content="Free canonical tag checker: test a canonical URL on a live page or pasted HTML, and spot missing or conflicting tags, canonical chains and protocol changes.">
 <link rel="canonical" href="https://www.seoglint.com/canonical-tag-checker.html">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#5AB8F5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0C0F15" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Canonical Tag Checker: Free Canonical URL Checker">
-<meta property="og:description" content="Free canonical tag checker: check the canonical URL of any page, find missing, multiple or self-referencing rel canonical tags and fix duplicate content.">
+<meta property="og:description" content="Free canonical tag checker: test a canonical URL on a live page or pasted HTML, and spot missing or conflicting tags, canonical chains and protocol changes.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.seoglint.com/canonical-tag-checker.html">
 <meta property="og:image" content="https://www.seoglint.com/seoglint-og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Canonical Tag Checker: Free Canonical URL Checker">
-<meta name="twitter:description" content="Free canonical tag checker: check the canonical URL of any page, find missing, multiple or self-referencing rel canonical tags and fix duplicate content.">
+<meta name="twitter:description" content="Free canonical tag checker: test a canonical URL on a live page or pasted HTML, and spot missing or conflicting tags, canonical chains and protocol changes.">
 <meta name="twitter:image" content="https://www.seoglint.com/seoglint-og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -147,7 +147,7 @@ pre.code.bad{border-left:4px solid #E64A34}pre.code.good{border-left:4px solid #
 <header class="hero"><div class="wrap">
   <div class="eyebrow">🔗 Canonical URL checker</div>
   <h1>Free <span class="hl">Canonical Tag Checker</span>: check any canonical URL</h1>
-  <p class="lede">Use this free canonical tag checker on any page. Find the canonical URL, spot missing, multiple or conflicting rel canonical tags and fix duplicate content before it costs you rankings.</p>
+  <p class="lede">Enter a URL or paste HTML to see which canonical a page declares. Compare it with the page address, then check for missing or conflicting tags. To see which URL Google selected, use URL Inspection in Search Console.</p>
 </div></header>
 <main class="wrap">
 <div class="card">
@@ -170,6 +170,11 @@ pre.code.bad{border-left:4px solid #E64A34}pre.code.good{border-left:4px solid #
   <div id="res" aria-live="polite"></div>
 </div>
 <article>
+<h2 id="test-canonical-url">How to test a canonical URL before publishing</h2>
+<p>Choose <strong>Paste HTML</strong>, paste the link below and enter <code>https://example.com/shoes?utm_source=email</code> as the page URL. Run the check, then repeat with <code>https://example.com/shoes</code>.</p>
+<pre style="overflow:auto"><code>&lt;link rel="canonical" href="https://example.com/shoes"&gt;</code></pre>
+<p>The first test drops a tracking parameter. The second matches the page exactly. Both can be correct if visitors see the same shoes. If a filter changes the products and the filtered page deserves its own search result, review that decision before removing the parameter.</p>
+<p>Working from a crawl export? <a href="/blog/non-canonical-url-in-sitemap.html#compare">Compare up to 500 sitemap URLs with their declared canonicals</a>. A single HTML check cannot establish whether a page is indexed or whether a canonical is also sent in an HTTP header.</p>
 <h2>What is a canonical tag?</h2>
 <p>A canonical tag is a <code>&lt;link rel="canonical"&gt;</code> element in a page's <code>&lt;head&gt;</code>. It tells search engines which URL is the preferred, or canonical, version when the same content can be reached at several addresses. Read the full explanation in our <a href="/canonical-tag.html">canonical tag SEO guide</a>.</p>
 <h2>What this canonical tag checker tests</h2>
@@ -236,24 +241,27 @@ function parse(html){
   const head=[...(doc.head?doc.head.querySelectorAll('link[rel~="canonical" i]'):[])];
   const body=[...(doc.body?doc.body.querySelectorAll('link[rel~="canonical" i]'):[])];
   const rob=doc.querySelector('meta[name="robots" i]'),ogu=doc.querySelector('meta[property="og:url"]');
-  return{head:head.map(l=>(l.getAttribute('href')||'').trim()),body:body.map(l=>(l.getAttribute('href')||'').trim()),noindex:!!(rob&&/noindex/i.test(rob.getAttribute('content')||'')),og:ogu?(ogu.getAttribute('content')||'').trim():''};
+  return{base:doc.head.querySelector('base[href]')?.getAttribute('href'),head:head.map(l=>(l.getAttribute('href')||'').trim()),body:body.map(l=>(l.getAttribute('href')||'').trim()),noindex:!!(rob&&/noindex/i.test(rob.getAttribute('content')||'')),og:ogu?(ogu.getAttribute('content')||'').trim():''};
 }
 function analyse(p,pageUrl){
   const C=[];const add=(lv,name,msg)=>C.push({lv,name,msg});
-  const all=p.head.concat(p.body);
+  const all=p.head.length?p.head:p.body;
   if(!all.length){add('fail','Canonical tag present','No rel="canonical" link was found. Search engines will choose a canonical URL themselves.');return{C,canon:null}}
   add('pass','Canonical tag present','A rel="canonical" link was found.');
   const uniq=[...new Set(all)];
   if(uniq.length>1)add('fail','Single canonical tag','Found '+all.length+' canonical tags with '+uniq.length+' different URLs. Keep exactly one.');
   else if(all.length>1)add('warn','Single canonical tag','Found '+all.length+' identical canonical tags. Keep only one.');
-  else add('pass','Single canonical tag','Exactly one canonical tag.');
+  else if(p.head.length)add('pass','Single canonical tag','Exactly one canonical tag in the head.');
   if(!p.head.length&&p.body.length)add('fail','Placement','The canonical link is in the body, not the head. Search engines ignore it there.');
   else if(p.body.length)add('warn','Placement','Another canonical link appears in the body. Only the head is read.');
   else add('pass','Placement','The canonical link is in the head.');
-  const href=p.head[0]!==undefined?p.head[0]:p.body[0];
+  if(!p.head.length || new Set(p.head).size>1)return{C,canon:null};
+  const href=p.head[0];
   if(!href){add('fail','Canonical URL','The canonical tag has an empty href.');return{C,canon:null}}
   const abs=/^https?:\/\//i.test(href);
-  const cu=toUrl(href,pageUrl||undefined);
+  const base=p.base?toUrl(p.base,pageUrl||undefined):pageUrl;
+  if(!abs&&!base&&!/^[a-z][a-z0-9+.-]*:/i.test(href)){add('warn','Relative canonical','Enter the page URL to resolve this reference. Prefer an absolute canonical.');return{C,canon:null}}
+  const cu=toUrl(href,base||undefined);
   if(!cu||!/^https?:$/.test(cu.protocol)){add('fail','URL format','"'+href.slice(0,120)+'" is not a valid http or https URL.');return{C,canon:null}}
   if(!abs)add('warn','Absolute URL','The canonical URL is relative. Use the full absolute address.');else add('pass','Absolute URL','The canonical URL is absolute.');
   if(cu.protocol==='http:')add('warn','HTTPS','The canonical URL uses http. Prefer https if the site supports it.');else add('pass','HTTPS','The canonical URL uses https.');
@@ -262,9 +270,11 @@ function analyse(p,pageUrl){
     const a=norm(pageUrl),b=norm(cu);
     if(a.href===b.href)add('pass','Self-referencing canonical','The canonical URL matches the page URL.');
     else if(a.host!==b.host)add('warn','Different host','The canonical points to another host ('+b.host+'). Confirm that this is intended.');
+    else if(a.protocol!==b.protocol)add('warn','Protocol mismatch','The page uses '+a.protocol.replace(':','')+' and the canonical uses '+b.protocol.replace(':','')+'. Check the final HTTPS destination and align internal links.');
     else if(a.pathname.replace(/\/$/,'')===b.pathname.replace(/\/$/,'')&&a.search===b.search)add('warn','Trailing slash','The canonical differs from the page URL only by a trailing slash. Match your preferred version.');
-    else if(a.pathname===b.pathname)add('pass','Parameters removed','The canonical drops URL parameters ('+(a.search||'none')+' to '+(b.search||'none')+'). This is normal for tracking or filter URLs.');
-    else add('warn','Different page','The canonical points to a different page. This page is treated as a duplicate of it. Confirm that this is intended.');
+    else if(a.pathname===b.pathname&&a.search&&!b.search)add('warn','Parameters removed','Check that removing '+a.search+' keeps the same main content. Tracking parameters usually qualify.');
+    else if(a.pathname===b.pathname)add('warn','Query parameters differ','The canonical adds or changes parameters. Compare the two pages before treating them as duplicates.');
+    else add('warn','Different page','The canonical points to a different page. This suggests a preferred version to search engines. Confirm that this is intended.');
   }else add('pass','Canonical URL found','Add the page URL to compare it with the canonical.');
   if(p.noindex)add('warn','Canonical and noindex','The page also has a noindex robots meta tag. These send mixed signals. Use one.');
   if(p.og){const o=toUrl(p.og,pageUrl||undefined);if(o&&norm(o).href!==norm(cu).href)add('warn','og:url mismatch','og:url is "'+p.og.slice(0,100)+'" and differs from the canonical.')}
@@ -293,13 +303,15 @@ async function runUrl(){
       res.innerHTML='<p class="muted">Checking the canonical URL...</p>';
       const th=await fetchHtml(a.canon.href);
       if(th===null)a.C.push({lv:'warn',name:'Canonical target',msg:'The canonical URL could not be fetched. Make sure it returns 200 and is not blocked.'});
-      else{const tp=parse(th),tc=tp.head.concat(tp.body)[0];
-        if(!tc)a.C.push({lv:'pass',name:'Canonical target',msg:'The canonical URL loads. It has no canonical tag of its own.'});
-        else{const tu=toUrl(tc,a.canon);if(tu&&norm(tu).href===norm(a.canon).href)a.C.push({lv:'pass',name:'Canonical target',msg:'The canonical URL loads and points to itself, so there is no chain.'});
+      else{const tp=parse(th),tc=tp.head[0];
+        if(tp.noindex)a.C.push({lv:'fail',name:'Target has noindex',msg:'Choose an indexable target or review its robots meta tag.'});
+        if(tp.head.length>1)a.C.push({lv:'warn',name:'Multiple target tags',msg:'Inspect the target head before concluding that the chain ends here.'});
+        else if(!tc)a.C.push({lv:'warn',name:'Canonical target',msg:'No usable canonical was found in the target HTML head. Check its HTTP headers too.'});
+        else{const tu=toUrl(tc,(tp.base&&toUrl(tp.base,a.canon))||a.canon);if(tu&&norm(tu).href===norm(a.canon).href)a.C.push({lv:'pass',name:'Canonical target',msg:'The canonical URL loads and points to itself, so there is no chain.'});
           else a.C.push({lv:'warn',name:'Canonical chain',msg:'The canonical URL points to yet another URL ('+(tu?tu.href:tc).slice(0,120)+'). Point duplicates straight at the final page.'})}}
     }
     render(a.C,pu.href,a.canon);
-    if(!a.canon){$('#res').appendChild(el('p','muted','If your site adds the canonical tag with JavaScript, it may not appear in the raw HTML. Switch to "Paste HTML" and test the rendered markup.'))}
+    if(!p.head.length&&!p.body.length){$('#res').appendChild(el('p','muted','If your site adds the canonical tag with JavaScript, it may not appear in the raw HTML. Switch to "Paste HTML" and test the rendered markup.'))}
   }catch(e){res.innerHTML='';res.appendChild(el('p','muted','Could not reach the scanner. Try again, or paste the HTML instead.'))}
   finally{$('#go').disabled=false}
 }
