@@ -24,7 +24,7 @@
     <image:image><image:loc>https://www.seoglint.com/blog/img/gsc-search-performance.webp</image:loc></image:image>
     <image:image><image:loc>https://www.seoglint.com/blog/img/seoglint-scanner-input.webp</image:loc></image:image>
     <image:image><image:loc>https://www.seoglint.com/blog/img/seoglint-scanner-results.webp</image:loc></image:image>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
@@ -64,7 +64,7 @@
   <url>
     <loc>https://www.seoglint.com/blog/faceted-navigation-seo.html</loc>
     <image:image><image:loc>https://www.seoglint.com/blog/img/faceted-navigation-seo.webp</image:loc></image:image>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -135,7 +135,7 @@
   <url>
     <loc>https://www.seoglint.com/blog/meta-redirect.html</loc>
     <image:image><image:loc>https://www.seoglint.com/blog/img/meta-redirect.webp</image:loc></image:image>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -149,14 +149,14 @@
   <url>
     <loc>https://www.seoglint.com/blog/discovered-currently-not-indexed.html</loc>
     <image:image><image:loc>https://www.seoglint.com/blog/img/discovered-currently-not-indexed.webp</image:loc></image:image>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://www.seoglint.com/blog/crawled-currently-not-indexed.html</loc>
     <image:image><image:loc>https://www.seoglint.com/blog/img/crawled-currently-not-indexed.webp</image:loc></image:image>
-    <lastmod>2026-12-22</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
