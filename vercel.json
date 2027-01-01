@@ -9,6 +9,9 @@
     },
     "api/soft-404-check.js": {
       "maxDuration": 10
+    },
+    "api/link-crawl.js": {
+      "maxDuration": 60
     }
   }
 }

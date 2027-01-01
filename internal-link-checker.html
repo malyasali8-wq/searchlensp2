@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Internal Link Checker: Crawl Depth & Orphan Pages | SEOGlint</title>
+<meta name="description" content="Free internal link checker. Crawl up to 100 pages to check crawl depth, find orphan pages and broken internal links, and see each page&#x27;s clicks from home.">
+<link rel="canonical" href="https://www.seoglint.com/internal-link-checker.html">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#5AB8F5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0C0F15" media="(prefers-color-scheme: dark)">
+<meta property="og:title" content="Internal Link Checker: Crawl Depth & Orphan Pages">
+<meta property="og:description" content="Free internal link checker. Crawl up to 100 pages to check crawl depth, find orphan pages and broken internal links, and see each page&#x27;s clicks from home.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://www.seoglint.com/internal-link-checker.html">
+<meta property="og:image" content="https://www.seoglint.com/img/internal-link-checker-og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Internal Link Checker: a site tree showing crawl depth from 0 to 4 clicks and an orphan page">
+<meta property="og:site_name" content="SEOGlint">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Internal Link Checker: Crawl Depth & Orphan Pages">
+<meta name="twitter:description" content="Free internal link checker. Crawl up to 100 pages to check crawl depth, find orphan pages and broken internal links, and see each page&#x27;s clicks from home.">
+<meta name="twitter:image" content="https://www.seoglint.com/img/internal-link-checker-og.png">
+<meta name="twitter:image:alt" content="Internal Link Checker: a site tree showing crawl depth from 0 to 4 clicks and an orphan page">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9F4FF;--surface:#fff;--surface-2:#D9ECFF;--ink:#0D1117;--ink-soft:#465A73;--ink-faint:#7C8DA6;--line:#CBE3FB;
+  --blue:#5AB8F5;--blue-deep:#1287DE;--blue-soft:#E4F3FF;--yellow:#FFCB2D;--yellow-deep:#F2B705;--yellow-soft:#FFF3C9;
+  --pass:#1E9E63;--pass-bg:#E3F6EC;--warn:#E6A50A;--warn-bg:#FFF4D6;--fail:#E64A34;--fail-bg:#FCE6E1;
+  --sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--r:18px;--r-sm:11px;
+  --shadow:0 12px 40px -12px rgba(18,135,222,.28);box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);
+}
+:root[data-theme="dark"]{--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--pass:#3ECB84;--pass-bg:#10281d;--warn:#FFC21A;--warn-bg:#2a2410;--fail:#FF7059;--fail-bg:#2c1712;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C0F15;--surface:#151A23;--surface-2:#1D2531;--ink:#EAF2FB;--ink-soft:#93A4BC;--ink-faint:#61728C;--line:#26303E;--blue:#6CC4FF;--blue-deep:#3EA6F2;--blue-soft:#122234;--yellow:#FFD23F;--yellow-deep:#FFC21A;--yellow-soft:#2A2612;--pass:#3ECB84;--pass-bg:#10281d;--warn:#FFC21A;--warn-bg:#2a2410;--fail:#FF7059;--fail-bg:#2c1712;--shadow:0 16px 44px -14px rgba(0,0,0,.6)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:880px;margin:0 auto;padding:0 22px}
+a{color:var(--blue-deep);text-decoration:none}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 84%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.02em;color:var(--ink)}
+.logo{width:32px;height:32px;border-radius:10px;background:var(--ink);position:relative;flex:none}
+.logo::before{content:"";position:absolute;inset:0;border-radius:50%;margin:8px;border:2.3px solid var(--blue)}
+.logo::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:2.3px;background:var(--yellow);transform-origin:left;transform:translateY(-50%) rotate(-35deg);border-radius:2px}
+.btn{font-family:var(--sans);font-weight:700;font-size:14.5px;border-radius:12px;padding:11px 18px;cursor:pointer;border:2px solid transparent;transition:transform .12s,box-shadow .2s,filter .2s;display:inline-flex;align-items:center;gap:8px}
+.btn:active{transform:translateY(1px)}
+.btn-y{background:var(--yellow);color:#141414;box-shadow:0 5px 0 var(--yellow-deep)}
+.btn-y:hover{filter:brightness(1.03);transform:translateY(-1px);box-shadow:0 7px 0 var(--yellow-deep)}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}.btn-ghost:hover{background:var(--surface-2)}
+.tgl{background:var(--surface-2);border:1px solid var(--line);color:var(--ink-soft);width:38px;height:36px;border-radius:10px;cursor:pointer;font-size:15px}
+.hero{padding:52px 0 20px;text-align:center}
+.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--yellow-soft);color:var(--yellow-deep);font-weight:700;font-size:13px;padding:6px 13px;border-radius:99px;margin-bottom:16px}
+h1{font-size:clamp(30px,5.5vw,46px);font-weight:800;line-height:1.05;letter-spacing:-.03em;margin:0 0 14px}
+h1 .hl{background:var(--yellow);color:#141414;padding:0 .1em;border-radius:6px}
+.lede{color:var(--ink-soft);font-size:18px;max-width:62ch;margin:0 auto}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:24px;margin:28px 0}
+label{display:block;font-weight:700;font-size:14px;margin:0 0 6px}
+input,textarea,select{width:100%;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:11px;padding:12px;font-family:var(--sans);font-size:15px;margin-bottom:14px}
+textarea{min-height:120px;resize:vertical;font-family:var(--mono);font-size:13px}
+select{cursor:pointer}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--blue-deep)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.grid2{grid-template-columns:1fr}}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px}
+.rowitem{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:12px;position:relative}
+.rowitem .rm{position:absolute;top:8px;right:8px;background:none;border:none;color:var(--ink-faint);font-size:18px;cursor:pointer;line-height:1}
+.rowitem .rm:hover{color:var(--fail)}
+.sub{font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.04em;color:var(--blue-deep);margin:14px 0 12px;padding-top:10px;border-top:1px dashed var(--line)}
+.out{margin-top:26px}.out h3{font-size:17px;font-weight:800;margin:0 0 10px}
+pre{background:var(--ink);color:#e6edf3;border-radius:12px;padding:16px;overflow-x:auto;font-family:var(--mono);font-size:13px;line-height:1.55;margin:0;white-space:pre-wrap;word-break:break-word}
+.snip{position:relative}
+.copy{position:absolute;top:10px;right:10px;background:#ffffff22;border:1px solid #ffffff33;color:#fff;border-radius:8px;font-size:12px;font-weight:700;padding:5px 11px;cursor:pointer}
+.copy:hover{background:#ffffff33}
+.bots{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:560px){.bots{grid-template-columns:1fr}}
+.bot{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:11px;padding:10px 13px}
+.bot b{font-size:14px}.bot small{display:block;color:var(--ink-faint);font-size:11.5px;font-weight:500}
+.pill{font-weight:800;font-size:12px;padding:5px 11px;border-radius:99px;flex:none}
+.pill.allow{background:var(--pass-bg);color:var(--pass)}.pill.block{background:var(--fail-bg);color:var(--fail)}
+.verdict{border-radius:12px;padding:16px 18px;font-weight:700;margin:0 0 16px;font-size:16px}
+.verdict.allow{background:var(--pass-bg);color:var(--pass)}.verdict.block{background:var(--fail-bg);color:var(--fail)}.verdict.warn{background:var(--warn-bg);color:var(--warn)}
+.check{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-left:4px solid var(--line);border-radius:11px;padding:12px 14px;margin-bottom:10px}
+.check.pass{border-left-color:var(--pass)}.check.warn{border-left-color:var(--warn)}.check.fail{border-left-color:var(--fail)}
+.check .ic{font-size:18px;flex:none}
+.check b{font-size:14.5px}.check p{margin:3px 0 0;color:var(--ink-soft);font-size:13.5px}
+.social{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+.social .img{aspect-ratio:1200/630;background:linear-gradient(135deg,var(--blue-soft),var(--surface-2));display:flex;align-items:center;justify-content:center;color:var(--ink-faint);font-size:13px;background-size:cover;background-position:center}
+.social .meta{padding:12px 14px}
+.social .meta .host{color:var(--ink-faint);font-size:12px;text-transform:uppercase;margin:0 0 4px}
+.social .meta .st{font-weight:700;font-size:15px;margin:0 0 4px;line-height:1.3}
+.social .meta .sd{color:var(--ink-soft);font-size:13px;margin:0;line-height:1.4}
+article{margin:44px 0}
+article h2{font-size:clamp(22px,3.5vw,30px);font-weight:800;letter-spacing:-.02em;margin:34px 0 12px}
+article h3{font-size:19px;font-weight:800;margin:26px 0 8px}
+article p{color:var(--ink-soft);margin:0 0 14px}
+article ul{color:var(--ink-soft);padding-left:20px}article li{margin:6px 0}
+article code{background:var(--surface-2);padding:2px 6px;border-radius:5px;font-family:var(--mono);font-size:13px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin-bottom:10px}
+.faq summary{cursor:pointer;font-weight:700;padding:12px 0;font-size:15.5px}
+.faq p{padding:0 0 12px;color:var(--ink-soft)}
+.ctaband{background:var(--ink);color:#fff;border-radius:var(--r);padding:36px;text-align:center;margin:40px 0}
+.ctaband h3{font-size:clamp(22px,3.5vw,30px);font-weight:800;margin:0 0 8px}.ctaband h3 .hl{color:var(--yellow)}
+.ctaband p{color:#aebfd4;margin:0 0 20px}
+footer{padding:32px 0;color:var(--ink-faint);font-size:13.5px;text-align:center;border-top:1px solid var(--line)}
+footer a{color:var(--ink-soft)}
+.muted{color:var(--ink-faint);font-size:13.5px}
+.crumbs{font-size:13px;color:var(--ink-soft);padding:14px 0 0}.crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}.crumbs li+li::before{content:'›';margin-right:6px;color:var(--ink-faint)}.crumbs a{color:var(--blue-deep);text-decoration:none}.crumbs a:hover{text-decoration:underline}
+.logo{background:url(/logo-mark.png) center/cover no-repeat!important}.logo::before,.logo::after{display:none!important}</style>
+<style>
+.related{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;margin:30px 0}
+.related h3{margin:0 0 10px;font-size:15px}
+.related a{display:inline-block;margin:0 10px 8px 0;font-weight:600}
+.ilc{line-height:1.7}
+.ilc code{background:var(--blue-soft);color:var(--ink);font:.88em/1.6 var(--mono);padding:2px 5px;border-radius:5px}
+.ilc .box{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,4vw,26px);margin:22px 0 34px;box-shadow:var(--shadow)}
+.ilc label{display:block;font-size:12.5px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:6px}
+.ilc .row{display:flex;gap:10px;flex-wrap:wrap}
+.ilc input{flex:1 1 280px;min-width:0;padding:13px 14px;border-radius:11px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:15.5px var(--mono)}
+.ilc .row .btn{flex:0 0 auto}.ilc .btn:disabled{opacity:.6;cursor:wait}
+.ilc .hint{font-size:13.5px;color:var(--ink-soft);margin:10px 0 0;line-height:1.55}
+.ilc #state{font-size:14.5px;color:var(--ink-soft);margin-top:12px;min-height:1.2em}
+.ilc .banner{border-left:5px solid var(--warn);background:var(--warn-bg);color:var(--ink);border-radius:0 12px 12px 0;padding:12px 16px;margin:18px 0 0;font-size:15px;font-weight:600;line-height:1.5}
+.ilc .banner.ok{border-color:var(--pass);background:var(--pass-bg)}
+.ilc .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0 0}
+.ilc .kpi{background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--blue-deep);border-radius:12px;padding:12px 14px}
+.ilc .kpi.ok{border-top-color:var(--pass)}.ilc .kpi.warn{border-top-color:var(--warn)}.ilc .kpi.fail{border-top-color:var(--fail)}
+.ilc .kpi b{display:block;font-size:24px;line-height:1.2}.ilc .kpi span{font-size:13px;color:var(--ink-soft);line-height:1.35;display:block;margin-top:3px}
+.ilc .sub{font-size:16px;font-weight:700;margin:22px 0 8px}
+.ilc .bars{display:grid;gap:6px}
+.ilc .bar{display:grid;grid-template-columns:74px 1fr 44px;gap:10px;align-items:center;font-size:14px}
+.ilc .bar .k{color:var(--ink-soft)}.ilc .bar .v{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.ilc .track{background:var(--blue-soft);border-radius:6px;height:14px;overflow:hidden}
+.ilc .track i{display:block;height:100%;background:var(--blue-deep);border-radius:6px}.ilc .track i.deep{background:var(--warn)}
+.ilc .dl{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0 6px}
+.ilc .sec{border:1px solid var(--line);border-radius:12px;margin:10px 0;background:var(--bg)}
+.ilc .sec>summary{cursor:pointer;padding:12px 16px;font-weight:700;font-size:15.5px;list-style-position:inside}
+.ilc .sec .n{display:inline-block;min-width:34px;text-align:center;padding:1px 8px;border-radius:999px;margin-right:6px;background:var(--blue-soft);font-variant-numeric:tabular-nums}
+.ilc .sec.ok .n{background:var(--pass-bg);color:var(--ink)}.ilc .sec.warn .n{background:var(--warn-bg);color:var(--ink)}.ilc .sec.fail .n{background:var(--fail-bg);color:var(--ink)}
+.ilc .sec>div,.ilc .sec>p{margin:0 16px 14px}
+.ilc .none{color:var(--ink-soft);font-size:14.5px}
+.ilc .grid{overflow-x:auto;margin:20px 0}
+.ilc .sec .grid{margin:0 16px 14px;max-height:440px;overflow:auto}
+.ilc table{border-collapse:collapse;width:100%;font-size:14.5px;line-height:1.45}
+.ilc td,.ilc th{padding:9px 9px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+.ilc th{background:var(--blue-soft);font-weight:700;position:sticky;top:0}
+.ilc td a{overflow-wrap:anywhere;font-family:var(--mono);font-size:13.5px}
+.ilc>table,.ilc>.grid table{min-width:520px}
+@media(max-width:600px){.ilc .kpis{grid-template-columns:repeat(2,1fr)}.ilc .row .btn{width:100%;justify-content:center}.ilc .bar{grid-template-columns:64px 1fr 36px}}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebApplication", "name": "Internal Link Checker", "alternateName": ["Crawl Depth Checker", "Click Depth Checker", "Orphan Page Finder"], "url": "https://www.seoglint.com/internal-link-checker.html", "description": "Free internal link checker. Crawl up to 100 pages to check crawl depth, find orphan pages and broken internal links, and see each page's clicks from home.", "image": "https://www.seoglint.com/img/internal-link-checker-og.png", "applicationCategory": "BusinessApplication", "operatingSystem": "Web", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "featureList": ["Crawl depth (click depth) for up to 100 pages", "Orphan pages from the XML sitemap", "Broken internal links with source pages", "Internal links that redirect", "Pages with a single internal link", "CSV download"], "publisher": {"@type": "Organization", "name": "SEOGlint", "url": "https://www.seoglint.com/"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.seoglint.com/"}, {"@type": "ListItem", "position": 2, "name": "Free SEO Tools", "item": "https://www.seoglint.com/free-seo-tools.html"}, {"@type": "ListItem", "position": 3, "name": "Internal Link Checker", "item": "https://www.seoglint.com/internal-link-checker.html"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Is this internal link checker free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. There is no sign-up. Each crawl covers up to 100 pages, and a few crawls can be run from one connection every 10 minutes."}}, {"@type": "Question", "name": "Is click depth a ranking factor?", "acceptedAnswer": {"@type": "Answer", "text": "Google has not named click depth as a ranking factor. It does say it uses links to find pages and to judge their relevance, so pages that are easy to reach through internal links are easier to discover and better supported."}}, {"@type": "Question", "name": "What is the difference between crawl depth and click depth?", "acceptedAnswer": {"@type": "Answer", "text": "They are usually used to mean the same thing: how many clicks a page is from the home page. Some tools use crawl depth for the level at which their crawler found a page, which matches click depth when the crawl starts at the home page."}}, {"@type": "Question", "name": "Does internal linking help indexing?", "acceptedAnswer": {"@type": "Answer", "text": "Internal links help search engines find pages and understand which ones matter, which supports crawling and indexing. They do not guarantee that a page will be indexed."}}, {"@type": "Question", "name": "Why does the tool read my sitemap?", "acceptedAnswer": {"@type": "Answer", "text": "To find orphan pages. The sitemap lists the pages you want found, so comparing it with the pages reached by links shows which ones have no internal links."}}]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","name":"SEOGlint","url":"https://www.seoglint.com/","logo":"https://www.seoglint.com/seoglint-og.png","email":"hello@seoglint.com","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"hello@seoglint.com"},"sameAs":["https://github.com/seoglint","https://github.com/seoglintofficial","https://x.com/seoglint","https://www.linkedin.com/company/seoglint/","https://www.facebook.com/seoglint/","https://www.instagram.com/seoglintofficial/","https://www.pinterest.com/seoglint/","https://www.threads.net/@seoglintofficial","https://bsky.app/profile/seoglintofficial.bsky.social","https://medium.com/@seoglintofficial","https://substack.com/@seoglintofficial","https://dev.to/seoglintofficial","https://hackernoon.com/u/seoglintofficial","https://www.indiehackers.com/product/seoglint","https://peerlist.io/seoglint66","https://www.quora.com/profile/Seo-Glint","https://flipboard.com/@SeoGlint"],"description":"Free SEO, GEO, AEO, AIO and SXO audit tools for webmasters and developers."},{"@type":"WebSite","name":"SEOGlint","url":"https://www.seoglint.com/"}]}</script>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5149192401268270"
+     crossorigin="anonymous"></script>
+<meta name="google-adsense-account" content="ca-pub-5149192401268270">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-WY46K3N8J3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-WY46K3N8J3');
+</script>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="809MygusmVxxAMGEOR6kvw" async></script>
+</head>
+<body>
+<nav><div class="wrap nav">
+  <a class="brand" href="/"><span class="logo"></span>SEOGlint</a>
+  <div style="display:flex;gap:10px;align-items:center"><a href="/free-seo-tools.html" style="font-weight:600;font-size:14px;color:var(--ink-soft)">Free tools</a><a href="/blog.html" style="font-weight:600;font-size:14px;color:var(--ink-soft)">Blog</a><button class="tgl" id="theme" title="Theme">◐</button><a href="/" class="btn btn-ghost">Audit a page</a></div>
+</div></nav>
+<div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/free-seo-tools.html">Free SEO Tools</a></li><li aria-current="page">Internal Link Checker</li></ol></nav></div>
+<main class="wrap"><div class="ilc">
+<span class="eyebrow">Free tool · Internal linking</span>
+<h1>Internal Link Checker</h1>
+<p class="lede">Crawl up to 100 pages of your site to check crawl depth, find orphan pages and broken internal links, and see how many clicks each page is from your home page.</p>
+
+<section class="box" aria-label="Internal link checker">
+<label for="u">Website or start page</label>
+<div class="row"><input id="u" type="url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://yourwebsite.com"><button id="go" class="btn btn-y" style="color:#141414">Check internal links</button></div>
+<p class="hint">SEOGlint follows the <code>&lt;a href&gt;</code> links on your site from this page, obeys robots.txt and reads your XML sitemap. Up to 100 pages per crawl, usually 5 to 45 seconds. JavaScript is not run.</p>
+<div id="state" role="status" aria-live="polite"></div>
+<div id="out"></div>
+</section>
+
+<h2 id="how">How the internal link checker works</h2>
+<p>The checker starts at the page you enter and follows every crawlable internal link, one level at a time, the way a search engine discovers a site. Each page is given a crawl depth: the fewest clicks needed to reach it from the start page. Because it works level by level, the first 100 pages it reaches are always the ones closest to your home page.</p>
+<ul>
+<li><b>Crawl depth for every page.</b> See which pages sit one, two or five clicks away, and how many pages sit at each level.</li>
+<li><b>Orphan pages.</b> Addresses in your XML sitemap that no crawled page links to.</li>
+<li><b>Broken internal links.</b> Links that lead to a 404 or another error, with the pages that contain them.</li>
+<li><b>Internal redirects.</b> Links that point to an old address and pass through a redirect.</li>
+<li><b>Weakly linked pages.</b> Pages that only one other page links to.</li>
+<li><b>Noindex and canonical notes.</b> Pages that ask not to be indexed or point their canonical elsewhere.</li>
+</ul>
+<p>Results can be downloaded as a CSV file for your own internal linking audit.</p>
+
+<h2 id="crawl-depth">What is crawl depth (click depth)?</h2>
+<p>Crawl depth, often called click depth, is the number of clicks it takes to reach a page from the home page by following links. The home page has a depth of 0, pages linked from it have a depth of 1, and so on. It is different from URL depth, which only counts folders in the address: <code>/blog/2026/seo/post</code> can be one click from the home page if the home page links to it.</p>
+<p>Google says it uses links both to judge how relevant pages are and to find new pages to crawl. A page that is many clicks deep is reached later and linked from fewer places, which often goes with slower discovery and less internal support.</p>
+
+<h2 id="good-click-depth">What is a good click depth?</h2>
+<p>There is no official number. A common guideline is that important pages should be within three clicks of the home page, which is where the “three-click rule” comes from. Treat it as a working target, not a Google rule. What matters more is that the pages you want found and ranked are not buried behind long chains of pagination or filters.</p>
+<div class="grid"><table>
+<thead><tr><th>Crawl depth</th><th>What it usually means</th></tr></thead>
+<tbody>
+<tr><td>0 to 2 clicks</td><td>Easy to reach. Main categories, key services and your best content belong here.</td></tr>
+<tr><td>3 clicks</td><td>Normal for individual posts and products on most sites.</td></tr>
+<tr><td>4 clicks or more</td><td>Worth a look. Often caused by deep pagination or pages linked from only one place.</td></tr>
+</tbody></table></div>
+
+<h2 id="orphan-pages">How to find orphan pages</h2>
+<p>An orphan page has no internal links pointing to it, so visitors and crawlers can only reach it from outside, such as from the sitemap. Google’s guidance is that every page you care about should have a link from at least one other page on your site. This tool compares the pages it reached by links with the addresses listed in your XML sitemap. A sitemap address that no crawled page links to is flagged.</p>
+<p>If the crawl reached every linked page, those addresses are orphan pages. If the crawl stopped at 100 pages, they are listed as not found in the crawled part, because a page deeper in the site might still link to them.</p>
+
+<h2 id="fix">How to fix deep pages and orphan pages</h2>
+<ol>
+<li><b>Link orphan pages from a relevant page.</b> Add a link from a category, hub or related article, using descriptive anchor text. If the page should not exist, remove it from the sitemap and return 404 or 410.</li>
+<li><b>Shorten deep paths.</b> Link important deep pages from the home page, a category page or a popular article. Add “related posts” or “related products” sections.</li>
+<li><b>Reduce pagination depth.</b> Show more items per page, add links to category and tag pages, or link directly to key pages further down the list.</li>
+<li><b>Fix broken internal links.</b> Point them to the right page instead of relying on a 404.</li>
+<li><b>Update redirected links.</b> Change internal links to point at the final address so no click passes through a redirect.</li>
+</ol>
+
+<h2 id="audit">Internal linking audit checklist</h2>
+<ul>
+<li>Every page in the sitemap is linked from at least one crawlable page.</li>
+<li>Key pages are within three clicks of the home page.</li>
+<li>No internal links lead to 404 pages or pass through redirects.</li>
+<li>Links use <code>&lt;a href&gt;</code> elements, not buttons or JavaScript click handlers alone.</li>
+<li>Important links are not marked <code>rel="nofollow"</code>.</li>
+<li>Pages marked <code>noindex</code> are not the only route to pages you want indexed.</li>
+</ul>
+
+<h2 id="limits">What this internal link checker cannot see</h2>
+<p>The checker reads the HTML your server sends and does not run JavaScript, so links that only appear after scripts run are missed. It crawls up to 100 pages per run, starting with the pages closest to your start page, and stops after about 45 seconds. It skips pages blocked by robots.txt, links marked <code>nofollow</code>, other websites, images and files. Some sites block automated requests, and those crawls end early.</p>
+
+<h2 id="faq">Internal link checker FAQs</h2>
+<h3>Is this internal link checker free?</h3>
+<p>Yes. There is no sign-up. Each crawl covers up to 100 pages, and a few crawls can be run from one connection every 10 minutes.</p>
+<h3>Is click depth a ranking factor?</h3>
+<p>Google has not named click depth as a ranking factor. It does say it uses links to find pages and to judge their relevance, so pages that are easy to reach through internal links are easier to discover and better supported.</p>
+<h3>What is the difference between crawl depth and click depth?</h3>
+<p>They are usually used to mean the same thing: how many clicks a page is from the home page. Some tools use crawl depth for the level at which their crawler found a page, which matches click depth when the crawl starts at the home page.</p>
+<h3>Does internal linking help indexing?</h3>
+<p>Internal links help search engines find pages and understand which ones matter, which supports crawling and indexing. They do not guarantee that a page will be indexed.</p>
+<h3>Why does the tool read my sitemap?</h3>
+<p>To find orphan pages. The sitemap lists the pages you want found, so comparing it with the pages reached by links shows which ones have no internal links.</p>
+
+<div class="ctaband"><h3>Check each page, <span class="hl">not just the links</span></h3><p>Run a free SEOGlint audit for titles, headings, canonical, robots tags, schema and AI search readiness.</p><a href="/" class="btn btn-y" style="color:#141414">Audit a page free</a></div>
+<div class="related"><h3>Related guides and free tools</h3><a href="/soft-404-checker.html">Soft 404 Checker</a><a href="/canonical-tag-checker.html">Canonical tag checker</a><a href="/sitemap-checker.html">Sitemap checker</a><a href="/blog/discovered-currently-not-indexed.html">Discovered, currently not indexed</a><a href="/blog/crawled-currently-not-indexed.html">Crawled, currently not indexed</a><a href="/blog/faceted-navigation-seo.html">Faceted navigation SEO</a><a href="/free-seo-tools.html">All free SEO tools</a></div>
+</div></main>
+<footer class="wrap" style="padding:32px 22px;text-align:center;font-size:13px;color:var(--ink-faint);border-top:1px solid var(--line);margin-top:48px"><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:8px 16px;margin-bottom:12px"><a href="/" style="color:var(--ink-soft)">Home</a><a href="/free-seo-tools.html" style="color:var(--ink-soft)">Free SEO Tools</a><a href="/free-seo-tools.html" style="color:var(--ink-soft)">Free SEO Tools</a><a href="/blog.html" style="color:var(--ink-soft)">Blog</a><a href="/about.html" style="color:var(--ink-soft)">About</a><a href="/contact.html" style="color:var(--ink-soft)">Contact</a><a href="/privacy.html" style="color:var(--ink-soft)">Privacy</a><a href="/terms.html" style="color:var(--ink-soft)">Terms</a></div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:12px;font-size:12px"><a href="/meta-tag-generator.html" style="color:var(--ink-faint)">Meta Tags</a><a href="/schema-generator.html" style="color:var(--ink-faint)">Schema</a><a href="/robots-txt-generator.html" style="color:var(--ink-faint)">Robots.txt</a><a href="/sitemap-generator.html" style="color:var(--ink-faint)">Sitemap</a><a href="/llms-txt-generator.html" style="color:var(--ink-faint)">llms.txt</a><a href="/ai-visibility-checker.html" style="color:var(--ink-faint)">AI Visibility</a><a href="/open-graph-preview.html" style="color:var(--ink-faint)">OG Preview</a><a href="/core-web-vitals-checker.html" style="color:var(--ink-faint)">Core Web Vitals</a><a href="/faq-schema-generator.html" style="color:var(--ink-faint)">FAQ Schema</a><a href="/schema-markup-validator.html" style="color:var(--ink-faint)">Schema Validator</a><a href="/generative-engine-optimization.html" style="color:var(--ink-faint)">GEO Guide</a></div><div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;margin-bottom:12px;font-size:12px" aria-label="SEOGlint on social media and developer platforms"><a href="https://github.com/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">GitHub</a><a href="https://github.com/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">GitHub (official)</a><a href="https://x.com/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">X</a><a href="https://www.linkedin.com/company/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">LinkedIn</a><a href="https://www.facebook.com/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Facebook</a><a href="https://www.instagram.com/seoglintofficial/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Instagram</a><a href="https://www.pinterest.com/seoglint/" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Pinterest</a><a href="https://www.threads.net/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Threads</a><a href="https://bsky.app/profile/seoglintofficial.bsky.social" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Bluesky</a><a href="https://medium.com/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Medium</a><a href="https://substack.com/@seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Substack</a><a href="https://dev.to/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">DEV</a><a href="https://hackernoon.com/u/seoglintofficial" rel="me noopener" target="_blank" style="color:var(--ink-faint)">HackerNoon</a><a href="https://www.indiehackers.com/product/seoglint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Indie Hackers</a><a href="https://peerlist.io/seoglint66" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Peerlist</a><a href="https://www.quora.com/profile/Seo-Glint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Quora</a><a href="https://flipboard.com/@SeoGlint" rel="me noopener" target="_blank" style="color:var(--ink-faint)">Flipboard</a></div><p style="margin:0">&copy; 2026 SEOGlint &mdash; Free SEO, GEO &amp; AEO Audit Tool.</p></footer>
+<script>(function(){var r=document.documentElement,b=document.getElementById('theme');try{var s=localStorage.getItem('sl');if(s)r.setAttribute('data-theme',s)}catch(e){}if(b)b.onclick=function(){var n=(r.getAttribute('data-theme')||'light')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('sl',n)}catch(e){}}})();</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),out=$('out'),state=$('state'),input=$('u'),go=$('go');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let data=null,timer=null;
+const short=(u,site)=>{try{const x=new URL(u);return (x.origin===site?'':x.host)+x.pathname+x.search}catch{return u}};
+const link=(u,site)=>'<a href="'+esc(u)+'" target="_blank" rel="noopener nofollow">'+esc(short(u,site))+'</a>';
+const okPage=p=>p.status===200;
+function csv(rows){return rows.map(r=>r.map(v=>{v=String(v??'');return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(',')).join('\n')}
+function download(name,rows){const b=new Blob(['\ufeff'+csv(rows)],{type:'text/csv;charset=utf-8'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
+function table(head,rows,empty){if(!rows.length)return '<p class="none">'+empty+'</p>';return '<div class="grid"><table><thead><tr>'+head.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>'}
+function section(id,title,count,level,body,open){return '<details class="sec '+level+'" id="'+id+'"'+(open?' open':'')+'><summary><span class="n">'+count+'</span> '+title+'</summary>'+body+'</details>'}
+function render(d){
+  const site=d.site,pages=d.pages,ok=pages.filter(okPage);
+  const depthOf=ok.map(p=>p.depth),max=depthOf.length?Math.max(...depthOf):0;
+  const deep=ok.filter(p=>p.depth>=4).sort((a,b)=>b.depth-a.depth);
+  const broken=pages.filter(p=>typeof p.status==='number'&&p.status>=400||p.status==='error');
+  const redirects=pages.filter(p=>typeof p.status==='number'&&p.status>=300&&p.status<400);
+  const weak=ok.filter(p=>p.depth>0&&p.inlinks===1);
+  const blocked=pages.filter(p=>p.status==='blocked');
+  const flags=ok.filter(p=>p.noindex||p.canonical);
+  const counts={};ok.forEach(p=>counts[p.depth]=(counts[p.depth]||0)+1);
+  const top=Math.max(1,...Object.values(counts));
+  const avg=ok.length?(depthOf.reduce((a,b)=>a+b,0)/ok.length).toFixed(1):'0';
+  const orphanWord=d.complete?'Orphan pages':'Sitemap pages not linked in the crawled part';
+  let h='';
+  h+='<div class="banner '+(d.complete?'ok':'warn')+'">'+(d.complete
+    ?'Crawl complete: every internal link reachable from the start page was followed ('+d.crawled+' pages in '+(d.elapsedMs/1000).toFixed(1)+' s).'
+    :'Crawled the '+d.crawled+' pages closest to the start page'+(d.capped==='time'?' before the time limit':'')+'. '+(d.discovered-d.crawled-blocked.length)+' more linked pages were found but not opened, so deeper results are partial.')+'</div>';
+  h+='<div class="kpis">'+
+    [['Pages crawled',d.crawled],['Deepest page',max+(max===1?' click':' clicks')],['Average depth',avg],['Pages 4+ clicks deep',deep.length,deep.length?'warn':'ok'],[orphanWord.replace(' in the crawled part',''),d.sitemap.found?d.notLinkedCount:'No sitemap',d.notLinkedCount?'warn':'ok'],['Broken internal links',broken.length,broken.length?'fail':'ok']]
+    .map(c=>'<div class="kpi '+(c[2]||'')+'"><b>'+esc(c[1])+'</b><span>'+esc(c[0])+'</span></div>').join('')+'</div>';
+  h+='<p class="sub">Pages at each crawl depth</p><div class="bars">'+Object.keys(counts).map(Number).sort((a,b)=>a-b).map(k=>'<div class="bar"><span class="k">'+k+(k===1?' click':' clicks')+'</span><span class="track"><i style="width:'+Math.max(2,counts[k]/top*100)+'%" class="'+(k>=4?'deep':'')+'"></i></span><span class="v">'+counts[k]+'</span></div>').join('')+'</div>';
+  h+='<div class="dl"><button type="button" id="dlAll" class="btn btn-ghost">Download all pages (CSV)</button><button type="button" id="dlIssues" class="btn btn-ghost">Download issues (CSV)</button></div>';
+  h+=section('s-deep','Pages 4 or more clicks deep',deep.length,deep.length?'warn':'ok',table(['Page','Clicks','Linked from'],deep.slice(0,200).map(p=>[link(p.url,site),p.depth,p.linkedFrom.map(u=>link(u,site)).join('<br>')]),'No crawled page is more than 3 clicks from the start page.'),deep.length>0);
+  h+=section('s-orphan',orphanWord,d.sitemap.found?d.notLinkedCount:0,d.notLinkedCount?'warn':'ok',
+    !d.sitemap.found?'<p class="none">No XML sitemap was found at /sitemap.xml or in robots.txt, so orphan pages could not be checked.</p>':
+    (d.complete?'':'<p class="hint">The crawl stopped before reaching every page, so a deeper page may still link to some of these.</p>')+table(['Sitemap address'],d.notLinked.map(u=>[link(u,site)]),'Every sitemap address ('+d.sitemap.urls+') is linked from a crawled page.')+(d.notLinkedCount>d.notLinked.length?'<p class="hint">Showing the first '+d.notLinked.length+' of '+d.notLinkedCount+'.</p>':''),d.notLinkedCount>0);
+  h+=section('s-broken','Broken internal links',broken.length,broken.length?'fail':'ok',table(['Link target','Status','Found on'],broken.map(p=>[link(p.url,site),p.status==='error'?'No response':p.status,p.linkedFrom.map(u=>link(u,site)).join('<br>')]),'No internal link led to an error.'),broken.length>0);
+  h+=section('s-redirect','Internal links that redirect',redirects.length,redirects.length?'warn':'ok',table(['Linked address','Status','Redirects to','Found on'],redirects.map(p=>[link(p.url,site),p.status,p.redirectTo?link(p.redirectTo,site):'—',p.linkedFrom.map(u=>link(u,site)).join('<br>')]),'No internal link passes through a redirect.'));
+  h+=section('s-weak','Pages linked from only one page',weak.length,weak.length?'warn':'ok',table(['Page','Clicks','Only link from'],weak.slice(0,200).map(p=>[link(p.url,site),p.depth,p.linkedFrom.map(u=>link(u,site)).join('')]),'Every crawled page has at least two internal links pointing to it.'));
+  h+=section('s-flags','Noindex and canonical notes',flags.length,flags.length?'warn':'ok',table(['Page','Note'],flags.map(p=>[link(p.url,site),(p.noindex?'Marked noindex. ':'')+(p.canonical?'Canonical points to '+esc(short(p.canonical,site)):'')]),'No crawled page is marked noindex or points its canonical elsewhere.'));
+  if(blocked.length)h+=section('s-blocked','Links blocked by robots.txt',blocked.length,'info',table(['Address','Found on'],blocked.slice(0,100).map(p=>[link(p.url,site),p.linkedFrom.map(u=>link(u,site)).join('<br>')]),''));
+  h+=section('s-all','All crawled pages',ok.length,'info',table(['Page','Clicks','Links in','Links out','Title'],ok.slice().sort((a,b)=>a.depth-b.depth||b.inlinks-a.inlinks).map(p=>[link(p.url,site),p.depth,p.inlinks,p.outlinks??'—',esc(p.title)]),'No pages.'));
+  h+='<p class="hint">Crawl depth is counted from the start page you entered. Links in counts links from the crawled pages only. '+(d.robotsFound?'robots.txt was found and obeyed.':'No robots.txt was found.')+(d.nofollowNote||'')+'</p>';
+  out.innerHTML=h;
+  $('dlAll').onclick=()=>download(fileName('pages'),[['URL','Status','Crawl depth','Internal links in','Internal links out','Title','Noindex','Canonical','Redirects to','Linked from (first 3)']].concat(pages.map(p=>[p.url,p.status??'not crawled',p.depth,p.inlinks,p.outlinks??'',p.title,p.noindex?'yes':'',p.canonical||'',p.redirectTo||'',p.linkedFrom.join(' ')])));
+  $('dlIssues').onclick=()=>download(fileName('issues'),[['Issue','URL','Detail','Linked from (first 3)']].concat(
+    broken.map(p=>['Broken internal link',p.url,p.status==='error'?'No response':String(p.status),p.linkedFrom.join(' ')]),
+    redirects.map(p=>['Internal link redirects',p.url,'To '+(p.redirectTo||''),p.linkedFrom.join(' ')]),
+    deep.map(p=>['4+ clicks deep',p.url,p.depth+' clicks',p.linkedFrom.join(' ')]),
+    d.notLinked.map(u=>[d.complete?'Orphan page (in sitemap, no internal links)':'In sitemap, not linked in crawled part',u,'','']),
+    weak.map(p=>['Only one internal link',p.url,p.depth+' clicks',p.linkedFrom.join(' ')]),
+    flags.map(p=>['Noindex or canonical elsewhere',p.url,(p.noindex?'noindex ':'')+(p.canonical?'canonical: '+p.canonical:''),p.linkedFrom.join(' ')])));
+}
+function fileName(kind){let h='site';try{h=new URL(data.site).hostname.replace(/^www\./,'')}catch{}return 'internal-links-'+kind+'-'+h+'.csv'}
+async function run(){
+  const url=input.value.trim();
+  if(!url){state.textContent='Enter a website address to crawl.';input.focus();return}
+  go.disabled=true;out.innerHTML='';const t0=Date.now();
+  const tick=()=>{state.textContent='Crawling internal links… '+Math.round((Date.now()-t0)/1000)+' s (up to 100 pages, usually under 45 s)'};tick();timer=setInterval(tick,1000);
+  try{
+    const r=await fetch('/api/link-crawl?url='+encodeURIComponent(url));
+    let d;try{d=await r.json()}catch{d={success:false,message:r.status===504?'The crawl took too long. Try again, or start from a smaller section of the site.':'The crawl failed. Try again in a moment.'}}
+    if(!d.success){state.textContent=d.message||'The site could not be crawled.';return}
+    data=d;state.textContent='';render(d);
+    try{history.replaceState(null,'','?url='+encodeURIComponent(url))}catch(e){}
+  }catch(e){state.textContent='The crawl failed. Check your connection and try again.'}
+  finally{clearInterval(timer);go.disabled=false}
+}
+go.onclick=run;input.onkeydown=e=>{if(e.key==='Enter')run()};
+const q=new URLSearchParams(location.search).get('url');if(q)input.value=q;
+})();
+</script>
+</body>
+</html>
